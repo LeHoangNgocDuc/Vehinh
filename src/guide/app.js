@@ -3,18 +3,143 @@ import {demos,demoList} from '../data/demos.js';
 import {ConstructionPlayer} from '../core/player.js';
 import {renderGuidedScene,validateDemo} from './engine.js';
 import {escapeXml} from '../core/geometry.js';
+import {FullscreenController,SvgViewportZoom} from './fullscreen.js';
+import {VoiceGuide} from './voice-guide.js';
 
 for(const lesson of demoList)validateDemo(lesson);
 const $=id=>document.getElementById(id);
 const lessonLookup=new Map(grades.flatMap(g=>g.chapters.flatMap(c=>c.lessons.map(l=>[l.id,{...l,grade:g.id,chapter:c}]))));
-let grade=6,selected='H6-13',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null;
-const player=new ConstructionPlayer({onChange:render});
-player.reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+let grade=6,selected='H6-13',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null,rotateHintDismissed=false;
+
 const instrumentNames={ruler:'Thước thẳng',compass:'Compa',setsquare:'Thước ê-ke',protractor:'Thước đo góc',pencil:'Bút chì',none:'Quan sát và kết luận'};
 const normalize=value=>String(value).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const pad2=n=>String(n).padStart(2,'0');
 
-function note(text){const toast=$('toast');toast.textContent=text;toast.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{toast.hidden=true},4400);}
+function note(text){
+ const toast=$('toast');
+ if(!toast)return;
+ toast.textContent=text;
+ toast.hidden=false;
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>{toast.hidden=true;},4400);
+}
+
+const voice=new VoiceGuide({
+ onStateChange:syncVoiceUI
+});
+
+const player=new ConstructionPlayer({
+ onChange:render,
+ isAudioBusy:()=>voice.enabled&&voice.isBusy,
+ onStepStart:(stepIdx,token)=>{
+  const lesson=demos[selected];
+  const st=lesson?.steps[stepIdx];
+  if(st&&voice.enabled){
+   voice.speakStep(st,{
+    onEnd:()=>player.notifyAudioDone(token)
+   });
+  }
+ },
+ onCancel:()=>voice.cancel(),
+ onPause:()=>voice.pause(),
+ onResume:token=>{
+  if(voice.enabled){
+   voice.resume({
+    onEnd:()=>player.notifyAudioDone(token)
+   });
+  }
+ }
+});
+player.reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+
+const zoom=new SvgViewportZoom({
+ svg:$('drawing'),
+ onChange:syncZoomUI
+});
+if($('boardWrap'))zoom.attachGestures($('boardWrap'));
+
+const fullscreen=new FullscreenController({
+ target:$('app'),
+ appRoot:$('app'),
+ onChange:syncFullscreenUI,
+ onNotice:note
+});
+
+function syncZoomUI(z=zoom.state){
+ if($('zoomLevel'))$('zoomLevel').textContent=`${z.percent}%`;
+ if($('zoomIn'))$('zoomIn').disabled=!z.canZoomIn;
+ if($('zoomOut'))$('zoomOut').disabled=!z.canZoomOut;
+ if($('zoomReset'))$('zoomReset').disabled=!z.isZoomed;
+}
+
+function syncFullscreenUI(fs=fullscreen.state){
+ const btn=$('fullscreenBtn');
+ if(btn){
+  btn.setAttribute('aria-pressed',String(fs.active));
+  btn.innerHTML=fs.active?'<span aria-hidden="true">✕</span> <span>Thoát toàn màn hình</span>':'<span aria-hidden="true">⛶</span> <span>Toàn màn hình</span>';
+ }
+ const hint=$('rotateHint');
+ if(hint){
+  hint.hidden=!(fs.viewport.isPortraitPhone&&!rotateHintDismissed);
+ }
+ const collapseBtn=$('guideCollapseBtn');
+ if(collapseBtn){
+  collapseBtn.setAttribute('aria-expanded',String(!fs.guideCollapsed));
+  collapseBtn.textContent=fs.guideCollapsed?'Mở hướng dẫn':'Thu gọn hướng dẫn';
+ }
+}
+
+function syncVoiceUI(vs=voice.state){
+ const toggle=$('voiceToggle');
+ if(toggle){
+  toggle.setAttribute('aria-pressed',String(vs.enabled));
+  toggle.classList.toggle('is-on',vs.enabled);
+  toggle.textContent=vs.enabled?'🔊 Giọng đọc: Đang bật (bấm để tắt)':vs.userActivated?'🔇 Giọng đọc: Đang tắt (bấm để bật)':'🔊 Bắt đầu học có giọng nói';
+ }
+ const card=$('teacherCard');
+ if(card)card.classList.toggle('is-speaking',vs.status==='speaking');
+ const badge=$('speakingBadge');
+ if(badge)badge.hidden=vs.status!=='speaking';
+
+ const notice=$('voiceNotice');
+ if(notice){
+  const showMsg=Boolean(vs.missingVoiceMessage&&(vs.enabled||vs.userActivated));
+  notice.hidden=!showMsg;
+  notice.textContent=showMsg?vs.missingVoiceMessage:'';
+ }
+
+ const rateSel=$('voiceRate');
+ if(rateSel&&rateSel.value!==String(vs.rate)){
+  const matched=[...(rateSel.options||[])].some(o=>o.value===String(vs.rate));
+  if(matched)rateSel.value=String(vs.rate);
+ }
+
+ const voiceSel=$('voiceSelect');
+ const voiceRow=$('voiceSelectRow');
+ if(voiceSel){
+  const sig=vs.voices.map(v=>v.voiceURI||v.name).join('|');
+  if(voiceSel.dataset.sig!==sig){
+   voiceSel.replaceChildren();
+   if(!vs.voices.length){
+    const opt=document.createElement('option');
+    opt.value='';
+    opt.textContent=vs.voicesLoaded?'Chưa phát hiện giọng vi-VN':'Tự động chọn giọng vi-VN';
+    voiceSel.append(opt);
+   }else{
+    for(const v of vs.voices){
+     const opt=document.createElement('option');
+     opt.value=v.voiceURI||v.name;
+     opt.textContent=`${v.name} (${v.lang})`;
+     voiceSel.append(opt);
+    }
+   }
+   voiceSel.dataset.sig=sig;
+  }
+  if(vs.selectedVoiceURI)voiceSel.value=vs.selectedVoiceURI;
+  voiceSel.disabled=vs.voices.length<=1;
+  if(voiceRow)voiceRow.hidden=vs.voices.length===0&&vs.voicesLoaded;
+ }
+}
 
 function tabUI(){
  document.querySelectorAll('[data-grade]').forEach(b=>{
@@ -92,6 +217,8 @@ function renderCatalog(){
 function choose(id){
  const item=lessonLookup.get(id);
  if(!item)return;
+ voice.cancel();
+ zoom.reset();
  selected=id;
  grade=item.grade;
  const lesson=demos[id];
@@ -115,13 +242,20 @@ function switchGrade(g){
 }
 
 function placeholder(id){
- const item=lessonLookup.get(id);
  return `<rect width="960" height="650" fill="#f7fbfa"/><g><circle cx="480" cy="238" r="63" fill="#e4f3ef"/><text x="480" y="256" text-anchor="middle" fill="#147c75" font-size="58" font-family="Georgia">Đ</text><text x="480" y="362" font-size="27" font-weight="700" fill="#285668" text-anchor="middle">Chưa có kịch bản mô phỏng</text><text x="480" y="410" text-anchor="middle" font-size="17" fill="#6c8993">${escapeXml(id)} · Đã có trong danh mục Toán ${grade}</text><text x="480" y="449" text-anchor="middle" font-size="15" fill="#668089">Chọn một bài có dấu ● để xem thao tác dụng cụ.</text></g>`;
 }
 
 function activeStepIndex(state,total){
  if(!total)return 0;
  return state.busy?Math.min(state.cursor,total-1):Math.min(Math.max(0,state.cursor-1),total-1);
+}
+
+function currentDisplayedStep(state=player.state){
+ const lesson=demos[selected];
+ if(!lesson)return null;
+ const total=lesson.steps.length;
+ const idx=lesson.template==='v4'?activeStepIndex(state,total):Math.min(state.cursor,Math.max(0,total-1));
+ return lesson.steps[idx]||null;
 }
 
 function render(state=player.state){
@@ -183,9 +317,11 @@ function render(state=player.state){
  if(!isReady){
   $('boardHint').textContent='Chưa có dữ liệu động';
  }else if(isV4&&cursor===0&&!state.busy){
-  $('boardHint').textContent=`Sẵn sàng · Bấm "Bước tiếp theo" hoặc "Tự động vẽ" để bắt đầu Bước 01`;
- }else if(state.busy&&state.paused){
+  $('boardHint').textContent='Sẵn sàng · Bấm "Bước tiếp theo" hoặc "Tự động vẽ" để bắt đầu Bước 01';
+ }else if(state.paused){
   $('boardHint').textContent=`Đang tạm dừng: ${step?.title}`;
+ }else if(state.waitingForAudio){
+  $('boardHint').textContent=`Đang hoàn tất thuyết minh: ${step?.title}`;
  }else if(state.busy){
   $('boardHint').textContent=`Đang thực hiện: ${step?.title}`;
  }else if(complete){
@@ -230,15 +366,16 @@ function render(state=player.state){
  if(!lesson){$('stepJump').replaceChildren();$('stepJump').dataset.lesson='';}
  [...$('stepJump').children].forEach((li,i)=>li.classList.toggle('current',i===(isV4?shownIdx:(complete?total-1:cursor))));
 
- const isRunning=!state.paused&&(state.busy||state.auto);
- $('play').textContent=state.busy&&state.paused?'▶ Tiếp tục':isRunning?'▶ Đang tự vẽ':'▶ Tự động vẽ';
+ const isRunning=!state.paused&&(state.busy||state.auto||state.waitingForAudio);
+ $('play').textContent=(state.busy||state.waitingForAudio)&&state.paused?'▶ Tiếp tục':isRunning?'▶ Đang tự vẽ':'▶ Tự động vẽ';
  if($('pause'))$('pause').disabled=!isReady||!isRunning;
- $('next').disabled=!isReady||(state.busy&&!state.paused)||complete;
+ $('next').disabled=!isReady||complete;
  $('prev').disabled=!isReady||(cursor===0&&!state.busy);
  $('replay').disabled=!isReady||(!isV4&&cursor===0&&!state.busy);
  $('reset').disabled=!isReady;
  $('play').disabled=!isReady||isRunning;
  $('exportButton').disabled=!isReady;
+ if($('speakStep'))$('speakStep').disabled=!isReady;
 }
 
 function exportSvg(){
@@ -266,43 +403,97 @@ $('prev').onclick=()=>player.previous();
 $('next').onclick=()=>{
  const lesson=demos[selected];
  if(!lesson)return;
- if(player.state.busy&&player.state.paused){
+ if(player.state.busy){
+  // Stop current step's voice & animation cleanly, preserve its completed state, then advance
   const nextIdx=player.state.cursor+1;
   player.seek(nextIdx);
-  if(nextIdx<lesson.steps.length)player.next();
+  if(nextIdx<lesson.steps.length)player.next(true);
   return;
  }
- player.next();
+ player.next(true);
 };
 $('replay').onclick=()=>{
  const lesson=demos[selected];
  if(!lesson)return;
  const idx=lesson.template==='v4'?activeStepIndex(player.state,lesson.steps.length):(player.state.busy?player.state.cursor:Math.max(0,player.state.cursor-1));
  player.seek(idx);
- player.next();
+ player.next(true);
 };
 $('play').onclick=()=>player.togglePlay();
 if($('pause')){
  $('pause').onclick=()=>{
-  if(player.state.busy&&!player.state.paused)player.togglePlay();
+  if((player.state.busy||player.state.waitingForAudio)&&!player.state.paused)player.togglePlay();
   else if(player.state.auto)player.pause();
  };
 }
-$('reset').onclick=()=>player.reset();
+$('reset').onclick=()=>{voice.cancel();player.reset();};
 $('speed').onchange=()=>{player.speed=Number($('speed').value);};
 $('gridToggle').onchange=()=>{grid=$('gridToggle').checked?'notebook':'white';render();};
 $('auxToggle').onchange=()=>{showAux=$('auxToggle').checked;render();};
 $('toolToggle').onchange=()=>{showTools=$('toolToggle').checked;render();};
 $('exportButton').onclick=exportSvg;
 
-document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause();});
+// Fullscreen & Zoom controls
+if($('fullscreenBtn'))$('fullscreenBtn').onclick=()=>fullscreen.toggle();
+if($('zoomIn'))$('zoomIn').onclick=()=>zoom.zoomIn();
+if($('zoomOut'))$('zoomOut').onclick=()=>zoom.zoomOut();
+if($('zoomReset'))$('zoomReset').onclick=()=>zoom.reset();
+if($('rotateHintClose'))$('rotateHintClose').onclick=()=>{rotateHintDismissed=true;syncFullscreenUI();};
+if($('guideCollapseBtn'))$('guideCollapseBtn').onclick=()=>fullscreen.toggleGuideCollapsed();
+if($('fontSizeSelect'))$('fontSizeSelect').onchange=()=>fullscreen.setFontSize($('fontSizeSelect').value);
+
+// Voice guidance controls
+if($('voiceToggle')){
+ $('voiceToggle').onclick=()=>{
+  const nextOn=!voice.enabled;
+  voice.setEnabled(nextOn,{fromUserGesture:true});
+  if(nextOn){
+   if(!voice.hasVietnameseVoice){
+    voice.refreshVoices();
+   }
+   if(voice.hasVietnameseVoice){
+    const st=currentDisplayedStep();
+    const token=player.generation;
+    if(st)voice.speakStep(st,{onEnd:()=>player.notifyAudioDone(token)});
+   }else if(voice.missingVoiceMessage){
+    note(voice.missingVoiceMessage);
+   }
+  }else{
+   player.notifyAudioDone(player.generation);
+  }
+ };
+}
+if($('speakStep')){
+ $('speakStep').onclick=()=>{
+  voice.userActivated=true;
+  const st=currentDisplayedStep();
+  if(!st)return;
+  const res=voice.speakStep(st,{force:true});
+  if(!res.spoken&&voice.missingVoiceMessage)note(voice.missingVoiceMessage);
+ };
+}
+if($('voiceRate'))$('voiceRate').onchange=()=>voice.setRate(Number($('voiceRate').value));
+if($('voiceSelect'))$('voiceSelect').onchange=()=>voice.setVoice($('voiceSelect').value);
+
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  player.pause();
+  voice.cancel();
+ }
+});
+window.addEventListener?.('pagehide',()=>{player.pause();voice.cancel();});
+window.addEventListener?.('beforeunload',()=>{voice.cancel();});
+
 document.addEventListener('keydown',e=>{
  if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName))return;
  if(e.key==='Escape')setDrawer(false);
  if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}
  else if(e.key==='ArrowLeft'){e.preventDefault();player.previous();}
- else if(e.code==='Space'){e.preventDefault();if((player.state.busy&&!player.state.paused)||player.state.auto)$('pause')?.click();else player.togglePlay();}
+ else if(e.code==='Space'){e.preventDefault();if(!player.state.paused&&(player.state.busy||player.state.auto||player.state.waitingForAudio))$('pause')?.click();else player.togglePlay();}
 });
 
+syncZoomUI();
+syncFullscreenUI();
+syncVoiceUI();
 const initial=decodeURIComponent(window.location.hash.replace('#',''));
 choose(lessonLookup.has(initial)?initial:'H6-13');

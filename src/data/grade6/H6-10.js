@@ -7,9 +7,10 @@ import {
  verifySegmentLength
 } from '../../core/geometry.js';
 
-const step=(title,teacher,warning,action,instrument='none',duration=1350,afterTool=null,check='')=>({
+const step=(title,teacher,warning,action,instrument='none',duration=1350,afterTool=null,check='',speechText='')=>({
  title,
  teacher,
+ speechText:speechText||undefined,
  warning,
  action,
  instrument,
@@ -19,6 +20,16 @@ const step=(title,teacher,warning,action,instrument='none',duration=1350,afterTo
 });
 
 const formatCm=val=>Number.isInteger(val)?String(val):String(val).replace('.',',');
+const VI_DIGITS={'0':'không','1':'một','2':'hai','3':'ba','4':'bốn','5':'năm','6':'sáu','7':'bảy','8':'tám','9':'chín','10':'mười','11':'mười một','12':'mười hai'};
+const speakCm=val=>{
+ const key=String(val);
+ if(key in VI_DIGITS)return `${VI_DIGITS[key]} xăng-ti-mét`;
+ const parts=key.split('.');
+ if(parts.length===2&&parts[0] in VI_DIGITS&&parts[1] in VI_DIGITS){
+  return `${VI_DIGITS[parts[0]]} phẩy ${VI_DIGITS[parts[1]]} xăng-ti-mét`;
+ }
+ return `${formatCm(val)} xăng-ti-mét`;
+};
 
 /**
  * H6-10 – Vẽ đoạn thẳng có độ dài cho trước.
@@ -43,6 +54,7 @@ export function createH610SegmentLesson({
  }
 
  const cmText=formatCm(lengthCm);
+ const cmSpeech=speakCm(lengthCm);
  const RULER_LEN=Math.max(400,Math.ceil(lengthCm+2)*unitsPerCm);
  const nearOrigin=[A[0]-20,A[1]+68];
  const nearAngle=angleRad+0.14;
@@ -101,7 +113,10 @@ export function createH610SegmentLesson({
     'Chấm nhỏ thôi em nhé. Chấm quá to sẽ khó đo chính xác.',
     {type:'point',p:A,name:'A',aux:false,dx:-14,dy:-6,smoothTouch:true},
     'pencil',
-    950
+    950,
+    null,
+    '',
+    'Em chấm một điểm nhỏ trên giấy và gọi là A.'
    ),
    // Bước 02
    step(
@@ -119,7 +134,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1250,
-    {kind:'ruler',a:nearOrigin,b:rulerNearB}
+    {kind:'ruler',a:nearOrigin,b:rulerNearB},
+    '',
+    'Em cầm thước thẳng và đặt gần điểm A.'
    ),
    // Bước 03
    step(
@@ -140,7 +157,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1300,
-    {kind:'ruler',a:A,b:rulerTiltedB,markHighlights:[{cm:0,label:'0'}]}
+    {kind:'ruler',a:A,b:rulerTiltedB,markHighlights:[{cm:0,label:'0'}]},
+    '',
+    'Em đặt vạch số không của thước trùng với điểm A.'
    ),
    // Bước 04
    step(
@@ -158,7 +177,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1350,
-    {kind:'ruler',a:A,b:rulerEndB,markHighlights:[{cm:0,label:'0'}]}
+    {kind:'ruler',a:A,b:rulerEndB,markHighlights:[{cm:0,label:'0'}]},
+    '',
+    'Em giữ thước thẳng, hướng từ A sang bên phải.'
    ),
    // Bước 05
    step(
@@ -185,7 +206,9 @@ export function createH610SegmentLesson({
      b:rulerEndB,
      markHighlights:[{cm:0,label:'0'},{cm:lengthCm,label:`${cmText} cm`}],
      guidePoint:B
-    }
+    },
+    '',
+    `Em tìm vạch ${cmSpeech} trên thước.`
    ),
    // Bước 06
    step(
@@ -209,7 +232,9 @@ export function createH610SegmentLesson({
     },
     'pencil',
     1050,
-    {kind:'ruler',a:A,b:rulerEndB}
+    {kind:'ruler',a:A,b:rulerEndB},
+    '',
+    `Em chấm điểm B đúng tại vạch ${cmSpeech}.`
    ),
    // Bước 07
    step(
@@ -229,7 +254,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1200,
-    {kind:'ruler',a:loweredOrigin,b:rulerLoweredB,opacity:.95}
+    {kind:'ruler',a:loweredOrigin,b:rulerLoweredB,opacity:.95},
+    '',
+    'Em nhấc thước lên để quan sát hai điểm A và B.'
    ),
    // Bước 08
    step(
@@ -248,7 +275,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1300,
-    {kind:'ruler',a:A,b:rulerEndB}
+    {kind:'ruler',a:A,b:rulerEndB},
+    '',
+    'Em đặt mép thước đi qua đúng cả hai điểm A và B.'
    ),
    // Bước 09
    step(
@@ -265,7 +294,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1650,
-    {kind:'rulerWithPencil',a:A,b:rulerEndB,pencilAt:B}
+    {kind:'rulerWithPencil',a:A,b:rulerEndB,pencilAt:B},
+    '',
+    'Em giữ thước rồi kẻ một nét từ A đến B.'
    ),
    // Bước 10
    step(
@@ -282,7 +313,9 @@ export function createH610SegmentLesson({
     },
     'pencil',
     950,
-    {kind:'ruler',a:A,b:rulerEndB}
+    {kind:'ruler',a:A,b:rulerEndB},
+    '',
+    'Em nhấc đầu bút chì khỏi điểm B.'
    ),
    // Bước 11
    step(
@@ -302,7 +335,9 @@ export function createH610SegmentLesson({
     },
     'ruler',
     1150,
-    null
+    null,
+    '',
+    'Em nhấc thước ra để nhìn rõ đoạn thẳng A B.'
    ),
    // Bước 12
    step(
@@ -329,7 +364,9 @@ export function createH610SegmentLesson({
      b:rulerEndB,
      markHighlights:[{cm:0,label:'0'},{cm:lengthCm,label:`${cmText} cm`}],
      sweepToCm:lengthCm
-    }
+    },
+    '',
+    `Em đặt lại vạch số không tại A và kiểm tra xem điểm B có trùng vạch ${cmSpeech} không.`
    ),
    // Bước 13
    step(
@@ -356,7 +393,8 @@ export function createH610SegmentLesson({
     'none',
     1350,
     null,
-    `Đạt nếu A, B phân biệt và AB = ${cmText} cm.`
+    `Đạt nếu A, B phân biệt và AB = ${cmText} cm.`,
+    `Em đã vẽ được đoạn thẳng A B dài ${cmSpeech}.`
    )
   ]
  };
