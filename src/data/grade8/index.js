@@ -5,6 +5,7 @@ import {createBatch4Lessons} from './batch4-thales.js';
 import {createBatch5Lessons} from './batch5-coordinates.js';
 import {createBatch6Lessons} from './batch6-similarity.js';
 import {createBatch7Lessons} from './batch7-pythagoras.js';
+import {createBatch8Lessons} from './batch8-pyramids3d.js';
 
 export function createGrade8Lessons(){
  return [
@@ -14,6 +15,7 @@ export function createGrade8Lessons(){
   ...createBatch4Lessons(),
   ...createBatch5Lessons(),
   ...createBatch6Lessons(),
-  ...createBatch7Lessons()
+  ...createBatch7Lessons(),
+  ...createBatch8Lessons()
  ];
 }
