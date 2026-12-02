@@ -207,7 +207,55 @@ function drawPaperFold(a,u){
  return '';
 }
 
-const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar','pieSector','chartLine','paperFold']);
+function drawParallelMarks(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const drawOne=(pa,pb,count,prog)=>{
+  if(prog<=0)return '';
+  const mid=lerp(pa,pb,.5),theta=angle(pa,pb),drawn=Math.max(1,count||1);
+  return Array.from({length:drawn},(_,i)=>{
+   const tip=polar(mid,(i-(drawn-1)/2)*9+3,theta);
+   const wing1=polar(tip,8.5*prog,theta+Math.PI*0.76);
+   const wing2=polar(tip,8.5*prog,theta-Math.PI*0.76);
+   return `<path d="${line(wing1,tip)} ${line(wing2,tip)}" fill="none" stroke="#0c7866" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-shape="parallel-mark"/>`;
+  }).join('');
+ };
+ const list=Array.isArray(a.pairs)&&a.pairs.length?a.pairs:[{a:a.a,b:a.b,count:a.count||1}];
+ const n=list.length;
+ return list.map((p,idx)=>drawOne(p.a,p.b,p.count??a.count??1,clamp(progress*n-idx,0,1))).join('');
+}
+
+function drawCoordGrid(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const O=a.origin||[480,300],unit=a.unit||42;
+ const xMin=a.xMin??-5,xMax=a.xMax??5,yMin=a.yMin??-3,yMax=a.yMax??4;
+ const xL=[O[0]+(xMin-0.6)*unit,O[1]],xR=[O[0]+(xMax+0.7)*unit,O[1]];
+ const yB=[O[0],O[1]-(yMin-0.6)*unit],yT=[O[0],O[1]-(yMax+0.7)*unit];
+ const uX=clamp(progress/.45,0,1),uY=clamp((progress-.35)/.45,0,1),uT=clamp((progress-.65)/.35,0,1);
+ let grid='',ticks='';
+ if(uT>0){
+  for(let x=xMin;x<=xMax;x++){
+   if(x===0)continue;
+   const px=O[0]+x*unit;
+   if(a.showSubGrid!==false)grid+=`<path d="M${px.toFixed(1)} ${yT[1].toFixed(1)}V${yB[1].toFixed(1)}" stroke="#e3eef2" stroke-width="1" opacity="${uT.toFixed(3)}"/>`;
+   ticks+=`<g opacity="${uT.toFixed(3)}"><path d="M${px.toFixed(1)} ${(O[1]-4.5).toFixed(1)}V${(O[1]+4.5).toFixed(1)}" stroke="#23485a" stroke-width="1.6"/><text x="${px.toFixed(1)}" y="${(O[1]+19).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#23485a">${x}</text></g>`;
+  }
+  for(let y=yMin;y<=yMax;y++){
+   if(y===0)continue;
+   const py=O[1]-y*unit;
+   if(a.showSubGrid!==false)grid+=`<path d="M${xL[0].toFixed(1)} ${py.toFixed(1)}H${xR[0].toFixed(1)}" stroke="#e3eef2" stroke-width="1" opacity="${uT.toFixed(3)}"/>`;
+   ticks+=`<g opacity="${uT.toFixed(3)}"><path d="M${(O[0]-4.5).toFixed(1)} ${py.toFixed(1)}H${(O[0]+4.5).toFixed(1)}" stroke="#23485a" stroke-width="1.6"/><text x="${(O[0]-10).toFixed(1)}" y="${(py+4).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="#23485a">${y}</text></g>`;
+  }
+ }
+ const curXR=lerp(xL,xR,uX),curYT=lerp(yB,yT,uY);
+ const ox=`<path d="${line(xL,curXR)}" stroke="#1b3a4b" stroke-width="2.6" stroke-linecap="round"/>`+(uX>.9?`<path d="M${(xR[0]-9).toFixed(1)} ${(xR[1]-4.5).toFixed(1)}L${xR[0].toFixed(1)} ${xR[1].toFixed(1)}L${(xR[0]-9).toFixed(1)} ${(xR[1]+4.5).toFixed(1)}" fill="none" stroke="#1b3a4b" stroke-width="2.4"/><text x="${(xR[0]+12).toFixed(1)}" y="${(xR[1]+5).toFixed(1)}" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="#1b3a4b">x</text>`:'');
+ const oy=uY>0?`<path d="${line(yB,curYT)}" stroke="#1b3a4b" stroke-width="2.6" stroke-linecap="round"/>`+(uY>.9?`<path d="M${(yT[0]-4.5).toFixed(1)} ${(yT[1]+9).toFixed(1)}L${yT[0].toFixed(1)} ${yT[1].toFixed(1)}L${(yT[0]+4.5).toFixed(1)} ${(yT[1]+9).toFixed(1)}" fill="none" stroke="#1b3a4b" stroke-width="2.4"/><text x="${(yT[0]+14).toFixed(1)}" y="${(yT[1]+6).toFixed(1)}" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="#1b3a4b">y</text>`:''):'';
+ const oLbl=uT>.2?`<text x="${(O[0]-12).toFixed(1)}" y="${(O[1]+19).toFixed(1)}" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#1b3a4b">O</text>`:'';
+ return `<g data-shape="coord-grid">${grid}${ox}${oy}${ticks}${oLbl}</g>`;
+}
+
+const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','parallelMarks','coordGrid','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar','pieSector','chartLine','paperFold']);
 
 function draw(a,t){
  if(!a)return '';
@@ -242,6 +290,8 @@ function draw(a,t){
   case 'chartBar':return drawChartBar(a,u);
   case 'pieSector':return drawPieSector(a,u);
   case 'chartLine':return drawChartLine(a,u);
+  case 'parallelMarks':return drawParallelMarks(a,u);
+  case 'coordGrid':return drawCoordGrid(a,u);
   case 'paperFold':return (a.phase==='sheet'||a.phase==='unfold')?drawPaperFold(a,u):'';
   case 'ticks':{
    const drawOne=(pa,pb,count,prog)=>{
@@ -588,6 +638,17 @@ function toolVisual(a,raw,m,u,lesson){
  if(a.type==='paperFold'&&(a.phase==='fold'||a.phase==='crease')){
   return drawPaperFold(a,raw);
  }
+ if(a.type==='parallelMarks'){
+  const list=Array.isArray(a.pairs)&&a.pairs.length?a.pairs:[{a:a.a,b:a.b}];
+  const idx=Math.min(list.length-1,Math.floor(clamp(raw,0,.9999)*list.length));
+  return resting+pencil(lerp(list[idx].a,list[idx].b,.5),-45,.7,'g');
+ }
+ if(a.type==='coordGrid'){
+  const O=a.origin||[480,300],unit=a.unit||42;
+  if(raw<.45)return ruler([O[0]-220,O[1]],[O[0]+220,O[1]]);
+  if(raw<.8)return setSquare(O,[O[0]+200,O[1]],'g',.9,{side:-1,size:210});
+  return '';
+ }
  if(a.type==='finishSummary'){
   if(!a.fadeFromTool||raw>=.48)return '';
   const tOut=clamp(raw/.48,0,1);
@@ -700,7 +761,7 @@ export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,sh
 
  if(current){
   const a=current.action;
-  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','chartBar','pieSector','chartLine'].includes(a.type);
+  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','parallelMarks','chartBar','pieSector','chartLine'].includes(a.type);
   const u=isStroke?strokeProgress:raw;
   if(a&&PERSISTENT_TYPES.has(a.type)){
    const body=draw(a,u);

@@ -229,3 +229,49 @@ export function triangleOrthocenter(A,B,C){
  if(!H)throw new Error('Ba đỉnh thẳng hàng, không xác định được trực tâm.');
  return H;
 }
+/** Strict segment-segment proper intersection test for simple-polygon validation. */
+export function segmentsIntersectProperOrShared(a,b,c,d,tol=1e-7){
+ const o1=cross2([b[0]-a[0],b[1]-a[1]],[c[0]-a[0],c[1]-a[1]]);
+ const o2=cross2([b[0]-a[0],b[1]-a[1]],[d[0]-a[0],d[1]-a[1]]);
+ const o3=cross2([d[0]-c[0],d[1]-c[1]],[a[0]-c[0],a[1]-c[1]]);
+ const o4=cross2([d[0]-c[0],d[1]-c[1]],[b[0]-c[0],b[1]-c[1]]);
+ if((o1>tol&&o2<-tol||o1<-tol&&o2>tol)&&(o3>tol&&o4<-tol||o3<-tol&&o4>tol))return true;
+ if(Math.abs(o1)<=tol&&pointSegmentDistance(c,a,b)<=tol)return true;
+ if(Math.abs(o2)<=tol&&pointSegmentDistance(d,a,b)<=tol)return true;
+ if(Math.abs(o3)<=tol&&pointSegmentDistance(a,c,d)<=tol)return true;
+ if(Math.abs(o4)<=tol&&pointSegmentDistance(b,c,d)<=tol)return true;
+ return false;
+}
+export function verifySimpleQuad(A,B,C,D,tol=1e-5){
+ const edges=[[A,B],[B,C],[C,D],[D,A]];
+ const lengths=edges.map(([p,q])=>dist(p,q));
+ const nonDegenerate=lengths.every(l=>l>tol)&&!isCollinear(A,B,C,tol)&&!isCollinear(B,C,D,tol)&&!isCollinear(C,D,A,tol)&&!isCollinear(D,A,B,tol);
+ const selfCross=segmentsIntersectProperOrShared(A,B,C,D)||segmentsIntersectProperOrShared(B,C,D,A);
+ const angA=angleBetweenRaysDeg(A,B,D),angB=angleBetweenRaysDeg(B,A,C),angC=angleBetweenRaysDeg(C,B,D),angD=angleBetweenRaysDeg(D,A,C);
+ // Signed polygon area x2
+ const area2=Math.abs((A[0]*B[1]-B[0]*A[1])+(B[0]*C[1]-C[0]*B[1])+(C[0]*D[1]-D[0]*C[1])+(D[0]*A[1]-A[0]*D[1]));
+ return {lengths,angA,angB,angC,angD,area:area2/2,nonDegenerate,selfCross,verified:Boolean(nonDegenerate&&!selfCross&&area2>tol)};
+}
+export function mathToSvg(origin,unit,x,y){
+ return [origin[0]+x*unit,origin[1]-y*unit];
+}
+export function svgToMath(origin,unit,p){
+ return [(p[0]-origin[0])/unit,(origin[1]-p[1])/unit];
+}
+// 3D Euclidean helpers for Grade 8 regular pyramids (Z-up, right-handed)
+export const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+export const add3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+export const scale3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+export const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+export const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+export const dist3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+/**
+ * Oblique axonometric projection from 3D (X right, Y depth-into-page, Z up)
+ * onto 2D SVG (x right, y down). Preserves parallelism and vertical height axis.
+ */
+export function project3DTo2D(p3,origin2D=[480,365],{depthRatio=0.48,depthAngleRad=-Math.PI/5.2}={}){
+ const [X,Y,Z]=p3;
+ const sx=origin2D[0]+X+Y*depthRatio*Math.cos(depthAngleRad);
+ const sy=origin2D[1]-Z+Y*depthRatio*Math.sin(depthAngleRad);
+ return [sx,sy];
+}
