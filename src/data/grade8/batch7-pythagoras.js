@@ -54,7 +54,7 @@ export function createH825HomothetyScaleLesson({mode='enlarge',includeVariants=t
   `Tỉ số ba cạnh tương ứng: A'B'/AB = B'C'/BC = C'A'/CA = ${kLabel} ⇒ ΔA'B'C' đồng dạng phối cảnh với ΔABC.`
  ];
  const base={
-  id:'H8-25',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-25',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Phóng to, thu nhỏ hình theo tỉ số đồng dạng · ${cfg.titleTag}`,sidebarTitle:'Phóng to, thu nhỏ hình theo tỉ số',
   subtitle:`Từ tâm phối cảnh O kẻ các tia qua A, B, C và lấy OA' = ${kLabel}·OA, OB' = ${kLabel}·OB, OC' = ${kLabel}·OC`,
   problem:`Cho tam giác ABC và tâm O. Hãy dựng tam giác A'B'C' là hình đồng dạng phối cảnh của tam giác ABC tâm O theo tỉ số k = ${kLabel}.`,
@@ -114,7 +114,7 @@ export function createH826PythagorasSquaresLesson(){
   'Diện tích hình vuông trên cạnh huyền: S₃ = 5² = 25 = 9 + 16 ⇒ AB² + AC² = BC².'
  ];
  return {
-  id:'H8-26',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-26',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác vuông và ba hình vuông minh họa Định lí Pythagore',sidebarTitle:'Minh họa Định lí Pythagore',
   subtitle:'Tam giác vuông ABC (3 – 4 – 5) cùng ba hình vuông dựng trên hai cạnh góc vuông và cạnh huyền: 3² + 4² = 5²',
   problem:'Vẽ tam giác vuông ABC vuông tại A có AB = 3 đơn vị, AC = 4 đơn vị, cạnh huyền BC = 5 đơn vị; lần lượt dựng ba hình vuông ra phía ngoài trên ba cạnh để minh họa hệ thức AB² + AC² = BC².',
@@ -158,7 +158,7 @@ export function createH827RightTriangleAltitudeLesson(){
   `Chân đường cao H nằm trên cạnh huyền AB và CH = ${chCm.toFixed(1).replace('.',',')} cm.`
  ];
  return {
-  id:'H8-27',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-27',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường cao từ đỉnh góc vuông tới cạnh huyền',sidebarTitle:'Đường cao ứng với cạnh huyền',
   subtitle:'Tam giác ABC vuông tại C, đặt ê-ke trượt trên cạnh huyền AB để hạ đường cao CH ⊥ AB',
   problem:'Cho tam giác ABC vuông tại C (AC = 6 cm, BC = 8 cm, cạnh huyền AB = 10 cm). Hãy dùng ê-ke hạ đường cao CH từ đỉnh góc vuông C xuống cạnh huyền AB.',
@@ -206,7 +206,7 @@ export function createH828HypotenuseProjectionsLesson(){
   `Đoạn HB = ${hbCm.toFixed(1).replace('.',',')} cm là hình chiếu của cạnh góc vuông BC (8 cm) trên AB; AH + HB = ${abCm} cm = AB.`
  ];
  return {
-  id:'H8-28',grade:8,chapter:CH9,template:'v4',sourceType:'Web – Mở rộng',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-28',grade:8,chapter:CH9,template:'v4',sourceType:'Web – Mở rộng',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ và đo hai đoạn hình chiếu trên cạnh huyền của tam giác vuông',sidebarTitle:'Hai đoạn hình chiếu trên cạnh huyền',
   subtitle:'Hạ đường cao CH ⊥ AB, xác định hình chiếu AH của AC và hình chiếu HB của BC trên cạnh huyền AB (bổ trợ Toán 8)',
   problem:'Cho tam giác ABC vuông tại C (AC = 6 cm, BC = 8 cm, AB = 10 cm). Hạ đường cao CH xuống cạnh huyền AB, đánh dấu và đo hai đoạn hình chiếu AH, HB trên cạnh huyền để quan sát mối liên hệ đồng dạng.',

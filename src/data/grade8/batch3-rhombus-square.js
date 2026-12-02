@@ -38,7 +38,7 @@ export function createH809RhombusDiagonalsLesson({acCm=7,bdCm=4.5}={}){
  const proof={acCm,bdCm,sideCm:s/SVG_UNITS_PER_CM,sidesEqual,perpDiags,bisect,verified:sidesEqual&&perpDiags&&bisect};
  const checkItems=[`AC ⊥ BD tại trung điểm chung O (OA = OC = ${fmtCm(acCm/2)} cm, OB = OD = ${fmtCm(bdCm/2)} cm).`,`Bốn cạnh bằng nhau: AB = BC = CD = DA ≈ ${(s/SVG_UNITS_PER_CM).toFixed(2)} cm.`,'Tứ giác có hai đường chéo vuông góc với nhau tại trung điểm mỗi đường là hình thoi.'];
  return {
-  id:'H8-09',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-09',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình thoi bằng hai đường chéo',sidebarTitle:'Hình thoi qua hai đường chéo',
   subtitle:`AC = ${fmtCm(acCm)} cm và BD = ${fmtCm(bdCm)} cm vuông góc tại trung điểm chung O`,
   problem:`Dựng hình thoi ABCD biết hai đường chéo AC = ${fmtCm(acCm)} cm và BD = ${fmtCm(bdCm)} cm.`,
@@ -83,7 +83,7 @@ export function createH810SquareSideLesson({sideCm=4.5}={}){
  const proof={sideCm,sidesEqual,allRight,verified:sidesEqual&&allRight};
  const checkItems=[`Bốn cạnh bằng nhau: AB = BC = CD = DA = ${fmtCm(sideCm)} cm.`,'Bốn góc đều bằng 90° (tích vô hướng bằng 0).','Tứ giác có bốn góc vuông và bốn cạnh bằng nhau là hình vuông.'];
  return {
-  id:'H8-10',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-10',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình vuông biết độ dài cạnh',sidebarTitle:'Dựng hình vuông biết cạnh',
   subtitle:`Vẽ AB = ${fmtCm(sideCm)} cm, dựng hai tia vuông góc cùng phía tại A, B, lấy AD = BC = AB rồi nối CD`,
   problem:`Dựng hình vuông ABCD biết độ dài cạnh bằng ${fmtCm(sideCm)} cm.`,
@@ -125,7 +125,7 @@ export function createH811SquareDiagonalLesson({diagCm=6.5}={}){
  const proof={diagCm,sideCm:s/SVG_UNITS_PER_CM,sidesEqual,perpDiags,allRight,equalDiags:Math.abs(dist(A,C)-dist(B,D))<1e-6,verified:sidesEqual&&perpDiags&&allRight};
  const checkItems=[`Hai đường chéo bằng nhau: AC = BD = ${fmtCm(diagCm)} cm.`,'AC ⊥ BD và cắt nhau tại trung điểm chung O (OA = OB = OC = OD).',`Bốn cạnh bằng nhau (≈ ${proof.sideCm.toFixed(2)} cm) và bốn góc 90° ⇒ ABCD là hình vuông.`];
  return {
-  id:'H8-11',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-11',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình vuông biết độ dài đường chéo',sidebarTitle:'Dựng hình vuông biết đường chéo',
   subtitle:`Vẽ AC = ${fmtCm(diagCm)} cm, dựng đường vuông góc tại trung điểm O và mở compa bán kính OA lấy B, D`,
   problem:`Dựng hình vuông ABCD biết độ dài đường chéo AC = ${fmtCm(diagCm)} cm.`,

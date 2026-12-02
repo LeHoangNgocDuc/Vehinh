@@ -99,7 +99,7 @@ export function createH829RegularTriangularPyramidLesson({R3=145,H3=225}={}){
   'Quy ước biểu diễn phẳng: các cạnh nhìn thấy (AB, BC, SA, SB, SC) vẽ nét liền; cạnh khuất (AC) và đường bên trong (AM, BN, SO) vẽ nét đứt.'
  ];
  return {
-  id:'H8-29',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-29',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ biểu diễn hình chóp tam giác đều S.ABC',sidebarTitle:'Vẽ hình chóp tam giác đều S.ABC',
   subtitle:'Biểu diễn đáy tam giác đều ABC trong phép chiếu xiên, xác định trọng tâm O, dựng trục cao SO và nối SA, SB, SC',
   problem:'Vẽ hình biểu diễn của hình chóp tam giác đều S.ABC trên mặt phẳng, phân biệt đúng cạnh nhìn thấy (nét liền) và cạnh bị che khuất (nét đứt).',
@@ -172,7 +172,7 @@ export function createH830RegularSquarePyramidLesson({halfSide3=115,H3=225}={}){
   'Quy ước thấy – khuất: AB, AD, SA và AC, BD, SO vẽ nét đứt; BC, CD, SB, SC, SD vẽ nét liền.'
  ];
  return {
-  id:'H8-30',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-30',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ biểu diễn hình chóp tứ giác đều S.ABCD',sidebarTitle:'Vẽ hình chóp tứ giác đều S.ABCD',
   subtitle:'Vẽ đáy hình vuông thành hình bình hành ABCD, lấy giao hai đường chéo O, dựng trục đứng SO và nối bốn cạnh bên',
   problem:'Vẽ hình biểu diễn của hình chóp tứ giác đều S.ABCD trên mặt phẳng giấy với đầy đủ quy ước nét liền (cạnh thấy) và nét đứt (cạnh khuất).',
@@ -232,7 +232,7 @@ export function createH831PyramidElementsLesson({halfSide3=115,H3=225}={}){
   `Phân biệt rõ: Chiều cao SO (${proof.heightCm.toFixed(2)} cm) < Trung đoạn SM (${proof.slantHeightCm.toFixed(2)} cm) < Cạnh bên SC (${proof.lateralCm.toFixed(2)} cm).`
  ];
  return {
-  id:'H8-31',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-31',grade:8,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ và ký hiệu chiều cao, trung đoạn, cạnh đáy, cạnh bên của hình chóp đều',sidebarTitle:'Chiều cao & trung đoạn hình chóp đều',
   subtitle:'Làm nổi bật và phân biệt rõ mặt đáy ABCD, mặt bên SCD, chiều cao SO ⊥ (ABCD), trung đoạn SM ⊥ CD và cạnh bên SC',
   problem:'Trên hình chóp tứ giác đều S.ABCD, hãy dựng và ký hiệu rõ các yếu tố: mặt đáy, cạnh đáy, cạnh bên, chiều cao SO và trung đoạn SM; kiểm tra hệ thức vuông góc giữa SO, OM và SM.',

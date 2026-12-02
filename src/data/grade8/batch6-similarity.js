@@ -55,7 +55,7 @@ export function createH821SimilarAALesson({abCm=3.5,angA=55,angB=60,scaleK=1.4}=
   'Kết luận: ΔA\'B\'C\' ∽ ΔABC theo trường hợp góc–góc (g.g).'
  ];
  return {
-  id:'H8-21',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-21',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai tam giác đồng dạng theo trường hợp góc–góc (g.g)',sidebarTitle:'Đồng dạng trường hợp góc–góc',
   subtitle:`Tam giác mẫu ABC (∠A = ${angA}°, ∠B = ${angB}°) và dựng ΔA'B'C' có hai góc tương ứng bằng nhau với tỉ số k = ${fmtCm(scaleK)}`,
   problem:`Cho tam giác mẫu ABC có AB = ${fmtCm(abCm)} cm, ∠A = ${angA}°, ∠B = ${angB}°. Dựng tam giác A'B'C' đồng dạng với ABC theo tỉ số đồng dạng k = ${fmtCm(scaleK)} bằng trường hợp góc–góc.`,
@@ -107,7 +107,7 @@ export function createH822SimilarSSSLesson({abCm=3.5,acCm=3,bcCm=2.8,scaleK=1.4}
   'Ba góc tương ứng tự động bằng nhau ⇒ ΔA\'B\'C\' ∽ ΔABC (c.c.c).'
  ];
  return {
-  id:'H8-22',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-22',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai tam giác đồng dạng theo trường hợp cạnh–cạnh–cạnh (c.c.c)',sidebarTitle:'Đồng dạng cạnh–cạnh–cạnh',
   subtitle:`Nhân cả ba cạnh tam giác mẫu với k = ${fmtCm(scaleK)} rồi dựng ΔA'B'C' bằng thước thẳng và compa`,
   problem:`Cho tam giác ABC có AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm, BC = ${fmtCm(bcCm)} cm. Dựng tam giác A'B'C' đồng dạng với ABC theo tỉ số k = ${fmtCm(scaleK)} (trường hợp c.c.c).`,
@@ -155,7 +155,7 @@ export function createH823SimilarSASLesson({abCm=3.5,acCm=2.8,angA=60,scaleK=1.4
   `Cạnh thứ ba cũng tự động tỉ lệ B'C'/BC = ${fmtCm(scaleK)} ⇒ ΔA'B'C' ∽ ΔABC (c.g.c).`
  ];
  return {
-  id:'H8-23',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-23',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai tam giác đồng dạng theo trường hợp cạnh–góc–cạnh (c.g.c)',sidebarTitle:'Đồng dạng cạnh–góc–cạnh',
   subtitle:`Nhân hai cạnh AB, AC với k = ${fmtCm(scaleK)} và giữ nguyên góc xen giữa ∠A' = ∠A = ${angA}°`,
   problem:`Cho tam giác ABC có AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm và góc xen giữa ∠A = ${angA}°. Dựng tam giác A'B'C' đồng dạng với ABC theo tỉ số k = ${fmtCm(scaleK)} (trường hợp c.g.c).`,
@@ -200,7 +200,7 @@ export function createH824ParallelSimilarTriangleLesson({ratio=0.6,ratioLabel='3
   `Ba cặp cạnh tương ứng tỉ lệ: AD/AB = AE/AC = DE/BC = ${ratioLabel} ⇒ ΔADE ∽ ΔABC.`
  ];
  return {
-  id:'H8-24',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-24',grade:8,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác đồng dạng bằng đường thẳng song song một cạnh',sidebarTitle:'Tam giác đồng dạng nhờ đường song song',
   subtitle:`Trên cạnh AB lấy D (AD/AB = ${ratioLabel}), trượt ê-ke kẻ DE ∥ BC cắt AC tại E tạo ΔADE ∽ ΔABC`,
   problem:`Cho tam giác ABC và điểm D trên cạnh AB sao cho AD / AB = ${ratioLabel}. Kẻ đường thẳng qua D song song với BC cắt AC tại E để được tam giác ADE đồng dạng với tam giác ABC.`,

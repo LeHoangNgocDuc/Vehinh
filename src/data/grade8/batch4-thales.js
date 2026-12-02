@@ -51,7 +51,7 @@ export function createH812SegmentRatioLesson({abCm=4,num=2,den=3}={}){
   `Tỉ số AB / CD = ${fmtCm(abCm)} / ${fmtCm(cdCm)} = ${num}/${den} (sai số 0).`
  ];
  return {
-  id:'H8-12',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-12',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai đoạn thẳng theo tỉ số độ dài cho trước',sidebarTitle:'Hai đoạn thẳng theo tỉ số',
   subtitle:`Cho AB = ${fmtCm(abCm)} cm và tỉ số AB / CD = ${num}/${den} ⇒ tính và dựng CD = ${fmtCm(cdCm)} cm`,
   problem:`Vẽ đoạn thẳng AB = ${fmtCm(abCm)} cm và đoạn thẳng CD sao cho tỉ số độ dài AB / CD = ${num}/${den}.`,
@@ -93,7 +93,7 @@ export function createH813ThalesParallelLesson({ratio=0.5,ratioLabel='1/2',inclu
   `Hệ quả: MN / BC = ${ratioLabel} (≈ ${rBC.toFixed(2)}).`
  ];
  const base={
-  id:'H8-13',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-13',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Kẻ đường thẳng song song với một cạnh tam giác (Định lí Thalès)',sidebarTitle:'Đường song song trong tam giác (Thalès)',
   subtitle:`Qua M trên cạnh AB (AM/AB = ${ratioLabel}), trượt ê-ke kẻ MN ∥ BC cắt AC tại N`,
   problem:`Cho tam giác ABC và điểm M trên cạnh AB sao cho AM / AB = ${ratioLabel}. Qua M kẻ đường thẳng song song với BC cắt AC tại N và kiểm tra tỉ số Thalès.`,
@@ -142,7 +142,7 @@ export function createH814MidsegmentLesson(){
   `Độ dài MN = ${mnCm.toFixed(2)} cm = 1/2 BC (${bcCm.toFixed(2)} cm).`
  ];
  return {
-  id:'H8-14',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-14',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Lấy trung điểm hai cạnh tam giác và vẽ đường trung bình',sidebarTitle:'Đường trung bình của tam giác',
   subtitle:'Xác định trung điểm M của AB, trung điểm N của AC rồi nối đường trung bình MN',
   problem:'Cho tam giác ABC. Xác định trung điểm M của cạnh AB, trung điểm N của cạnh AC, vẽ đường trung bình MN và kiểm tra quan hệ với cạnh BC.',
@@ -180,7 +180,7 @@ export function createH815ThreeMidsegmentsLesson(){
   'Ba đường trung bình chia tam giác ABC thành 4 tam giác nhỏ bằng nhau.'
  ];
  return {
-  id:'H8-15',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-15',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường trung bình của một tam giác',sidebarTitle:'Ba đường trung bình tam giác',
   subtitle:'Xác định ba trung điểm M, N, P rồi lần lượt nối ba đường trung bình MN, NP, PM',
   problem:'Cho tam giác ABC. Xác định trung điểm M, N, P của ba cạnh AB, AC, BC và vẽ đầy đủ ba đường trung bình của tam giác.',
@@ -234,7 +234,7 @@ export function createH816AngleBisectorPropertyLesson(){
   `Tỉ số hai đoạn trên cạnh đối diện: BD / DC = ${bdCm.toFixed(1)} / ${dcCm.toFixed(1)} = 2/3 ⇒ BD / DC = AB / AC.`
  ];
  return {
-  id:'H8-16',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-16',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Minh họa tính chất đường phân giác của tam giác',sidebarTitle:'Tính chất đường phân giác tam giác',
   subtitle:'Dựng phân giác trong AD của góc A bằng compa, cắt BC tại D và kiểm chứng BD / DC = AB / AC',
   problem:`Cho tam giác ABC có AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm, BC = ${fmtCm(bcCm)} cm. Dựng đường phân giác AD của góc A (D ∈ BC) và kiểm tra tỉ số BD / DC với AB / AC.`,

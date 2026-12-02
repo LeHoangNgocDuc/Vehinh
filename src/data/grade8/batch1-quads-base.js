@@ -44,7 +44,7 @@ export function createH801QuadrilateralLesson({
   `Tổng bốn góc trong của tứ giác lồi: ∠A + ∠B + ∠C + ∠D = ${sumAngles.toFixed(0)}°.`
  ];
  return {
-  id:'H8-01',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-01',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tứ giác và hai đường chéo',sidebarTitle:'Vẽ tứ giác và hai đường chéo',
   subtitle:'Chấm bốn đỉnh A, B, C, D không tự cắt, kẻ bốn cạnh, hai đường chéo và kiểm tra tổng góc 360°',
   problem:'Vẽ tứ giác lồi ABCD, kẻ hai đường chéo AC, BD và chỉ rõ bốn góc trong của tứ giác.',
@@ -94,7 +94,7 @@ export function createH802IsoscelesTrapezoidLesson({abCm=7,legCm=4,baseAngleDeg=
   `Hai góc kề đáy AB bằng nhau: ∠A = ∠B = ${baseAngleDeg}°.`
  ];
  return {
-  id:'H8-02',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-02',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình thang cân',sidebarTitle:'Vẽ hình thang cân',
   subtitle:`Đáy lớn AB = ${fmtCm(abCm)} cm, góc ở đáy ∠A = ∠B = ${baseAngleDeg}°, cạnh bên AD = BC = ${fmtCm(legCm)} cm`,
   problem:`Dựng hình thang cân ABCD (AB ∥ CD) biết đáy lớn AB = ${fmtCm(abCm)} cm, góc ở đáy ∠A = ${baseAngleDeg}° và cạnh bên AD = ${fmtCm(legCm)} cm.`,
@@ -135,7 +135,7 @@ export function createH803IsoscelesTrapezoidDiagonalsLesson(){
   'Định lí: Trong hình thang cân, hai đường chéo bằng nhau.'
  ];
  return {
-  id:'H8-03',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-03',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình thang cân và hai đường chéo',sidebarTitle:'Hình thang cân và hai đường chéo',
   subtitle:'Trên hình thang cân ABCD, lần lượt đặt thước kẻ AC, nhấc thước, đặt thước kẻ BD và kiểm tra AC = BD',
   problem:'Cho hình thang cân ABCD (AB ∥ CD). Hãy kẻ hai đường chéo AC, BD và kiểm tra độ dài của chúng.',
@@ -221,7 +221,7 @@ export function createH804ParallelogramLesson({abCm=6,adCm=4,angleADeg=60}={}){
  ];
 
  return {
-  id:'H8-04',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-04',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình bình hành biết hai cạnh kề và một góc',sidebarTitle:'Dựng hình bình hành (2 cạnh kề, 1 góc)',
   subtitle:`Bài mẫu chuẩn Lớp 8: Dựng hình bình hành ABCD biết AB = ${fmtCm(abCm)} cm, AD = ${fmtCm(adCm)} cm, ∠DAB = ${angleADeg}°`,
   problem:`Dựng hình bình hành ABCD biết AB = ${fmtCm(abCm)} cm, AD = ${fmtCm(adCm)} cm và ∠DAB = ${angleADeg}°.`,

@@ -2,7 +2,7 @@
 
 ## 1. Tổng quan kết quả thực hiện
 
-Dự án **Smart Hình Học** đã được nâng cấp trực tiếp và hoàn thiện trọn vẹn **31/31 mã bài mô phỏng Toán 8** (`H8-01` → `H8-31`) theo chương trình GDPT 2018, bộ sách **Kết nối tri thức với cuộc sống** (Tập 1 & Tập 2), tuân thủ tuyệt đối nguyên tắc **giữ nguyên 100% phong cách giao diện, bộ dụng cụ ảo, trình phát từng bước, chế độ toàn màn hình, phóng to/thu nhỏ SVG và giọng đọc tiếng Việt V4** đã nghiệm thu ở Lớp 6 và Lớp 7.
+Dự án **Smart Hình Học** đã được nâng cấp trực tiếp, hoàn thiện và **chính thức nghiệm thu trọn vẹn 31/31 mã bài mô phỏng Toán 8** (`H8-01` → `H8-31`, `status: 'approved'`, `reviewStatus: 'Đã nghiệm thu'`) theo chương trình GDPT 2018, bộ sách **Kết nối tri thức với cuộc sống** (Tập 1 & Tập 2), tuân thủ tuyệt đối nguyên tắc **giữ nguyên 100% phong cách giao diện, bộ dụng cụ ảo, trình phát từng bước, chế độ toàn màn hình, phóng to/thu nhỏ SVG và giọng đọc tiếng Việt V4** đã nghiệm thu ở Lớp 6 và Lớp 7.
 
 - **Không xây dựng lại Web, không tạo bộ dụng cụ riêng hay engine riêng cho Lớp 8.**
 - **Bảo toàn nguyên vẹn:**

@@ -108,7 +108,7 @@ test('Toán 8 Đợt 8 (H8-29..H8-31): Hình chóp tam giác đều & tứ giác
  assert.throws(()=>createH830RegularSquarePyramidLesson({halfSide3:-10,H3:200}));
 });
 
-test('Khối 8 tổng hợp & Hồi quy toàn dự án: Đủ 31/31 bài H8-01..H8-31 chờ nghiệm thu, bảo toàn Khối 6, 7, 9',()=>{
+test('Khối 8 tổng hợp & Hồi quy toàn dự án: Đủ 31/31 bài H8-01..H8-31 đã nghiệm thu, bảo toàn Khối 6, 7, 9',()=>{
  const g8List=createGrade8Lessons();
  assert.equal(g8List.length,31,'Phải có đúng 31 bài Toán 8');
  const expectedIds=Array.from({length:31},(_,i)=>`H8-${String(i+1).padStart(2,'0')}`);
@@ -124,8 +124,8 @@ test('Khối 8 tổng hợp & Hồi quy toàn dự án: Đủ 31/31 bài H8-01..
   assert.ok(l,`Thiếu ${id} trong demos`);
   assert.equal(l.grade,8,id);
   assert.equal(l.template,'v4',id);
-  assert.equal(l.status,'testing',`${id} phải ở trạng thái testing chờ giáo viên nghiệm thu`);
-  assert.equal(l.reviewStatus,'Chờ nghiệm thu',`${id} phải có reviewStatus Chờ nghiệm thu`);
+  assert.equal(l.status,'approved',`${id} phải ở trạng thái approved sau khi giáo viên nghiệm thu`);
+  assert.equal(l.reviewStatus,'Đã nghiệm thu',`${id} phải có reviewStatus Đã nghiệm thu`);
   assert.ok(validSources.has(l.sourceType),`${id} thiếu sourceType hợp lệ`);
   assert.equal(l.proof?.verified,true,`${id} proof.verified`);
   assert.equal(l.validation?.verified,true,`${id} validation.verified`);

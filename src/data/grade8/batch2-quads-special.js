@@ -56,7 +56,7 @@ export function createH805ParallelogramDiagonalsLesson({acCm=7,bdCm=5,diagAngleD
   'Tứ giác có hai đường chéo cắt nhau tại trung điểm mỗi đường là hình bình hành.'
  ];
  return {
-  id:'H8-05',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-05',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình bình hành bằng hai đường chéo',sidebarTitle:'Hình bình hành qua hai đường chéo',
   subtitle:`AC = ${fmtCm(acCm)} cm và BD = ${fmtCm(bdCm)} cm cắt nhau tại trung điểm chung O`,
   problem:`Dựng hình bình hành ABCD biết hai đường chéo AC = ${fmtCm(acCm)} cm và BD = ${fmtCm(bdCm)} cm cắt nhau tại trung điểm chung O (góc giữa hai đường chéo bằng ${diagAngleDeg}°).`,
@@ -107,7 +107,7 @@ export function createH806RectangleSidesLesson({abCm=6.5,adCm=4}={}){
  };
  const checkItems=[`AB = CD = ${fmtCm(abCm)} cm và AD = BC = ${fmtCm(adCm)} cm.`,'Cả bốn góc tại A, B, C, D đều bằng 90° (tích vô hướng bằng 0).','Tứ giác có bốn góc vuông là hình chữ nhật.'];
  return {
-  id:'H8-06',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-06',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình chữ nhật biết chiều dài và chiều rộng',sidebarTitle:'Vẽ hình chữ nhật (dài, rộng)',
   subtitle:`Chiều dài AB = ${fmtCm(abCm)} cm, chiều rộng AD = ${fmtCm(adCm)} cm bằng thước và ê-ke`,
   problem:`Dựng hình chữ nhật ABCD biết chiều dài AB = ${fmtCm(abCm)} cm và chiều rộng AD = ${fmtCm(adCm)} cm.`,
@@ -160,7 +160,7 @@ export function createH807RectangleDiagonalsLesson({diagCm=7,angleDeg=50}={}){
  };
  const checkItems=[`AC = BD = ${fmtCm(diagCm)} cm và OA = OB = OC = OD = ${fmtCm(diagCm/2)} cm.`,'Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường.','Bốn góc của tứ giác ABCD đều bằng 90° ⇒ ABCD là hình chữ nhật.'];
  return {
-  id:'H8-07',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-07',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình chữ nhật từ hai đường chéo',sidebarTitle:'Hình chữ nhật qua hai đường chéo',
   subtitle:`Hai đường chéo AC = BD = ${fmtCm(diagCm)} cm cắt nhau tại trung điểm chung O`,
   problem:`Dựng hình chữ nhật ABCD biết hai đường chéo AC = BD = ${fmtCm(diagCm)} cm cắt nhau tại trung điểm O tạo góc ${angleDeg}°.`,
@@ -207,7 +207,7 @@ export function createH808RhombusSideAngleLesson({sideCm=5,angleDeg=60}={}){
  };
  const checkItems=[`Bốn cạnh bằng nhau: AB = BC = CD = DA = ${fmtCm(sideCm)} cm.`,`Góc ∠DAB = ${angleDeg}°; hai cặp cạnh đối song song.`,'Hai đường chéo AC và BD tự động vuông góc với nhau.'];
  return {
-  id:'H8-08',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-08',grade:8,chapter:CH3,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng hình thoi biết cạnh và một góc',sidebarTitle:'Dựng hình thoi (cạnh, 1 góc)',
   subtitle:`Cạnh AB = ${fmtCm(sideCm)} cm, ∠DAB = ${angleDeg}°, dùng compa lấy AD = AB rồi dựng hai đường song song`,
   problem:`Dựng hình thoi ABCD biết độ dài cạnh bằng ${fmtCm(sideCm)} cm và ∠DAB = ${angleDeg}°.`,

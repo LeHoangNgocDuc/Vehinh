@@ -65,7 +65,7 @@ export function createH817CoordinateAxesLesson(){
   'Các vạch chia đơn vị trên cả hai trục cách đều nhau (OI = OJ = 1 đơn vị).'
  ];
  return {
-  id:'H8-17',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-17',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hệ trục tọa độ vuông góc Oxy và chia đơn vị',sidebarTitle:'Vẽ hệ trục tọa độ Oxy',
   subtitle:'Kẻ trục hoành Ox nằm ngang, dùng ê-ke dựng trục tung Oy ⊥ Ox tại O và chia vạch đơn vị đều nhau',
   problem:'Vẽ hệ trục tọa độ vuông góc Oxy trên mặt phẳng, đánh dấu chiều dương và chia các vạch đơn vị đều nhau trên hai trục.',
@@ -116,7 +116,7 @@ export function createH818PlotPointsLesson({variant='set1',includeVariants=true}
   `Điểm ${cfg.pAxis.name}(${cfg.pAxis.x}; ${cfg.pAxis.y}) có một tọa độ bằng 0 nên nằm ngay trên trục ${cfg.pAxis.axisName}.`
  ];
  const base={
-  id:'H8-18',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-18',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Biểu diễn điểm có tọa độ cho trước trên mặt phẳng Oxy',sidebarTitle:'Biểu diễn điểm trên mặt phẳng Oxy',
   subtitle:`Vẽ đường gióng nét đứt vuông góc với hai trục để xác định ${cfg.label}`,
   problem:`Trên mặt phẳng tọa độ Oxy, hãy biểu diễn các điểm ${cfg.p1.name}(${cfg.p1.x}; ${cfg.p1.y}), ${cfg.p2.name}(${cfg.p2.x}; ${cfg.p2.y}) và điểm nằm trên trục ${cfg.pAxis.name}(${cfg.pAxis.x}; ${cfg.pAxis.y}).`,
@@ -173,7 +173,7 @@ export function createH819LinearFunctionGraphLesson({a=2,b=-2}={}){
   `Đường thẳng đi qua hai điểm phân biệt A, B chính là đồ thị của hàm số ${eqLabel}.`
  ];
  return {
-  id:'H8-19',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-19',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ đồ thị hàm số bậc nhất ${eqLabel}`,sidebarTitle:'Đồ thị hàm số bậc nhất y = ax + b',
   subtitle:`Xác định hai điểm thuộc đồ thị A(${xA}; ${yA}) và B(${x2}; ${y2}) trên Oxy rồi kẻ đường thẳng qua hai điểm`,
   problem:`Vẽ đồ thị của hàm số bậc nhất ${eqLabel} trên mặt phẳng tọa độ Oxy.`,
@@ -246,7 +246,7 @@ export function createH820TwoLinesPositionLesson({mode='intersect',includeVarian
   cfg.rule
  ];
  const base={
-  id:'H8-20',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H8-20',grade:8,chapter:CH7,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ hai đường thẳng và nhận xét vị trí tương đối · ${cfg.label}`,sidebarTitle:'Vị trí tương đối hai đường thẳng',
   subtitle:`So sánh hệ số góc (a₁ = ${cfg.a1}, a₂ = ${cfg.a2}) và tung độ gốc (b₁ = ${cfg.b1}, b₂ = ${cfg.b2})`,
   problem:`Trên cùng mặt phẳng tọa độ Oxy, vẽ hai đường thẳng ${cfg.eq1} và ${cfg.eq2}, từ đó nhận xét vị trí tương đối của chúng.`,
