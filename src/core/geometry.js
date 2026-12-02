@@ -24,6 +24,65 @@ export function shortestAngleLerp(a,b,t){
  return a+delta*t;
 }
 export const cross2=(u,v)=>u[0]*v[1]-u[1]*v[0];
+export const dot2=(u,v)=>u[0]*v[0]+u[1]*v[1];
+export function unitVector(a,b){
+ const d=dist(a,b);
+ if(d<EPS)throw new Error('Hai điểm xác định tia phải phân biệt.');
+ return [(b[0]-a[0])/d,(b[1]-a[1])/d];
+}
+export function angleBetweenRaysDeg(vertex,rayA,rayB){
+ const u=unitVector(vertex,rayA),v=unitVector(vertex,rayB);
+ return Math.acos(clamp(dot2(u,v),-1,1))*180/Math.PI;
+}
+/**
+ * Coordinate-system-independent test for whether point P lies strictly inside
+ * convex angle ∠AOB (0° < ∠AOB < 180°) by decomposing OP = alpha*u + beta*v.
+ */
+export function isStrictlyInsideConvexAngle(point,vertex,rayA,rayB,eps=1e-7){
+ if(dist(vertex,point)<=eps)return false;
+ const u=unitVector(vertex,rayA),v=unitVector(vertex,rayB);
+ const det=cross2(u,v);
+ if(Math.abs(det)<=eps)return false;
+ const w=[point[0]-vertex[0],point[1]-vertex[1]];
+ const alpha=cross2(w,v)/det,beta=cross2(u,w)/det;
+ return alpha>eps&&beta>eps;
+}
+/**
+ * Selects the proper compass intersection P for angle bisector construction
+ * purely via vector geometry (never using screen-coordinate thresholds):
+ * 1) P must lie strictly inside convex angle ∠AOB and not coincide with vertex O.
+ * 2) When two intersections exist inside ∠AOB (e.g. s < r), selects the one on
+ *    the far side of chord MN away from O (maximum projection along u_A + u_B).
+ */
+export function selectBisectorIntersection(intersections,vertex,rayA,rayB,eps=1e-6){
+ if(!Array.isArray(intersections)||!intersections.length)return null;
+ const u=unitVector(vertex,rayA),v=unitVector(vertex,rayB);
+ const bisectorDir=[u[0]+v[0],u[1]+v[1]];
+ const valid=intersections.filter(p=>dist(vertex,p)>eps&&isStrictlyInsideConvexAngle(p,vertex,rayA,rayB,eps));
+ if(!valid.length)return null;
+ return valid.reduce((best,cand)=>{
+  const projBest=dot2([best[0]-vertex[0],best[1]-vertex[1]],bisectorDir);
+  const projCand=dot2([cand[0]-vertex[0],cand[1]-vertex[1]],bisectorDir);
+  return projCand>projBest?cand:best;
+ });
+}
+export function verifyAngleBisector({O,X,Y,M,N,P,r,s},tol=1e-6){
+ const OM=dist(O,M),ON=dist(O,N),MN=dist(M,N),MP=dist(M,P),NP=dist(N,P),OP=dist(O,P);
+ const angleXOY=angleBetweenRaysDeg(O,X,Y);
+ const angleXOP=angleBetweenRaysDeg(O,X,P);
+ const anglePOY=angleBetweenRaysDeg(O,P,Y);
+ const insideAngle=isStrictlyInsideConvexAngle(P,O,X,Y,tol);
+ const validRadius=s>MN/2+tol;
+ const equalRadii=Math.abs(OM-r)<tol&&Math.abs(ON-r)<tol&&Math.abs(OM-ON)<tol;
+ const equalSecondArcs=Math.abs(MP-s)<tol&&Math.abs(NP-s)<tol&&Math.abs(MP-NP)<tol;
+ const distinctFromO=OP>tol;
+ const equalHalfAngles=Math.abs(angleXOP-anglePOY)<1e-5&&Math.abs(angleXOP+anglePOY-angleXOY)<1e-5;
+ return {
+  OM,ON,MN,MP,NP,OP,angleXOY,angleXOP,anglePOY,
+  insideAngle,validRadius,equalRadii,equalSecondArcs,distinctFromO,equalHalfAngles,
+  verified:Boolean(insideAngle&&validRadius&&equalRadii&&equalSecondArcs&&distinctFromO&&equalHalfAngles)
+ };
+}
 export function perpendicularFrame(target,lineA,lineB){
  const length=dist(lineA,lineB);
  if(length<EPS)throw new Error('Không thể đặt ê-ke trên đường thẳng suy biến.');

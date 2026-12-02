@@ -1,25 +1,195 @@
 import {defs,ruler,compass,setSquare,protractor,pencil} from '../instruments/index.js';
-import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,escapeXml,TAU} from '../core/geometry.js';
+import {compassPose} from '../instruments/compass.js';
+import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngleLerp,escapeXml,TAU} from '../core/geometry.js';
+
 const coords=p=>`${Number(p[0].toFixed(3))} ${Number(p[1].toFixed(3))}`;
 const line=(a,b)=>`M${coords(a)} L${coords(b)}`;
-const stroke=(d,{aux=false,result=false}={})=>`<path d="${d}" fill="none" stroke="${aux?'#83aab7':result?'#0c7866':'#263b4f'}" stroke-width="${result?4:3}" stroke-linecap="round" stroke-linejoin="round" ${aux?'stroke-dasharray="7 7"':''}/>`;
-function arcPath(c,r,a,b,t=1){const count=Math.max(2,Math.ceil(Math.abs(b-a)*24*t));let output='';for(let i=0;i<count;i++){const theta=a+(b-a)*t*i/(count-1);output+=`${i?' L':'M'}${coords(polar(c,r,theta))}`;}return output;}
-function textLabel(p,text,dy=-20){const content=escapeXml(text),at=`x="${p[0]}" y="${p[1]+dy}" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="700"`;return `<text ${at} fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round">${content}</text><text ${at} fill="#234b5a" stroke="none">${content}</text>`;}
-function draw(a,t){if(!a)return '';const u=clamp(t,0,1);
+const stroke=(d,{aux=false,result=false}={})=>`<path d="${d}" fill="none" stroke="${aux?'#6996a6':result?'#0c7866':'#1e384d'}" stroke-width="${aux?1.75:result?4:3.2}" stroke-linecap="round" stroke-linejoin="round" ${aux?'stroke-dasharray="6 5"':''}/>`;
+
+function arcPath(c,r,a,b,t=1){
+ const u=clamp(t,0,1);
+ const count=Math.max(2,Math.ceil(Math.abs(b-a)*36*Math.max(u,.05)));
+ let output='';
+ for(let i=0;i<count;i++){
+  const theta=a+(b-a)*u*i/(count-1);
+  output+=`${i?' L':'M'}${coords(polar(c,r,theta))}`;
+ }
+ return output;
+}
+
+function textLabel(p,text,dy=-20,extraClass=''){
+ const content=escapeXml(text);
+ const x=Number(p[0].toFixed(3)),y=Number((p[1]+dy).toFixed(3));
+ const at=`x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="700"${extraClass?` class="${extraClass}"`:''}`;
+ return `<text ${at} fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round">${content}</text><text ${at} fill="#1d4352" stroke="none">${content}</text>`;
+}
+
+function drawAngleMark(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const uArc=clamp(progress/.78,0,1);
+ const uTick=clamp((progress-.78)/.22,0,1);
+ const endNow=mix(a.start,a.end,uArc);
+ const pStart=polar(a.vertex,a.radius,a.start),pEnd=polar(a.vertex,a.radius,endNow);
+ const sweep=endNow>=a.start?1:0;
+ const sector=`<path d="M${coords(a.vertex)} L${coords(pStart)} A${a.radius} ${a.radius} 0 0 ${sweep} ${coords(pEnd)} Z" fill="#0c7866" fill-opacity="${(.09*uArc).toFixed(3)}"/>`;
+ const arc=`<path d="${arcPath(a.vertex,a.radius,a.start,a.end,uArc)}" fill="none" stroke="#0c7866" stroke-width="2.6" stroke-linecap="round"/>`;
+ let ticks='';
+ if(uTick>0){
+  const count=Math.max(1,a.tickCount||1),mid=(a.start+a.end)/2;
+  for(let i=0;i<count;i++){
+   const theta=mid+(i-(count-1)/2)*.075;
+   const t0=polar(a.vertex,a.radius-7,theta),t1=polar(a.vertex,a.radius+7,theta);
+   ticks+=`<path d="${line(t0,lerp(t0,t1,uTick))}" fill="none" stroke="#0c7866" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+ }
+ return `<g data-shape="angle-mark">${sector}${arc}${ticks}</g>`;
+}
+
+function drawFinishSummary(a,u){
+ const alpha=clamp(u,0,1);
+ if(alpha<=0)return '';
+ const labels=(a.angleLabels||[]).map(item=>{
+  const p=item.p;
+  return `<g opacity="${alpha.toFixed(3)}"><rect x="${(p[0]-24).toFixed(2)}" y="${(p[1]-15).toFixed(2)}" width="48" height="24" rx="8" fill="#ffffff" fill-opacity=".92" stroke="#85ccb8" stroke-width="1.2"/><text x="${p[0].toFixed(2)}" y="${(p[1]+2).toFixed(2)}" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0b6b59">${escapeXml(item.text)}</text></g>`;
+ }).join('');
+ const items=a.items||[];
+ const pills=items.slice(0,3).map((txt,idx)=>{
+  const cx=270+idx*210;
+  return `<g><rect x="${cx-92}" y="566" width="184" height="30" rx="9" fill="#ffffff" stroke="#9ad5c3" stroke-width="1.2"/><text x="${cx}" y="586" text-anchor="middle" font-size="14.5" font-weight="700" fill="#135d4e">${escapeXml(txt)}</text></g>`;
+ }).join('');
+ const conclusion=items[3]||'OP là tia phân giác của góc xOy.';
+ return `${labels}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
+}
+
+const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark']);
+
+function draw(a,t){
+ if(!a)return '';
+ const u=clamp(t,0,1);
  switch(a.type){
-  case 'point':return `<g opacity="${u}"><circle cx="${a.p[0]}" cy="${a.p[1]}" r="5.5" fill="${a.aux?'#83aab7':'#173e57'}" stroke="white" stroke-width="1.5"/>${a.name?textLabel([a.p[0]+(a.dx??0),a.p[1]+(a.dy??0)],a.name):''}</g>`;
+  case 'point':{
+   const appear=a.smoothTouch?clamp((u-.25)/.75,0,1):u;
+   if(appear<=0)return '';
+   const r=a.aux?4.8:5.5;
+   return `<g opacity="${appear.toFixed(3)}"><circle cx="${Number(a.p[0].toFixed(3))}" cy="${Number(a.p[1].toFixed(3))}" r="${r}" fill="${a.aux?'#548396':'#173e57'}" stroke="white" stroke-width="1.6"/>${a.name?textLabel([a.p[0]+(a.dx??0),a.p[1]+(a.dy??0)],a.name):''}</g>`;
+  }
   case 'line':return stroke(line(a.a,lerp(a.a,a.b,u)),a);
   case 'circle':return stroke(arcPath(a.center,a.radius,-Math.PI/2,-Math.PI/2+TAU,u),a);
   case 'arc':return stroke(arcPath(a.center,a.radius,a.start,a.end,u),a);
+  case 'angleMark':return drawAngleMark(a,u);
   case 'ticks':{
-   const mid=lerp(a.a,a.b,.5),theta=angle(a.a,a.b)+Math.PI/2,drawn=Math.max(1,a.count||1);return Array.from({length:drawn},(_,i)=>{const c=polar(mid,(i-(drawn-1)/2)*7,theta-Math.PI/2);return `<path d="${line(polar(c,9*u,theta),polar(c,-9*u,theta))}" stroke="#0c7866" stroke-width="3"/>`}).join('');
+   const mid=lerp(a.a,a.b,.5),theta=angle(a.a,a.b)+Math.PI/2,drawn=Math.max(1,a.count||1);
+   return Array.from({length:drawn},(_,i)=>{
+    const c=polar(mid,(i-(drawn-1)/2)*7,theta-Math.PI/2);
+    return `<path d="${line(polar(c,9*u,theta),polar(c,-9*u,theta))}" stroke="#0c7866" stroke-width="3"/>`;
+   }).join('');
   }
   default:return '';
  }
 }
-const anchor=a=>a?.center||a?.p||a?.to||a?.a||a?.at||a?.from||null;
-function tipMove(markup,p,t){const rise=20*Math.sin(Math.PI*t),scale=1+.03*Math.sin(Math.PI*t);return `<g transform="translate(${p[0]} ${p[1]-rise}) scale(${scale}) translate(${-p[0]} ${-p[1]})">${markup}</g>`;}
-function toolVisual(a,t,lesson){if(!a)return '';const u=clamp(t,0,1),rTool=(from,to,now)=>ruler(from,to,'g',now);
+
+/**
+ * Pure vertical aerial lift without scale distortion so compass radius and ruler
+ * graduations stay geometrically exact while moving in air.
+ */
+function aerialLift(markup,groundPoint,liftPx,opacity=1){
+ const lift=Math.max(0,liftPx);
+ const shadow=groundPoint&&lift>1?`<ellipse cx="${groundPoint[0].toFixed(2)}" cy="${groundPoint[1].toFixed(2)}" rx="${(7+lift*.22).toFixed(2)}" ry="${(3.5+lift*.1).toFixed(2)}" fill="#16384b" opacity="${(.18*clamp(opacity,0,1)).toFixed(3)}"/>`:'';
+ return `<g opacity="${clamp(opacity,0,1).toFixed(3)}">${shadow}<g transform="translate(0 ${(-lift).toFixed(3)})">${markup}</g></g>`;
+}
+
+function tipMove(markup,p,t){
+ const rise=20*Math.sin(Math.PI*t),scale=1+.03*Math.sin(Math.PI*t);
+ return `<g transform="translate(${p[0]} ${p[1]-rise}) scale(${scale}) translate(${-p[0]} ${-p[1]})">${markup}</g>`;
+}
+
+function toolBadge(p,text){
+ if(!text||!p)return '';
+ const x=Number(p[0].toFixed(2)),y=Number((p[1]-48).toFixed(2));
+ const w=Math.max(150,text.length*8.2+26);
+ return `<g pointer-events="none"><rect x="${(x-w/2).toFixed(2)}" y="${(y-20).toFixed(2)}" width="${w.toFixed(2)}" height="28" rx="9" fill="#fffdf4" stroke="#deb968" stroke-width="1.3"/><text x="${x}" y="${y-1}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6f4c18">${escapeXml(text)}</text></g>`;
+}
+
+function renderStaticTool(spec){
+ if(!spec)return '';
+ const op=spec.opacity??1;
+ if(spec.kind==='ruler')return ruler(spec.a,spec.b,'g',op);
+ if(spec.kind==='compass'){
+  const body=compass(spec.center,spec.radius,spec.angle??0,'g',1);
+  return spec.lift?aerialLift(body,spec.center,spec.lift,op):`<g opacity="${op}">${body}</g>`;
+ }
+ if(spec.kind==='protractor')return protractor(spec.center,spec.mark??null,'g',op,spec.rotation??0,spec.face??1);
+ return '';
+}
+
+function protractorSectorOverlay(center,fromDeg,toDeg,label,prevSector=null){
+ const arcSector=(d0,d1,fill,strokeCol)=>{
+  if(Math.abs(d1-d0)<.2)return '';
+  const rIn=148,a0=-d0*Math.PI/180,a1=-d1*Math.PI/180;
+  const p0=polar(center,rIn,a0),p1=polar(center,rIn,a1);
+  return `<path d="M${coords(center)} L${coords(p0)} A${rIn} ${rIn} 0 0 0 ${coords(p1)} Z" fill="${fill}"/><path d="${arcPath(center,rIn,a0,a1,1)}" fill="none" stroke="${strokeCol}" stroke-width="3"/>`;
+ };
+ let out='';
+ if(prevSector)out+=arcSector(prevSector[0],prevSector[1],'rgba(16,166,131,0.12)','#159a7c');
+ out+=arcSector(fromDeg,toDeg,'rgba(240,168,48,0.22)','#d47a17');
+ const rimStart=polar(center,215,-fromDeg*Math.PI/180),rimEnd=polar(center,215,-toDeg*Math.PI/180);
+ out+=`<circle cx="${rimStart[0].toFixed(2)}" cy="${rimStart[1].toFixed(2)}" r="5" fill="#0c7866" stroke="#fff" stroke-width="1.5"/>`;
+ out+=`<circle cx="${rimEnd[0].toFixed(2)}" cy="${rimEnd[1].toFixed(2)}" r="6" fill="#d47a17" stroke="#fff" stroke-width="1.6"/>`;
+ if(label){
+  const midDeg=(fromDeg+toDeg)/2,labelPos=polar(center,112,-midDeg*Math.PI/180);
+  out+=`<g><rect x="${(labelPos[0]-52).toFixed(2)}" y="${(labelPos[1]-15).toFixed(2)}" width="104" height="28" rx="9" fill="#fff9eb" stroke="#df9936" stroke-width="1.5"/><text x="${labelPos[0].toFixed(2)}" y="${(labelPos[1]+4).toFixed(2)}" text-anchor="middle" font-size="15" font-weight="800" fill="#9c540d">${escapeXml(label)}</text></g>`;
+ }
+ return out;
+}
+
+export function activeStrokeEndpoint(action,strokeProgress){
+ if(!action)return null;
+ const u=clamp(strokeProgress,0,1);
+ if(action.type==='line')return lerp(action.a,action.b,u);
+ if(action.type==='arc')return polar(action.center,action.radius,mix(action.start,action.end,u));
+ if(action.type==='circle')return polar(action.center,action.radius,-Math.PI/2+TAU*u);
+ if(action.type==='angleMark'){
+  if(u<=.78)return polar(action.vertex,action.radius,mix(action.start,action.end,u/.78));
+  const mid=(action.start+action.end)/2;
+  return lerp(polar(action.vertex,action.radius-7,mid),polar(action.vertex,action.radius+7,mid),(u-.78)/.22);
+ }
+ return null;
+}
+
+export function activeCompassState(action,rawProgress,moveProgress,strokeProgress){
+ if(!action)return null;
+ const raw=clamp(rawProgress,0,1),m=clamp(moveProgress,0,1),u=clamp(strokeProgress,0,1);
+ if(action.type==='compassPlace'){
+  const c=lerp(action.from,action.to,m),ang=shortestAngleLerp(action.fromAngle??action.angle,action.angle,m);
+  const lift=(action.fromLifted?26*(1-m):0)+18*Math.sin(Math.PI*raw);
+  const pose=compassPose(c,action.radius,ang);
+  return {needle:[c[0],c[1]-lift],pencil:[pose.t[0],pose.t[1]-lift],groundNeedle:c,radius:dist(c,pose.t),lift};
+ }
+ if(action.type==='compassOpen'){
+  const r=mix(action.fromRadius,action.radius,m),pose=compassPose(action.center,r,action.angle||0);
+  return {needle:action.center,pencil:pose.t,groundNeedle:action.center,radius:dist(action.center,pose.t),lift:0};
+ }
+ if(action.type==='arc'){
+  const ang=mix(action.start,action.end,u),pose=compassPose(action.center,action.radius,ang);
+  return {needle:action.center,pencil:pose.t,groundNeedle:action.center,radius:dist(action.center,pose.t),lift:0};
+ }
+ if(action.type==='compassLift'){
+  const lift=(action.liftPx??26)*m,pose=compassPose(action.center,action.radius,action.angle||0);
+  return {needle:[action.center[0],action.center[1]-lift],pencil:[pose.t[0],pose.t[1]-lift],groundNeedle:action.center,radius:dist([action.center[0],action.center[1]-lift],[pose.t[0],pose.t[1]-lift]),lift};
+ }
+ if(action.type==='compassTransfer'){
+  const c=lerp(action.from,action.to,m),ang=shortestAngleLerp(action.fromAngle??action.angle,action.angle,m);
+  const lift=mix(action.startLift??26,0,m)+16*Math.sin(Math.PI*raw);
+  const pose=compassPose(c,action.radius,ang);
+  const needle=[c[0],c[1]-lift],pen=[pose.t[0],pose.t[1]-lift];
+  return {needle,pencil:pen,groundNeedle:c,radius:dist(needle,pen),lift};
+ }
+ return null;
+}
+
+function toolVisual(a,raw,m,u,lesson){
+ if(!a)return '';
  const attached=(tool,center,opts={})=>{
   if(tool==='compass')return compass(center,opts.radius??145,opts.angle??0);
   if(tool==='ruler'){const v=opts.vector||[300,0];return ruler(center,[center[0]+v[0],center[1]+v[1]]);}
@@ -27,60 +197,216 @@ function toolVisual(a,t,lesson){if(!a)return '';const u=clamp(t,0,1),rTool=(from
   if(tool==='protractor')return protractor(center,opts.degrees??null,'g',1,opts.rotation??0,opts.face??1);
   return pencil(center,-45,.8);
  };
- if(a.type==='toolMove'){
-  const p=lerp(a.from,a.to,easeInOutCubic(u));
-  const vector=a.along?[a.along[0]-a.to[0],a.along[1]-a.to[1]]:null;
-  return tipMove(attached(a.tool,p,{radius:a.radius,angle:a.angle,vector}),p,u);
+ const resting=a.restingTool?renderStaticTool(a.restingTool):'';
+
+ if(a.type==='rulerPlace'){
+  const len=a.length??dist(a.a,a.b);
+  const toAngle=angle(a.a,a.b),fromAngle=a.fromAngle??toAngle;
+  const origin=lerp(a.fromOrigin||[a.a[0],a.a[1]+95],a.a,m);
+  const theta=shortestAngleLerp(fromAngle,toAngle,m);
+  const lift=22*Math.sin(Math.PI*raw);
+  return aerialLift(ruler(origin,polar(origin,len,theta)),origin,lift,1);
  }
- if(a.type==='toolOpen')return compass(a.center,mix(a.fromRadius,a.radius,easeInOutCubic(u)),a.angle||0);
+ if(a.type==='rulerRotate'){
+  const theta=shortestAngleLerp(a.fromAngle,a.toAngle,m);
+  return ruler(a.pivot,polar(a.pivot,a.length,theta));
+ }
+ if(a.type==='rulerLift'){
+  const len=dist(a.a,a.b),fromAngle=angle(a.a,a.b),toAngle=a.toAngle??fromAngle;
+  const origin=lerp(a.a,a.toOrigin||[a.a[0]-80,a.a[1]+120],m);
+  const theta=shortestAngleLerp(fromAngle,toAngle,m);
+  return aerialLift(ruler(origin,polar(origin,len,theta)),a.a,28*easeOutQuad(raw),1-.88*m);
+ }
+ if(a.type==='compassPlace'){
+  const c=lerp(a.from,a.to,m),ang=shortestAngleLerp(a.fromAngle??a.angle,a.angle,m);
+  const lift=(a.fromLifted?26*(1-m):0)+18*Math.sin(Math.PI*raw);
+  return aerialLift(compass(c,a.radius,ang),c,lift,1);
+ }
+ if(a.type==='compassOpen'){
+  const curR=mix(a.fromRadius,a.radius,m),tip=polar(a.center,curR,a.angle||0);
+  const gauge=`<g pointer-events="none"><path d="${line(a.center,tip)}" stroke="#d4881e" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${a.center[0].toFixed(2)}" cy="${a.center[1].toFixed(2)}" r="4" fill="#d4881e"/><circle cx="${tip[0].toFixed(2)}" cy="${tip[1].toFixed(2)}" r="4" fill="#d4881e"/></g>`;
+  const labelText=a.badge?a.badge.replace('{r}',String(Math.round(curR))):'';
+  return gauge+compass(a.center,curR,a.angle||0)+toolBadge(lerp(a.center,tip,.5),labelText);
+ }
+ if(a.type==='compassLift'){
+  const lift=(a.liftPx??26)*m;
+  return aerialLift(compass(a.center,a.radius,a.angle||0),a.center,lift,1)+(a.badge?toolBadge([a.center[0],a.center[1]-lift],a.badge):'');
+ }
+ if(a.type==='compassTransfer'){
+  const c=lerp(a.from,a.to,m),ang=shortestAngleLerp(a.fromAngle??a.angle,a.angle,m);
+  const lift=mix(a.startLift??26,0,m)+16*Math.sin(Math.PI*raw);
+  return aerialLift(compass(c,a.radius,ang),c,lift,1)+(a.badge?toolBadge([c[0],c[1]-lift],a.badge):'');
+ }
+ if(a.type==='compassRemove'){
+  const c=lerp(a.from,a.to||[a.from[0]+140,a.from[1]-95],m);
+  const lift=30*easeOutQuad(raw);
+  return aerialLift(compass(c,a.radius,a.angle||0),a.from,lift,1-.9*m);
+ }
+ if(a.type==='protractorPlace'){
+  const c=lerp(a.from||[a.center[0]+110,a.center[1]-95],a.center,m);
+  const rot=mix(a.fromRotation??-16,a.rotation??0,m);
+  const lift=22*Math.sin(Math.PI*raw);
+  return aerialLift(protractor(c,null,'g',.94,rot,a.face??1),c,lift,1);
+ }
+ if(a.type==='protractorAlign'){
+  const rot=mix(a.fromRotation,a.rotation,m);
+  const rayGuide=a.baselineEnd?`<path d="${line(a.center,a.baselineEnd)}" stroke="#10a683" stroke-width="3.2" stroke-dasharray="7 5" opacity="${(.3+.6*m).toFixed(3)}"/>`:'';
+  return rayGuide+protractor(a.center,null,'g',.94,rot,a.face??1);
+ }
+ if(a.type==='protractorMeasure'){
+  const curDeg=mix(a.fromDeg,a.toDeg,easeOutQuad(raw));
+  return protractor(a.center,null,'g',.92,a.rotation??0,a.face??1)+protractorSectorOverlay(a.center,a.fromDeg,curDeg,raw>.2?a.label:'',a.prevSector);
+ }
+ if(a.type==='finishSummary'){
+  if(!a.fadeFromTool||raw>=.48)return '';
+  const tOut=clamp(raw/.48,0,1);
+  return aerialLift(renderStaticTool({...a.fadeFromTool,opacity:1-tOut}),a.vertex,20*tOut,1-tOut);
+ }
+
+ // Legacy & shared actions
+ if(a.type==='toolMove'){
+  const p=lerp(a.from,a.to,m);
+  const vector=a.along?[a.along[0]-a.to[0],a.along[1]-a.to[1]]:null;
+  return tipMove(attached(a.tool,p,{radius:a.radius,angle:a.angle,vector}),p,raw);
+ }
+ if(a.type==='toolOpen')return compass(a.center,mix(a.fromRadius,a.radius,m),a.angle||0);
  if(a.type==='setSquarePlace'){
-  const at=lerp([a.at[0]+60,a.at[1]-70],a.at,easeInOutCubic(u));return tipMove(attached('setsquare',at,{vector:a.along,side:a.side}),at,u);
+  const at=lerp([a.at[0]+60,a.at[1]-70],a.at,m);
+  return tipMove(attached('setsquare',at,{vector:a.along,side:a.side}),at,raw);
  }
  if(a.type==='guideRuler')return ruler(a.a,a.b)+attached('setsquare',a.a,{vector:a.along});
  if(a.type==='setSquareSlide'){
-  const at=lerp(a.from,a.to,easeInOutCubic(u));return ruler(a.from,a.to)+tipMove(attached('setsquare',at,{vector:a.along,side:a.side}),at,u);
+  const at=lerp(a.from,a.to,m);
+  return ruler(a.from,a.to)+tipMove(attached('setsquare',at,{vector:a.along,side:a.side}),at,raw);
  }
  if(a.type==='line'){
-  const p=lerp(a.a,a.b,u);
-  if(a.withSetSquare){return attached('setsquare',a.a,{vector:a.along})+pencil(p,-48,.7);}
-  return ruler(a.a,a.b)+pencil(p,-48,.7);
+  const p=activeStrokeEndpoint(a,u);
+  if(a.withSetSquare)return attached('setsquare',a.a,{vector:a.along})+pencil(p,-48,.7);
+  const [ra,rb]=a.rulerSpan||[a.a,a.b];
+  return ruler(ra,rb)+pencil(p,-48,.72);
  }
  if(a.type==='circle')return compass(a.center,a.radius,-Math.PI/2+TAU*u);
  if(a.type==='arc')return compass(a.center,a.radius,mix(a.start,a.end,u));
- if(a.type==='measure')return ruler(a.a,a.b)+pencil(lerp(a.a,a.b,u),-43,.7);
+ if(a.type==='angleMark'){
+  const p=activeStrokeEndpoint(a,u);
+  return resting+pencil(p,-45,.72,'g');
+ }
+ if(a.type==='measure')return ruler(a.a,a.b)+pencil(lerp(a.a,a.b,raw),-43,.7);
  if(a.type==='highlight')return pencil(a.p,-45,.75);
- if(a.type==='point'||a.type==='ticks')return pencil(a.p||lerp(a.a,a.b,.5),-45,.7,'g');
+ if(a.type==='point'){
+  if(a.smoothTouch){
+   const approach=clamp(raw/.42,0,1),eApproach=easeInOutCubic(approach);
+   const start=[a.p[0]+34,a.p[1]-38],pos=lerp(start,a.p,eApproach);
+   const lift=14*(1-eApproach);
+   return resting+aerialLift(pencil(pos,-45,.74,'g'),a.p,lift,1);
+  }
+  return resting+pencil(a.p,-45,.7,'g');
+ }
+ if(a.type==='ticks')return resting+pencil(lerp(a.a,a.b,.5),-45,.7,'g');
  if(a.type==='check'&&lesson.id==='H7-03')return protractor([310,405],30,'g',.92,0,1);
- return '';
+ return resting;
 }
-function transient(a,t){if(!a)return '';const e=easeOutQuad(t);
+
+function transient(a,t){
+ if(!a)return '';
+ const e=easeOutQuad(clamp(t,0,1));
  if(a.type==='measure')return stroke(line(a.a,lerp(a.a,a.b,e)),{result:true})+textLabel(lerp(a.a,a.b,.5),a.label,-38);
  if(a.type==='highlight')return `<circle cx="${a.p[0]}" cy="${a.p[1]}" r="${6+25*e}" stroke="#edb44a" stroke-width="3" fill="#fcd977" fill-opacity=".12" opacity="${1-e*.45}"/>${textLabel(a.p,a.label,-43)}`;
- if(a.type==='check')return `<g opacity="${t}"><rect x="300" y="562" width="360" height="46" rx="14" fill="#e7f5ef" stroke="#67b49c"/><text x="480" y="591" text-anchor="middle" font-size="19" font-weight="700" fill="#146353">${escapeXml(a.message)}</text></g>`;
+ if(a.type==='check')return `<g opacity="${clamp(t,0,1)}"><rect x="300" y="562" width="360" height="46" rx="14" fill="#e7f5ef" stroke="#67b49c"/><text x="480" y="591" text-anchor="middle" font-size="19" font-weight="700" fill="#146353">${escapeXml(a.message)}</text></g>`;
+ if(a.type==='finishSummary')return drawFinishSummary(a,e);
  return '';
 }
-function highlight(a,t){const p=anchor(a);if(!p)return '';const u=t%1;return `<g pointer-events="none"><circle cx="${p[0]}" cy="${p[1]}" r="${11+17*u}" fill="none" stroke="#f0b548" stroke-width="3" opacity="${(.7*(1-u)).toFixed(3)}"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#ffd674" opacity=".7"/></g>`;}
+
+function focusPointsFor(a){
+ if(!a)return [];
+ if(Array.isArray(a.focusPoints))return a.focusPoints;
+ const single=a.center||a.pivot||a.p||a.to||a.a||a.at||a.from||null;
+ return single?[single]:[];
+}
+
+function highlight(a,t){
+ if(!a||a.type==='finishSummary')return '';
+ const pts=focusPointsFor(a);
+ if(!pts.length)return '';
+ const u=clamp(t,0,1)%1;
+ return `<g pointer-events="none">${pts.map(p=>`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${(10+16*u).toFixed(2)}" fill="none" stroke="#f0b548" stroke-width="2.6" opacity="${(.68*(1-u)).toFixed(3)}"/><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="5.5" fill="#ffd674" opacity=".62"/>`).join('')}</g>`;
+}
+
 export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,showTools=true}={}){
- const done=lesson.steps.slice(0,state.cursor);
- const current=state.busy?lesson.steps[state.cursor]:null;
- const resultAt=lesson.steps.findIndex(s=>s.action?.result&&(s.action.type==='line'||s.action.type==='circle'));
- const resultDone=resultAt>=0&&(state.cursor>resultAt||(state.cursor===resultAt&&state.busy));
- const fade=current?.action?.result&&resultDone?Math.max(0,1-(state.progress-.65)/.35):resultDone?0:1;
- const auxAlpha=showAux?.58:.63*clamp(fade,0,1);
- let completed=done.map(s=>{const a=s.action;if(!a||!['point','line','arc','circle','ticks'].includes(a.type))return '';return a.aux?`<g opacity="${auxAlpha}">${draw(a,1)}</g>`:draw(a,1)}).join('');
- if(current){const a=current.action;const pen=['line','arc','circle'].includes(a.type);const u=pen?(state.strokeProgress??easeOutQuad(state.progress)):state.progress;
-  const body=draw(a,u);
-  completed+=(a.aux?`<g opacity="${auxAlpha}">${body}</g>`:body);
-  completed+=transient(a,state.progress);
+ const cursor=clamp(state.cursor??0,0,lesson.steps.length);
+ const raw=clamp(state.progress??0,0,1);
+ const moveProgress=clamp(state.movementProgress??easeInOutCubic(raw),0,1);
+ const strokeProgress=clamp(state.strokeProgress??easeOutQuad(raw),0,1);
+ const done=lesson.steps.slice(0,cursor);
+ const current=state.busy?lesson.steps[cursor]:null;
+
+ const finishStepIndex=lesson.steps.findIndex(s=>s.action?.type==='finishSummary');
+ let fade=1;
+ if(finishStepIndex>=0){
+  if(cursor>finishStepIndex)fade=0;
+  else if(cursor===finishStepIndex&&state.busy)fade=1-easeInOutCubic(clamp(raw/.85,0,1));
+ }else{
+  const resultAt=lesson.steps.findIndex(s=>s.action?.result&&(s.action.type==='line'||s.action.type==='circle'));
+  const resultDone=resultAt>=0&&(cursor>resultAt||(cursor===resultAt&&state.busy));
+  fade=current?.action?.result&&resultDone?Math.max(0,1-(raw-.65)/.35):resultDone?0:1;
  }
- const position=current?highlight(current.action,state.progress):'';
- const tool=current&&showTools?toolVisual(current.action,current.action?.type==='line'||current.action?.type==='arc'||current.action?.type==='circle'?(state.strokeProgress??state.progress):(state.movementProgress??state.progress),lesson):'';
+ const auxAlpha=showAux?.65:.68*clamp(fade,0,1);
+
+ let completed=done.map(s=>{
+  const a=s.action;
+  if(!a||!PERSISTENT_TYPES.has(a.type))return '';
+  if(a.aux&&auxAlpha<=.001)return '';
+  return a.aux?`<g opacity="${auxAlpha.toFixed(3)}">${draw(a,1)}</g>`:draw(a,1);
+ }).join('');
+
+ if(current){
+  const a=current.action;
+  const isStroke=a&&['line','arc','circle','angleMark'].includes(a.type);
+  const u=isStroke?strokeProgress:raw;
+  if(a&&PERSISTENT_TYPES.has(a.type)){
+   const body=draw(a,u);
+   if(!a.aux||auxAlpha>.001)completed+=(a.aux?`<g opacity="${auxAlpha.toFixed(3)}">${body}</g>`:body);
+  }
+  completed+=transient(a,raw);
+ }
+
+ // Persistent conclusion summary after finishSummary step completes
+ const lastStep=lesson.steps[lesson.steps.length-1];
+ const hasFinishSummary=lastStep?.action?.type==='finishSummary';
+ if(hasFinishSummary&&cursor===lesson.steps.length&&!state.busy){
+  completed+=drawFinishSummary(lastStep.action,1);
+ }
+
+ const position=current?highlight(current.action,raw):'';
+ let tool='';
+ if(showTools){
+  if(current){
+   tool=toolVisual(current.action,raw,moveProgress,strokeProgress,lesson);
+  }else if(cursor>0&&cursor<=lesson.steps.length){
+   const prevStep=lesson.steps[cursor-1];
+   if(prevStep?.afterTool){
+    if(prevStep.afterTool.kind==='protractorMeasure'){
+     const pm=prevStep.afterTool;
+     tool=protractor(pm.center,null,'g',.92,pm.rotation??0,pm.face??1)+protractorSectorOverlay(pm.center,pm.fromDeg,pm.toDeg,pm.label,pm.prevSector);
+    }else{
+     tool=renderStaticTool(prevStep.afterTool);
+    }
+   }
+  }
+ }
+
  const gridMarkup=grid==='notebook'?'<rect x="0" y="0" width="960" height="650" fill="url(#gnotebook)"/>':grid==='dots'?'<rect x="0" y="0" width="960" height="650" fill="url(#ggrid)"/>':'';
- const finish=state.cursor===lesson.steps.length&&!state.busy?`<g><rect x="298" y="565" width="364" height="46" rx="14" fill="#e7f5ef" stroke="#67b49c"/><text x="480" y="594" text-anchor="middle" font-size="20" font-weight="700" fill="#146353">Đã hoàn thành bài dựng</text></g>`:'';
+ const finish=!hasFinishSummary&&cursor===lesson.steps.length&&!state.busy?`<g><rect x="298" y="565" width="364" height="46" rx="14" fill="#e7f5ef" stroke="#67b49c"/><text x="480" y="594" text-anchor="middle" font-size="20" font-weight="700" fill="#146353">Đã hoàn thành bài dựng</text></g>`:'';
  return `<title>${escapeXml(lesson.title)}</title>${defs()}<rect width="960" height="650" fill="#ffffff"/>${gridMarkup}<g>${completed}${position}${tool}${finish}</g>`;
 }
+
 export function validateDemo(lesson){
  if(!lesson||!lesson.id||!Array.isArray(lesson.steps)||!lesson.steps.length)throw new Error('Bài học phải có id và danh sách bước.');
- for(let i=0;i<lesson.steps.length;i++){let s=lesson.steps[i];if(!s.title||!s.teacher||!s.warning||!s.action||!s.instrument||!Number.isFinite(s.duration))throw new Error(`Bài ${lesson.id}, bước ${i+1}: thiếu trường bắt buộc.`);}
+ for(let i=0;i<lesson.steps.length;i++){
+  const s=lesson.steps[i];
+  if(!s.title||!s.teacher||!s.warning||!s.action||!s.instrument||!Number.isFinite(s.duration)){
+   throw new Error(`Bài ${lesson.id}, bước ${i+1}: thiếu trường bắt buộc.`);
+  }
+ }
  return true;
 }

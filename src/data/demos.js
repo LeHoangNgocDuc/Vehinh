@@ -1,4 +1,5 @@
 import {dist,lerp,angle,polar,projectToLine,circleIntersections,lineIntersection,TAU} from '../core/geometry.js';
+import {createH703BisectorLesson} from './lessons/H7-03.js';
 
 /** Teacher-authored demonstration scripts. These are NOT verbatim textbook procedures. */
 const S=(title,teacher,warning,action,instrument='none',duration=1350,check='')=>({title,teacher,warning,action,instrument,duration,check});
@@ -26,33 +27,7 @@ function midpoint(){
  ]};
 }
 function bisector(){
- const O=[310,405],X=[690,405],Y=polar(O,355,-Math.PI/3),r=160;
- const M=polar(O,r,0),N=polar(O,r,-Math.PI/3);
- const rad=157, inter=circleIntersections(M,rad,N,rad);
- const P=inter.find(p=>p[0]>440&&p[1]<405);
- if(!P)throw new Error('Không tìm được giao điểm cung compa của tia phân giác.');
- const end=polar(O,415,-Math.PI/6);
- const aM=angle(M,P),aN=angle(N,P);
- return {id:'H7-03',grade:7,title:'Dựng tia phân giác bằng thước và compa',subtitle:'Hai cung bằng nhau → hai điểm → tia phân giác',tools:['Thước thẳng','Compa','Bút chì'],source:'SGK Toán 7, tập 1 · Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc',sourceNote:'Quy trình compa là phương án thực hành mở rộng, không trình bày như trích nguyên văn SGK.',check:'Kiểm tra bằng thước đo góc: ∠XOP = ∠POY = 30°. Điểm P phải thuộc miền trong góc XOY.',measure:{whole:60,half:30,OM:dist(O,M),ON:dist(O,N),MP:dist(M,P),NP:dist(N,P)},steps:[
-  S('Chấm đỉnh O','Em chấm điểm O làm đỉnh của góc.','Chỉ có một đỉnh O chung cho hai tia.',PT(O,'O'),'pencil',780),
-  S('Kẻ tia OX','Em đặt thước nằm ngang và kẻ tia OX sang phải.','Đầu tia phải bắt đầu từ điểm O.',L(O,X),'ruler',1450),
-  S('Đánh dấu X','Em đặt tên X tại điểm cuối giúp dễ nhận ra tia OX.','Tên X cần nằm cạnh đầu tia, không viết đè lên nét.',PT(X,'X'),'pencil',650),
-  S('Kẻ tia OY','Em quay thước lên trên và kẻ tia OY.','Đừng đổi gốc: cả hai tia đều đi từ O.',L(O,Y),'ruler',1450),
-  S('Đánh dấu Y','Em ghi tên Y cạnh tia nghiêng để phân biệt hai cạnh của góc.','Không đặt nhãn Y ở bên tia OX.',PT(Y,'Y'),'pencil',650),
-  S('Đặt mũi kim tại O','Em đưa compa tới và cố định đầu nhọn tại O.','Mũi kim phải đúng O, không trượt trong khi quay.',TOOL('compass',[O[0]+100,O[1]-80],O,{radius:r,angle:-Math.PI/3}),'compass',1300),
-  S('Mở compa đến bán kính 160','Giữ nguyên đầu kim, mở chân chì đến độ rộng đã chọn.','Không thay tâm O trong lúc chỉnh khẩu độ.',{type:'toolOpen',center:O,fromRadius:45,radius:r,angle:-Math.PI/3},'compass',1000),
-  S('Quay cung qua hai tia','Em quay compa để vẽ cung đi qua cả hai cạnh góc.','Chỉ quay compa, không thay độ mở.',ARC(O,r,-Math.PI/3,0),'compass',1550),
-  S('Đánh dấu M','Giao điểm cung với tia OX được gọi là M.','M phải nằm trên tia OX.',PT(M,'M',true),'pencil',650),
-  S('Đánh dấu N','Giao điểm cung với tia OY được gọi là N.','Đảm bảo OM và ON cùng bằng bán kính vừa chọn.',PT(N,'N',true),'pencil',650),
-  S('Đặt compa tại M','Em nhấc compa và chuyển mũi kim đến M.','Không cần đổi độ mở 157 khi đã chọn bán kính cung mới.',TOOL('compass',O,M,{radius:rad,angle:aM}),'compass',1200),
-  S('Vẽ cung tâm M','Giữ kim tại M rồi vẽ một cung bên trong góc.','Cung phải hướng vào phía trong góc XOY.',ARC(M,rad,aM-.48,aM+.48),'compass',1600),
-  S('Dời compa sang N','Giữ nguyên độ mở, em dời mũi kim từ M sang N.','Nếu thay khẩu độ, hai cung sẽ không đúng nhau.',TOOL('compass',M,N,{radius:rad,angle:aN}),'compass',1300),
-  S('Vẽ cung tâm N','Em quay compa vẽ cung thứ hai, cắt cung thứ nhất.','Cố gắng giữ nguyên đúng độ mở ở bước trước.',ARC(N,rad,aN-.48,aN+.48),'compass',1600),
-  S('Chấm giao điểm P','Em đánh dấu P ở giao điểm hai cung phía trong góc.','Nếu có hai giao điểm, chọn điểm nằm trong góc.',PT(P,'P',true),'pencil',900),
-  S('Đặt thước qua O và P','Em xoay thước để cùng một mép đi qua O và P.','Không nhầm P với M hoặc N.',TOOL('ruler',[O[0]+90,O[1]-75],O,{along:P}),'ruler',1250),
-  S('Kẻ tia phân giác OP','Em kẻ tia bắt đầu tại O, đi qua P.','Tia phải đi qua P, không chỉ gần P.',L(O,end,false,{result:true}),'ruler',1900),
-  S('Kiểm tra hai góc','Em dùng thước đo góc kiểm tra: mỗi góc nhỏ bằng 30°.','Đừng dùng thước để đo từ vạch 180° thay vì 0°.',CHECK('∠XOP = ∠POY = 30°'),'protractor',920,'Hai góc nhỏ bằng một nửa góc XOY = 60°.')
- ]};
+ return createH703BisectorLesson();
 }
 function parallel(){
  const A=[225,455],B=[515,160],C=[735,455],M=lerp(A,B,.5),N=lerp(A,C,.5);
