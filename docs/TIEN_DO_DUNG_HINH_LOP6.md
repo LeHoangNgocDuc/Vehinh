@@ -24,7 +24,7 @@
 | `H6-07` | Biểu diễn điểm nằm giữa hai điểm, điểm trên tia | Chưa làm | — | — | — | — |
 | `H6-08` | Vẽ đoạn thẳng nối hai điểm, đặt tên hai đầu mút | Chưa làm | — | — | — | — |
 | `H6-09` | Dùng thước đo độ dài đoạn thẳng | Chưa làm | — | — | — | — |
-| `H6-10` | Vẽ đoạn thẳng có độ dài cho trước (`AB = 6 cm`) | **Chờ nghiệm thu** | — | Đạt `74/74` test (`npm run verify`), build `dist/` thành công | Cần giáo viên mở trình duyệt kiểm tra trực tiếp trên máy tính/điện thoại/máy chiếu | Cập nhật ở commit H6-10 |
+| `H6-10` | Vẽ đoạn thẳng có độ dài cho trước (`AB = 6 cm`) | **Chờ nghiệm thu** | — | Đạt `74/74` test (`npm run verify`), build `dist/` thành công | Cần giáo viên mở trình duyệt kiểm tra trực tiếp trên máy tính/điện thoại/máy chiếu | `b735e95` |
 | `H6-11` | Lấy điểm trên tia cách gốc một khoảng cho trước | Chưa làm | — | — | — | — |
 | `H6-12` | Vẽ hai đoạn thẳng liên tiếp để minh họa cộng, trừ độ dài | Chưa làm | — | — | — | — |
 | `H6-13` | Dùng thước đo để xác định và đánh dấu trung điểm đoạn thẳng | Chưa làm *(đang có bản mẫu V3 cũ, chưa chuẩn hóa V4 / chưa nghiệm thu)* | — | Bản mẫu V3 đạt test hồi quy | Cần rà soát lại theo khuôn mẫu đơn thao tác V4 khi tới lượt; hiện giữ nguyên không ghi đè | `fa0f9fb` |
