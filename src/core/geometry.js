@@ -184,3 +184,48 @@ export function verifyVerticalAngles({O,X,Xp,Y,Yp,expectedDeg},tol=1e-6){
   verified:Boolean(oppositeX&&oppositeY&&nonDegenerate&&equalVertical&&supplementary&&matchesExpected)
  };
 }
+export function verifyParallelLines(a1,a2,b1,b2,tol=1e-6){
+ const u=unitVector(a1,a2),v=unitVector(b1,b2);
+ const cross=cross2(u,v);
+ const parallel=Math.abs(cross)<1e-7;
+ const foot=projectToLine(b1,a1,a2);
+ const separation=dist(b1,foot);
+ const distinct=separation>tol;
+ return {u,v,cross,separation,parallel,distinct,verified:Boolean(parallel&&distinct)};
+}
+export function checkTriangleInequality(a,b,c,tol=1e-6){
+ const valid=Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(c)&&a>tol&&b>tol&&c>tol&&(a+b>c+tol)&&(a+c>b+tol)&&(b+c>a+tol);
+ return {a,b,c,valid};
+}
+export function triangleFromSSS(A,B,ac,bc,side=-1){
+ const ab=dist(A,B);
+ if(!checkTriangleInequality(ab,ac,bc).valid){
+  throw new Error(`Ba độ dài (${ab.toFixed(1)}, ${ac.toFixed(1)}, ${bc.toFixed(1)}) không thỏa mãn bất đẳng thức tam giác.`);
+ }
+ const pts=circleIntersections(A,ac,B,bc);
+ if(pts.length!==2)throw new Error('Hai cung tròn không cắt nhau tại hai giao điểm phân biệt.');
+ const u=unitVector(A,B);
+ const c0=cross2(u,[pts[0][0]-A[0],pts[0][1]-A[1]]);
+ return (side<0?c0<0:c0>0)?pts[0]:pts[1];
+}
+export function triangleCentroid(A,B,C){
+ return [(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+}
+export function triangleIncenter(A,B,C){
+ const a=dist(B,C),b=dist(C,A),c=dist(A,B),p=a+b+c;
+ if(p<EPS)throw new Error('Tam giác suy biến.');
+ return [(a*A[0]+b*B[0]+c*C[0])/p,(a*A[1]+b*B[1]+c*C[1])/p];
+}
+export function triangleCircumcenter(A,B,C){
+ const mAB=lerp(A,B,.5),mAC=lerp(A,C,.5);
+ const nAB=[-(B[1]-A[1]),B[0]-A[0]],nAC=[-(C[1]-A[1]),C[0]-A[0]];
+ const O=lineIntersection(mAB,[mAB[0]+nAB[0],mAB[1]+nAB[1]],mAC,[mAC[0]+nAC[0],mAC[1]+nAC[1]]);
+ if(!O)throw new Error('Ba đỉnh thẳng hàng, không xác định được tâm ngoại tiếp.');
+ return O;
+}
+export function triangleOrthocenter(A,B,C){
+ const hA=projectToLine(A,B,C),hB=projectToLine(B,A,C);
+ const H=lineIntersection(A,hA,B,hB);
+ if(!H)throw new Error('Ba đỉnh thẳng hàng, không xác định được trực tâm.');
+ return H;
+}

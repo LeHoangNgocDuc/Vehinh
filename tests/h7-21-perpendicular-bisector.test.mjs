@@ -348,10 +348,8 @@ test('H7-21 UI: Mở Lớp 7 -> H7-21 với Voice tiếng Việt, Fullscreen, Zo
   await ids.get('fullscreenBtn').click();
   assert.equal(ids.get('app').classList.contains('is-fullscreen'),true);
 
-  // Các bài lớp 7 chưa dựng vẫn giữ nguyên trạng thái chưa có mô phỏng
-  assert.equal(demos['H7-02'],undefined);
-  assert.equal(demos['H7-04'],undefined);
-  // Lớp 6 bảo toàn nguyên vẹn 33 bài
+  // Lớp 6 bảo toàn nguyên vẹn 33 bài; H7-21 giữ trạng thái đã nghiệm thu
+  assert.equal(demos['H7-21'].reviewStatus,'Đã nghiệm thu');
   assert.equal(Object.values(demos).filter(x=>x.grade===6).length,33);
  }finally{
   Object.assign(globalThis,prev);

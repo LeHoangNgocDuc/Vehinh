@@ -4,10 +4,10 @@ import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngle
 
 const coords=p=>`${Number(p[0].toFixed(3))} ${Number(p[1].toFixed(3))}`;
 const line=(a,b)=>`M${coords(a)} L${coords(b)}`;
-const stroke=(d,{aux=false,result=false,axis=false,color=null,width=null}={})=>{
- const col=color||(axis?'#c95b2b':aux?'#6996a6':result?'#0c7866':'#1e384d');
- const w=width||(axis?2.6:aux?1.75:result?4:3.2);
- const dash=axis?'stroke-dasharray="10 5 2 5"':aux?'stroke-dasharray="6 5"':'';
+const stroke=(d,{aux=false,result=false,axis=false,hidden=false,color=null,width=null}={})=>{
+ const col=color||(axis?'#c95b2b':hidden?'#456a7d':aux?'#6996a6':result?'#0c7866':'#1e384d');
+ const w=width||(axis?2.6:hidden?2.1:aux?1.75:result?4:3.2);
+ const dash=axis?'stroke-dasharray="10 5 2 5"':hidden?'stroke-dasharray="8 6"':aux?'stroke-dasharray="6 5"':'';
  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
 };
 
@@ -146,7 +146,68 @@ function drawChartBar(a,u){
  return `<g data-shape="chart-bar"><rect x="${a.x.toFixed(2)}" y="${y.toFixed(2)}" width="${a.width.toFixed(2)}" height="${h.toFixed(2)}" rx="4" fill="${a.fill||'#2fa890'}" stroke="${a.stroke||'#0f6b5a'}" stroke-width="1.8"/>${label}</g>`;
 }
 
-const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar']);
+function drawPieSector(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const curEnd=mix(a.start,a.end,progress);
+ const delta=Math.abs(curEnd-a.start);
+ const p0=polar(a.center,a.radius,a.start),p1=polar(a.center,a.radius,curEnd);
+ const large=delta>Math.PI?1:0,sweep=curEnd>=a.start?1:0;
+ const sector=`<path d="M${coords(a.center)} L${coords(p0)} A${a.radius} ${a.radius} 0 ${large} ${sweep} ${coords(p1)} Z" fill="${a.fill||'#2fa890'}" fill-opacity="${a.opacity??.86}" stroke="#ffffff" stroke-width="2.2"/>`;
+ let lbl='';
+ if(progress>.55&&(a.label||a.percentText)){
+  const alpha=clamp((progress-.55)/.45,0,1);
+  const mid=(a.start+a.end)/2;
+  const lp=polar(a.center,a.radius*(a.labelRatio??.62),mid);
+  lbl=`<g opacity="${alpha.toFixed(3)}"><text x="${lp[0].toFixed(2)}" y="${(lp[1]-4).toFixed(2)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#133544">${escapeXml(a.label||'')}</text>${a.percentText?`<text x="${lp[0].toFixed(2)}" y="${(lp[1]+14).toFixed(2)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0d4f43">${escapeXml(a.percentText)}</text>`:''}</g>`;
+ }
+ return `<g data-shape="pie-sector">${sector}${lbl}</g>`;
+}
+
+function drawChartLine(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const cur=lerp(a.a,a.b,progress);
+ let out=`<path d="${line(a.a,cur)}" fill="none" stroke="${a.color||'#0c7866'}" stroke-width="3.2" stroke-linecap="round" data-shape="chart-line"/>`;
+ if(progress>.6){
+  const alpha=clamp((progress-.6)/.4,0,1);
+  const guides=(Number.isFinite(a.yAxisX)?`<path d="${line([a.yAxisX,a.b[1]],a.b)}" stroke="#9ab5c2" stroke-width="1.2" stroke-dasharray="4 4" opacity="${(.65*alpha).toFixed(3)}"/>`:'')+(Number.isFinite(a.xAxisY)?`<path d="${line([a.b[0],a.xAxisY],a.b)}" stroke="#9ab5c2" stroke-width="1.2" stroke-dasharray="4 4" opacity="${(.65*alpha).toFixed(3)}"/>`:'');
+  const dot=`<circle cx="${a.b[0].toFixed(2)}" cy="${a.b[1].toFixed(2)}" r="5.4" fill="#0c7866" stroke="#fff" stroke-width="1.8" opacity="${alpha.toFixed(3)}"/>`;
+  const val=a.valueLabel?`<text x="${a.b[0].toFixed(2)}" y="${(a.b[1]-12).toFixed(2)}" text-anchor="middle" font-size="13" font-weight="800" fill="#133d4f" opacity="${alpha.toFixed(3)}">${escapeXml(a.valueLabel)}</text>`:'';
+  out+=guides+dot+val;
+ }
+ return out;
+}
+
+function drawPaperFold(a,u){
+ const progress=clamp(u,0,1);
+ const s=a.sheet||{x:190,y:150,width:580,height:330};
+ const cx=a.axisX??(s.x+s.width/2);
+ const halfRight=s.x+s.width-cx;
+ if(a.phase==='sheet'){
+  return `<g opacity="${progress.toFixed(3)}" data-shape="paper-sheet"><rect x="${s.x}" y="${s.y}" width="${s.width}" height="${s.height}" rx="8" fill="#fffdf6" stroke="#b9cfc7" stroke-width="2" filter="url(#gshadow)"/></g>`;
+ }
+ if(a.phase==='fold'){
+  const wSigned=mix(halfRight,-halfRight,easeInOutCubic(progress));
+  const fx=wSigned>=0?cx:cx+wSigned,fw=Math.abs(wSigned);
+  const fill=wSigned>=0?'#fffdf6':'#eef7f4';
+  const movedB=a.B?[cx+(a.B[0]-cx)*(wSigned/halfRight),a.B[1]]:null;
+  const dotB=movedB?`<circle cx="${movedB[0].toFixed(2)}" cy="${movedB[1].toFixed(2)}" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>`:'';
+  return `<g data-shape="paper-fold"><rect x="${s.x}" y="${s.y}" width="${cx-s.x}" height="${s.height}" rx="6" fill="#fffdf6" stroke="#b9cfc7" stroke-width="1.8"/><rect x="${fx.toFixed(2)}" y="${s.y}" width="${fw.toFixed(2)}" height="${s.height}" rx="4" fill="${fill}" fill-opacity=".92" stroke="#6aa595" stroke-width="1.8"/><path d="M${cx} ${s.y} V${s.y+s.height}" stroke="#c95b2b" stroke-width="2.4" stroke-dasharray="8 5"/>${dotB}</g>`;
+ }
+ if(a.phase==='crease'){
+  return `<g data-shape="paper-crease"><rect x="${s.x}" y="${s.y}" width="${cx-s.x}" height="${s.height}" rx="6" fill="#eef7f4" stroke="#6aa595" stroke-width="2"/><path d="M${cx} ${s.y} V${mix(s.y,s.y+s.height,progress).toFixed(2)}" stroke="#c95b2b" stroke-width="4" stroke-linecap="round"/></g>`;
+ }
+ if(a.phase==='unfold'){
+  const wSigned=mix(-halfRight,halfRight,easeInOutCubic(progress));
+  const fx=wSigned>=0?cx:cx+wSigned,fw=Math.abs(wSigned);
+  const fill=wSigned>=0?'#fffdf6':'#eef7f4';
+  return `<g data-shape="paper-unfold"><rect x="${s.x}" y="${s.y}" width="${cx-s.x}" height="${s.height}" rx="6" fill="#fffdf6" stroke="#b9cfc7" stroke-width="1.8"/><rect x="${fx.toFixed(2)}" y="${s.y}" width="${fw.toFixed(2)}" height="${s.height}" rx="4" fill="${fill}" fill-opacity=".95" stroke="#b9cfc7" stroke-width="1.8"/><path d="M${cx} ${s.y+10} V${s.y+s.height-10}" stroke="#0c7866" stroke-width="3" stroke-dasharray="10 6"/></g>`;
+ }
+ return '';
+}
+
+const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar','pieSector','chartLine','paperFold']);
 
 function draw(a,t){
  if(!a)return '';
@@ -179,6 +240,9 @@ function draw(a,t){
   }
   case 'chartAxes':return drawChartAxes(a,u);
   case 'chartBar':return drawChartBar(a,u);
+  case 'pieSector':return drawPieSector(a,u);
+  case 'chartLine':return drawChartLine(a,u);
+  case 'paperFold':return (a.phase==='sheet'||a.phase==='unfold')?drawPaperFold(a,u):'';
   case 'ticks':{
    const drawOne=(pa,pb,count,prog)=>{
     if(prog<=0)return '';
@@ -513,6 +577,17 @@ function toolVisual(a,raw,m,u,lesson){
   const guide=a.yAxisX!==undefined?`<path d="${line([a.yAxisX,topY],[a.x+a.width,topY])}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" opacity=".7"/>`:'';
   return guide+pencil([a.x+a.width/2,topY],-45,.68,'g');
  }
+ if(a.type==='pieSector'){
+  const tip=polar(a.center,a.radius,mix(a.start,a.end,u));
+  return resting+pencil(tip,-45,.68,'g');
+ }
+ if(a.type==='chartLine'){
+  const tip=lerp(a.a,a.b,u);
+  return resting+pencil(tip,-45,.68,'g');
+ }
+ if(a.type==='paperFold'&&(a.phase==='fold'||a.phase==='crease')){
+  return drawPaperFold(a,raw);
+ }
  if(a.type==='finishSummary'){
   if(!a.fadeFromTool||raw>=.48)return '';
   const tOut=clamp(raw/.48,0,1);
@@ -625,7 +700,7 @@ export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,sh
 
  if(current){
   const a=current.action;
-  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','chartBar'].includes(a.type);
+  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','chartBar','pieSector','chartLine'].includes(a.type);
   const u=isStroke?strokeProgress:raw;
   if(a&&PERSISTENT_TYPES.has(a.type)){
    const body=draw(a,u);

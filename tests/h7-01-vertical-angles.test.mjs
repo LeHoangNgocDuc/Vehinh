@@ -275,10 +275,8 @@ test('H7-01 UI: Tích hợp H7-01 với Voice tiếng Việt, Fullscreen, Zoom S
   await ids.get('fullscreenBtn').click();
   assert.equal(ids.get('app').classList.contains('is-fullscreen'),true);
 
-  // Bảo toàn H7-21 (đã nghiệm thu), Lớp 6 (33 bài) và không tự dựng thêm H7-02/H7-04
+  // Bảo toàn H7-21 (đã nghiệm thu) và Lớp 6 (33 bài)
   assert.equal(demos['H7-21'].reviewStatus,'Đã nghiệm thu');
-  assert.equal(demos['H7-02'],undefined);
-  assert.equal(demos['H7-04'],undefined);
   assert.equal(Object.values(demos).filter(x=>x.grade===6).length,33);
  }finally{
   Object.assign(globalThis,prev);

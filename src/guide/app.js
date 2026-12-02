@@ -9,7 +9,16 @@ import {VoiceGuide} from './voice-guide.js';
 for(const lesson of demoList)validateDemo(lesson);
 const $=id=>document.getElementById(id);
 const lessonLookup=new Map(grades.flatMap(g=>g.chapters.flatMap(c=>c.lessons.map(l=>[l.id,{...l,grade:g.id,chapter:c}]))));
-let grade=6,selected='H6-13',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null,rotateHintDismissed=false;
+let grade=6,selected='H6-13',selectedVariant='',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null,rotateHintDismissed=false;
+function activeLesson(id=selected){
+ const base=demos[id];
+ if(!base)return null;
+ if(Array.isArray(base.variants)&&base.variants.length){
+  const v=base.variants.find(x=>x.id===selectedVariant)||base.variants[0];
+  return v?.lesson||base;
+ }
+ return base;
+}
 
 const instrumentNames={ruler:'Thước thẳng',compass:'Compa',setsquare:'Thước ê-ke',protractor:'Thước đo góc',pencil:'Bút chì',none:'Quan sát và kết luận'};
 const normalize=value=>String(value).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -32,7 +41,7 @@ const player=new ConstructionPlayer({
  onChange:render,
  isAudioBusy:()=>voice.enabled&&voice.isBusy,
  onStepStart:(stepIdx,token)=>{
-  const lesson=demos[selected];
+  const lesson=activeLesson();
   const st=lesson?.steps[stepIdx];
   if(st&&voice.enabled){
    voice.speakStep(st,{
@@ -214,18 +223,21 @@ function renderCatalog(){
  }
 }
 
-function choose(id){
+function choose(id,variantId=''){
  const item=lessonLookup.get(id);
  if(!item)return;
  voice.cancel();
  zoom.reset();
  selected=id;
  grade=item.grade;
- const lesson=demos[id];
+ const base=demos[id];
+ selectedVariant=Array.isArray(base?.variants)&&base.variants.length?(base.variants.some(v=>v.id===variantId)?variantId:base.variants[0].id):'';
+ const lesson=activeLesson(id);
  $('app').dataset.lesson=id;
  $('app').dataset.template=lesson?.template==='v4'?'v4':'v3';
  history.replaceState(null,'',`#${encodeURIComponent(id)}`);
  player.load(lesson?.steps||[]);
+ if($('stepJump'))$('stepJump').dataset.lesson='';
  tabUI();
  renderCatalog();
  render();
@@ -251,7 +263,7 @@ function activeStepIndex(state,total){
 }
 
 function currentDisplayedStep(state=player.state){
- const lesson=demos[selected];
+ const lesson=activeLesson();
  if(!lesson)return null;
  const total=lesson.steps.length;
  const idx=lesson.template==='v4'?activeStepIndex(state,total):Math.min(state.cursor,Math.max(0,total-1));
@@ -259,7 +271,7 @@ function currentDisplayedStep(state=player.state){
 }
 
 function render(state=player.state){
- const item=lessonLookup.get(selected),lesson=demos[selected];
+ const item=lessonLookup.get(selected),base=demos[selected],lesson=activeLesson();
  if(!item)return;
  const isV4=lesson?.template==='v4';
  $('app').dataset.lesson=selected;
@@ -270,7 +282,7 @@ function render(state=player.state){
  $('sourceLabel').textContent=lesson?.source||`Mục lục KNTT · ${item.chapter.title}`;
  $('sourceNote').textContent=lesson?.sourceNote||'Mới phân loại theo dạng; chưa có quy trình dựng đã kiểm chứng.';
 
- const problemBanner=$('problemBanner'),problemText=$('problemText');
+ const problemBanner=$('problemBanner'),problemText=$('problemText'),variantBar=$('variantBar');
  if(problemBanner&&problemText){
   if(lesson?.problem){
    problemBanner.hidden=false;
@@ -278,6 +290,28 @@ function render(state=player.state){
   }else{
    problemBanner.hidden=true;
    problemText.textContent='';
+  }
+ }
+ if(variantBar){
+  if(Array.isArray(base?.variants)&&base.variants.length>1){
+   variantBar.hidden=false;
+   const sig=`${selected}:${selectedVariant}`;
+   if(variantBar.dataset.sig!==sig){
+    variantBar.replaceChildren(...base.variants.map(v=>{
+     const btn=document.createElement('button');
+     btn.type='button';
+     btn.className='variant-btn'+(v.id===selectedVariant?' active':'');
+     btn.setAttribute('aria-pressed',String(v.id===selectedVariant));
+     btn.textContent=v.label;
+     btn.onclick=()=>choose(selected,v.id);
+     return btn;
+    }));
+    variantBar.dataset.sig=sig;
+   }
+  }else{
+   variantBar.hidden=true;
+   variantBar.replaceChildren();
+   variantBar.dataset.sig='';
   }
  }
 
@@ -351,7 +385,7 @@ function render(state=player.state){
  const svg=$('drawing');
  svg.innerHTML=lesson?renderGuidedScene(lesson,state,{grid,showAux,showTools}):placeholder(selected);
 
- if(lesson&&$('stepJump').dataset.lesson!==selected){
+ if(lesson&&$('stepJump').dataset.lesson!==`${selected}:${selectedVariant}`){
   $('stepJump').replaceChildren();
   for(let i=0;i<total;i++){
    const li=document.createElement('li'),b=document.createElement('button');
@@ -361,7 +395,7 @@ function render(state=player.state){
    li.append(b);
    $('stepJump').append(li);
   }
-  $('stepJump').dataset.lesson=selected;
+  $('stepJump').dataset.lesson=`${selected}:${selectedVariant}`;
  }
  if(!lesson){$('stepJump').replaceChildren();$('stepJump').dataset.lesson='';}
  [...$('stepJump').children].forEach((li,i)=>li.classList.toggle('current',i===(isV4?shownIdx:(complete?total-1:cursor))));
@@ -379,7 +413,7 @@ function render(state=player.state){
 }
 
 function exportSvg(){
- const lesson=demos[selected];
+ const lesson=activeLesson();
  if(!lesson)return;
  const body=renderGuidedScene(lesson,player.state,{grid,showAux,showTools:false});
  const style='<style>.geo-label{font:italic bold 23px Georgia,serif;fill:#234b5a;stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}</style>';
@@ -401,7 +435,7 @@ $('backdrop').addEventListener('click',()=>setDrawer(false));
 
 $('prev').onclick=()=>player.previous();
 $('next').onclick=()=>{
- const lesson=demos[selected];
+ const lesson=activeLesson();
  if(!lesson)return;
  if(player.state.busy){
   // Stop current step's voice & animation cleanly, preserve its completed state, then advance
@@ -413,7 +447,7 @@ $('next').onclick=()=>{
  player.next(true);
 };
 $('replay').onclick=()=>{
- const lesson=demos[selected];
+ const lesson=activeLesson();
  if(!lesson)return;
  const idx=lesson.template==='v4'?activeStepIndex(player.state,lesson.steps.length):(player.state.busy?player.state.cursor:Math.max(0,player.state.cursor-1));
  player.seek(idx);

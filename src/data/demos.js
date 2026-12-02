@@ -1,8 +1,6 @@
 import {dist,lerp,angle,polar,projectToLine,circleIntersections,lineIntersection,TAU} from '../core/geometry.js';
-import {createH701VerticalAnglesLesson} from './grade7/H7-01.js';
-import {createH703BisectorLesson} from './lessons/H7-03.js';
-import {createH721PerpendicularBisectorLesson} from './grade7/H7-21.js';
 import {createGrade6Lessons} from './grade6/index.js';
+import {createGrade7Lessons} from './grade7/index.js';
 
 /** Teacher-authored demonstration scripts. These are NOT verbatim textbook procedures. */
 const S=(title,teacher,warning,action,instrument='none',duration=1350,check='')=>({title,teacher,warning,action,instrument,duration,check});
@@ -28,9 +26,6 @@ function midpoint(){
   S('Đánh dấu MB','Em gạch một nét giống như vậy trên đoạn MB.','Hai dấu bằng nhau cùng kiểu, không dùng hai kiểu gạch khác nhau.',MARK(M,B),'pencil',850),
   S('Kiểm tra hình','Em nhìn lại: M nằm giữa A, B và AM = MB = 4 cm.','Nếu M không đúng tại vạch 4 cm, hãy đo lại.',CHECK('AM = MB = 4 cm'),'none',750,'Đạt nếu M nằm trên AB và AM = MB = AB/2.')
  ]};
-}
-function bisector(){
- return createH703BisectorLesson();
 }
 function parallel(){
  const A=[225,455],B=[515,160],C=[735,455],M=lerp(A,B,.5),N=lerp(A,C,.5);
@@ -96,5 +91,5 @@ function circumcircle(){
   S('Kiểm tra ba đỉnh','Em kiểm tra cả A, B, C đều nằm đúng trên đường tròn.','Nếu một đỉnh nằm ngoài, tâm hoặc bán kính đã đặt sai.',CHECK('OA = OB = OC'),'none',900,'Đường tròn tâm O đi qua ba đỉnh A, B, C.')
  ]};
 }
-export const demos=Object.fromEntries([...createGrade6Lessons(),bisector(),createH701VerticalAnglesLesson(),createH721PerpendicularBisectorLesson(),parallel(),circumcircle()].map(l=>[l.id,l]));
+export const demos=Object.fromEntries([...createGrade6Lessons(),...createGrade7Lessons(),parallel(),circumcircle()].map(l=>[l.id,l]));
 export const demoList=Object.values(demos);
