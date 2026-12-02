@@ -198,7 +198,7 @@ function renderCatalog(){
    const state=document.createElement('span');
    state.className='status'+(demos[l.id]?' ready':'');
    state.textContent=demos[l.id]?'●':'○';
-   state.title=demos[l.id]?'Có mô phỏng hoạt động':'Chưa biên soạn mô phỏng';
+   state.title=demos[l.id]?(demos[l.id].status==='testing'?'Đang thử nghiệm · Chờ giáo viên nghiệm thu':'Có mô phỏng hoạt động'):'Chưa có mô phỏng';
    b.append(code,name,state);
    b.addEventListener('click',()=>choose(l.id));
    items.append(b);

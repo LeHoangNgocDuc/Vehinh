@@ -66,6 +66,12 @@ function drawDimensionCallout(c,u){
 function drawFinishSummary(a,u){
  const alpha=clamp(u,0,1);
  if(alpha<=0)return '';
+ const hlSegs=(a.highlightSegments||[]).map(seg=>`<path d="${line(seg.a,seg.b)}" fill="none" stroke="#10a683" stroke-width="8" stroke-linecap="round" opacity="${(.24*alpha).toFixed(3)}" data-highlight="segment"/>`).join('');
+ const hlRight=a.highlightRightAngle?(()=>{
+  const ra=a.highlightRightAngle,s=ra.size||18,v=ra.vertex;
+  const p1=[v[0]+ra.u[0]*s,v[1]+ra.u[1]*s],p2=[p1[0]+ra.v[0]*s,p1[1]+ra.v[1]*s],p3=[v[0]+ra.v[0]*s,v[1]+ra.v[1]*s];
+  return `<polygon points="${coords(v)} ${coords(p1)} ${coords(p2)} ${coords(p3)}" fill="#f59e0b" fill-opacity="${(.22*alpha).toFixed(3)}" stroke="#d97706" stroke-width="2" opacity="${alpha.toFixed(3)}" data-highlight="right-angle"/>`;
+ })():'';
  const labels=(a.angleLabels||[]).map(item=>{
   const p=item.p;
   return `<g opacity="${alpha.toFixed(3)}"><rect x="${(p[0]-24).toFixed(2)}" y="${(p[1]-15).toFixed(2)}" width="48" height="24" rx="8" fill="#ffffff" fill-opacity=".92" stroke="#85ccb8" stroke-width="1.2"/><text x="${p[0].toFixed(2)}" y="${(p[1]+2).toFixed(2)}" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0b6b59">${escapeXml(item.text)}</text></g>`;
@@ -82,7 +88,7 @@ function drawFinishSummary(a,u){
   const cx=startX+idx*stepX;
   return `<g><rect x="${cx-pillW/2}" y="566" width="${pillW}" height="30" rx="9" fill="#ffffff" stroke="#9ad5c3" stroke-width="1.2"/><text x="${cx}" y="586" text-anchor="middle" font-size="14.5" font-weight="700" fill="#135d4e">${escapeXml(txt)}</text></g>`;
  }).join('');
- return `${labels}${dim}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
+ return `${hlSegs}${hlRight}${labels}${dim}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
 }
 
 function drawRightAngle(a,u){
@@ -174,11 +180,19 @@ function draw(a,t){
   case 'chartAxes':return drawChartAxes(a,u);
   case 'chartBar':return drawChartBar(a,u);
   case 'ticks':{
-   const mid=lerp(a.a,a.b,.5),theta=angle(a.a,a.b)+Math.PI/2,drawn=Math.max(1,a.count||1);
-   return Array.from({length:drawn},(_,i)=>{
-    const c=polar(mid,(i-(drawn-1)/2)*7,theta-Math.PI/2);
-    return `<path d="${line(polar(c,9*u,theta),polar(c,-9*u,theta))}" stroke="#0c7866" stroke-width="3"/>`;
-   }).join('');
+   const drawOne=(pa,pb,count,prog)=>{
+    if(prog<=0)return '';
+    const mid=lerp(pa,pb,.5),theta=angle(pa,pb)+Math.PI/2,drawn=Math.max(1,count||1);
+    return Array.from({length:drawn},(_,i)=>{
+     const c=polar(mid,(i-(drawn-1)/2)*7,theta-Math.PI/2);
+     return `<path d="${line(polar(c,9*prog,theta),polar(c,-9*prog,theta))}" stroke="#0c7866" stroke-width="3" stroke-linecap="round"/>`;
+    }).join('');
+   };
+   if(Array.isArray(a.pairs)&&a.pairs.length){
+    const n=a.pairs.length;
+    return a.pairs.map((pair,idx)=>drawOne(pair.a,pair.b,pair.count??a.count??1,clamp(u*n-idx,0,1))).join('');
+   }
+   return drawOne(a.a,a.b,a.count,u);
   }
   default:return '';
  }
@@ -541,7 +555,14 @@ function toolVisual(a,raw,m,u,lesson){
   }
   return resting+pencil(a.p,-45,.7,'g');
  }
- if(a.type==='ticks')return resting+pencil(lerp(a.a,a.b,.5),-45,.7,'g');
+ if(a.type==='ticks'){
+  if(Array.isArray(a.pairs)&&a.pairs.length){
+   const n=a.pairs.length,idx=Math.min(n-1,Math.floor(clamp(raw,0,.9999)*n));
+   const p=lerp(a.pairs[idx].a,a.pairs[idx].b,.5);
+   return resting+pencil(p,-45,.7,'g');
+  }
+  return resting+pencil(lerp(a.a,a.b,.5),-45,.7,'g');
+ }
  if(a.type==='check'&&lesson.id==='H7-03')return protractor([310,405],30,'g',.92,0,1);
  return resting;
 }
@@ -578,11 +599,13 @@ export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,sh
  const done=lesson.steps.slice(0,cursor);
  const current=state.busy?lesson.steps[cursor]:null;
 
+ const fadeAuxStepIndex=lesson.steps.findIndex(s=>s.action?.type==='fadeAux');
  const finishStepIndex=lesson.steps.findIndex(s=>s.action?.type==='finishSummary');
+ const auxFadeAt=fadeAuxStepIndex>=0?fadeAuxStepIndex:finishStepIndex;
  let fade=1;
- if(finishStepIndex>=0){
-  if(cursor>finishStepIndex)fade=0;
-  else if(cursor===finishStepIndex&&state.busy)fade=1-easeInOutCubic(clamp(raw/.85,0,1));
+ if(auxFadeAt>=0){
+  if(cursor>auxFadeAt)fade=0;
+  else if(cursor===auxFadeAt&&state.busy)fade=1-easeInOutCubic(clamp(raw/.85,0,1));
  }else{
   const resultAt=lesson.steps.findIndex(s=>s.action?.result&&(s.action.type==='line'||s.action.type==='circle'));
   const resultDone=resultAt>=0&&(cursor>resultAt||(cursor===resultAt&&state.busy));

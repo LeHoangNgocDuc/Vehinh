@@ -143,3 +143,24 @@ export function regularPolygonVertices(center,radius,sides,startAngle=0){
  if(!Number.isInteger(sides)||sides<3)throw new Error('Số cạnh đa giác đều phải >= 3.');
  return Array.from({length:sides},(_,i)=>polar(center,radius,startAngle+(TAU*i)/sides));
 }
+export function verifyPerpendicularBisector({A,B,M,N,H,r},tol=1e-6){
+ const AB=dist(A,B),MN=dist(M,N);
+ const distinctAB=AB>tol,distinctMN=MN>tol;
+ const validRadius=Number.isFinite(r)&&r>AB/2+tol;
+ const MA=dist(M,A),MB=dist(M,B),NA=dist(N,A),NB=dist(N,B);
+ const AH=dist(A,H),HB=dist(H,B);
+ const equalM=Math.abs(MA-r)<tol&&Math.abs(MB-r)<tol&&Math.abs(MA-MB)<tol;
+ const equalN=Math.abs(NA-r)<tol&&Math.abs(NB-r)<tol&&Math.abs(NA-NB)<tol;
+ const u=distinctAB?unitVector(A,B):[0,0];
+ const v=distinctMN?unitVector(M,N):[0,0];
+ const dotUV=distinctAB&&distinctMN?dot2(u,v):NaN;
+ const perpendicular=Number.isFinite(dotUV)&&Math.abs(dotUV)<1e-7;
+ const distHtoAB=distinctAB?pointSegmentDistance(H,A,B):Infinity;
+ const hOnSegment=distHtoAB<tol&&Math.abs(AH+HB-AB)<tol;
+ const equalHalves=Math.abs(AH-HB)<tol&&Math.abs(AH-AB/2)<tol;
+ return {
+  AB,MN,r,MA,MB,NA,NB,AH,HB,u,v,dotUV,distHtoAB,
+  distinctAB,distinctMN,validRadius,equalM,equalN,perpendicular,hOnSegment,equalHalves,
+  verified:Boolean(distinctAB&&distinctMN&&validRadius&&equalM&&equalN&&perpendicular&&hOnSegment&&equalHalves)
+ };
+}
