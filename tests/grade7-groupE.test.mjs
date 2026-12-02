@@ -60,6 +60,8 @@ test('Khối 7 tổng hợp: Đủ 37/37 mã bài H7-01..H7-37 không trùng mã
   assert.ok(validateDemo(l),id);
   assert.equal(l.grade,7,id);
   assert.equal(l.template,'v4',id);
+  assert.equal(l.status,'approved',`${id} phải ở trạng thái approved`);
+  assert.equal(l.reviewStatus,'Đã nghiệm thu',`${id} phải ở trạng thái Đã nghiệm thu`);
   assert.equal(l.proof?.verified,true,`${id} proof.verified phải là true`);
 
   const instances=Array.isArray(l.variants)?l.variants.map(v=>v.lesson):[l];

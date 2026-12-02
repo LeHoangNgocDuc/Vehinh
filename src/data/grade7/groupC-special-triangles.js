@@ -49,7 +49,7 @@ export function createH714RightTwoLegsLesson({abCm=6,acCm=4}={}){
  };
  const checkItems=[`AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm.`,'Tích vô hướng hai cạnh góc vuông bằng 0 (∠BAC = 90°).',`Cạnh huyền BC ≈ ${(bc/SVG_UNITS_PER_CM).toFixed(2)} cm (thỏa AB² + AC² = BC²).`];
  return {
-  id:'H7-14',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-14',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác vuông biết hai cạnh góc vuông',sidebarTitle:'Vẽ tam giác vuông biết 2 cạnh góc vuông',
   subtitle:`Đề bài mẫu: Dựng ΔABC vuông tại A với AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm`,
   problem:`Dựng tam giác ABC vuông tại A biết hai cạnh góc vuông AB = ${fmtCm(abCm)} cm và AC = ${fmtCm(acCm)} cm.`,
@@ -92,7 +92,7 @@ export function createH715RightHypotenuseAngleLesson({bcCm=7,angleBDeg=35}={}){
  };
  const checkItems=[`Cạnh huyền BC = ${fmtCm(bcCm)} cm.`,`Góc nhọn ∠B = ${angleBDeg}° (suy ra ∠C = ${90-angleBDeg}°).`,'A thuộc nửa đường tròn đường kính BC nên ∠BAC = 90° (tích vô hướng = 0).'];
  return {
-  id:'H7-15',grade:7,chapter:CH4,template:'v4',sourceType:'Web – Mở rộng',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-15',grade:7,chapter:CH4,template:'v4',sourceType:'Web – Mở rộng',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác vuông biết cạnh huyền và một góc nhọn',sidebarTitle:'Vẽ tam giác vuông (cạnh huyền, góc nhọn)',
   subtitle:`Dựng nửa đường tròn đường kính BC = ${fmtCm(bcCm)} cm và tia góc nhọn ∠B = ${angleBDeg}°`,
   problem:`Dựng tam giác ABC vuông tại A biết cạnh huyền BC = ${fmtCm(bcCm)} cm và góc nhọn ∠B = ${angleBDeg}°.`,
@@ -135,7 +135,7 @@ export function createH716RightHypotenuseLegLesson({bcCm=6.5,abCm=4}={}){
  };
  const checkItems=[`Cạnh huyền BC = ${fmtCm(bcCm)} cm, cạnh góc vuông AB = ${fmtCm(abCm)} cm.`,`∠BAC = 90° (tích vô hướng = 0).`,`Thỏa định lí Pythagore: AB² + AC² = BC² (AC ≈ ${(ac/SVG_UNITS_PER_CM).toFixed(2)} cm).`];
  return {
-  id:'H7-16',grade:7,chapter:CH4,template:'v4',sourceType:'Web – Mở rộng',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-16',grade:7,chapter:CH4,template:'v4',sourceType:'Web – Mở rộng',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác vuông biết cạnh huyền và một cạnh góc vuông',sidebarTitle:'Vẽ tam giác vuông (cạnh huyền, 1 cạnh gv)',
   subtitle:`Dựng nửa đường tròn đường kính BC = ${fmtCm(bcCm)} cm cắt cung (B; ${fmtCm(abCm)} cm)`,
   problem:`Dựng tam giác ABC vuông tại A biết cạnh huyền BC = ${fmtCm(bcCm)} cm và cạnh góc vuông AB = ${fmtCm(abCm)} cm.`,
@@ -174,7 +174,7 @@ export function createH717IsoscelesBaseSideLesson({baseCm=5,sideCm=6}={}){
  };
  const checkItems=[`Đáy AB = ${fmtCm(baseCm)} cm.`,`Hai cạnh bên bằng nhau: CA = CB = ${fmtCm(sideCm)} cm.`,`Hai góc ở đáy bằng nhau: ∠A = ∠B ≈ ${aA.toFixed(1)}°.`];
  return {
-  id:'H7-17',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-17',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác cân biết cạnh đáy và cạnh bên',sidebarTitle:'Vẽ tam giác cân (đáy, cạnh bên)',
   subtitle:`Đề bài mẫu: Dựng ΔCAB cân tại C có đáy AB = ${fmtCm(baseCm)} cm và cạnh bên CA = CB = ${fmtCm(sideCm)} cm`,
   problem:`Dựng tam giác cân CAB (cân tại C) biết cạnh đáy AB = ${fmtCm(baseCm)} cm và cạnh bên dài ${fmtCm(sideCm)} cm.`,
@@ -214,7 +214,7 @@ export function createH718IsoscelesBaseAngleLesson({baseCm=6,baseAngleDeg=55}={}
  };
  const checkItems=[`Đáy AB = ${fmtCm(baseCm)} cm.`,`Hai góc ở đáy bằng nhau: ∠A = ∠B = ${baseAngleDeg}° (∠C = ${180-2*baseAngleDeg}°).`,'Hai cạnh bên CA = CB nên ΔCAB cân tại C.'];
  return {
-  id:'H7-18',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-18',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác cân biết cạnh đáy và số đo góc ở đáy',sidebarTitle:'Vẽ tam giác cân (đáy, góc ở đáy)',
   subtitle:`Dựng đáy AB = ${fmtCm(baseCm)} cm và hai góc ở đáy ∠A = ∠B = ${baseAngleDeg}°`,
   problem:`Dựng tam giác cân CAB biết cạnh đáy AB = ${fmtCm(baseCm)} cm và góc ở đáy ∠A = ∠B = ${baseAngleDeg}°.`,
@@ -254,7 +254,7 @@ export function createH719EquilateralTriangleLesson({sideCm=5.5}={}){
  };
  const checkItems=[`Ba cạnh bằng nhau: AB = AC = BC = ${fmtCm(sideCm)} cm.`,'Ba góc bằng nhau: ∠A = ∠B = ∠C = 60°.', 'Tam giác đều là trường hợp đặc biệt của tam giác cân.'];
  return {
-  id:'H7-19',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-19',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác đều bằng thước và compa',sidebarTitle:'Vẽ tam giác đều',
   subtitle:`Dựng ΔABC đều có cạnh ${fmtCm(sideCm)} cm bằng compa giữ nguyên khẩu độ`,
   problem:`Dùng thước thẳng và compa dựng tam giác đều ABC có độ dài mỗi cạnh bằng ${fmtCm(sideCm)} cm.`,
@@ -296,7 +296,7 @@ export function createH720FoldPerpendicularBisectorLesson(){
   'Kết luận: Đường nếp gấp d chính là đường trung trực của đoạn thẳng AB.'
  ];
  return {
-  id:'H7-20',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-20',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Xác định đường trung trực của đoạn thẳng bằng gấp giấy',sidebarTitle:'Đường trung trực bằng gấp giấy',
   subtitle:'Trải tờ giấy vẽ đoạn AB, gấp cho A trùng B, miết nếp gấp và mở ra quan sát',
   problem:'Cho đoạn thẳng AB vẽ trên một tờ giấy phẳng. Hãy thực hành gấp giấy sao cho điểm B trùng khít điểm A để xác định đường trung trực của đoạn thẳng AB.',

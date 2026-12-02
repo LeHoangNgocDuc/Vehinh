@@ -76,7 +76,7 @@ export function createH734PieChartLesson({
   step('Kiểm tra và kết luận',`Tổng tỉ lệ bằng ${sumPct.toFixed(0)}% và tổng bốn góc ở tâm bằng ${sumDeg.toFixed(0)}°. Biểu đồ hình quạt tròn đã hoàn chỉnh.`,'Luôn kiểm tra tổng phần trăm bằng 100% và tổng góc ở tâm bằng 360°.',{type:'finishSummary',vertex:O,conclusion:`Biểu đồ hình quạt tròn (tổng = ${sumPct.toFixed(0)}% · ${sumDeg.toFixed(0)}°)`,items:[`Tổng số liệu: ${total}`,`Tổng tỉ lệ: ${sumPct.toFixed(0)}%`,`Tổng góc: ${sumDeg.toFixed(0)}°`]},'none',1300,null,'Đạt nếu tổng tỉ lệ = 100% và tổng các góc ở tâm = 360°.',`Tổng tỉ lệ bằng một trăm phần trăm và tổng bốn góc ở tâm bằng ba trăm sáu mươi độ. Biểu đồ hình quạt tròn đã hoàn chỉnh.`)
  );
  return {
-  id:'H7-34',grade:7,chapter:CH5,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-34',grade:7,chapter:CH5,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ biểu đồ hình quạt tròn bằng thước đo góc',sidebarTitle:'Vẽ biểu đồ hình quạt tròn',
   subtitle:'Tính tỉ lệ phần trăm và góc ở tâm (× 360°), quay đường tròn và dựng lần lượt các hình quạt',
   problem:`Biểu diễn bảng số liệu sở thích thể thao lớp 7A (${data.map(d=>`${d.label}: ${d.value}`).join(', ')}) bằng biểu đồ hình quạt tròn.`,
@@ -132,7 +132,7 @@ export function createH735LineChartLesson({
   step('Kiểm tra và kết luận','Biểu đồ đoạn thẳng đã hoàn thiện đầy đủ trục, đơn vị, số liệu và đường gấp khúc nối đúng thứ tự các ngày.','Kiểm tra lại từng điểm xem có đúng vạch chia trên trục tung hay không.',{type:'finishSummary',vertex:origin,conclusion:'Biểu đồ đoạn thẳng thể hiện xu hướng nhiệt độ theo ngày',items:[`${plotted.length} điểm dữ liệu chính xác`,'Chia vạch trục đều nhau','Nối đúng thứ tự thời gian']},'none',1300,null,'Đạt nếu tọa độ mọi điểm khớp bảng số liệu.', 'Biểu đồ đoạn thẳng đã hoàn thiện đầy đủ trục, đơn vị và tọa độ từng điểm dữ liệu.')
  );
  return {
-  id:'H7-35',grade:7,chapter:CH5,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-35',grade:7,chapter:CH5,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ biểu đồ đoạn thẳng theo số liệu',sidebarTitle:'Vẽ biểu đồ đoạn thẳng',
   subtitle:'Dựng hệ trục chia vạch đều, chấm từng điểm dữ liệu và nối theo thứ tự thời gian',
   problem:`Vẽ biểu đồ đoạn thẳng biểu diễn nhiệt độ trung bình 5 ngày (${pointsData.map(d=>`${d.label}: ${d.value}°C`).join(', ')}).`,
@@ -167,7 +167,7 @@ function buildBoxVariant(kind){
   "Ba cạnh khuất AA', A'B', A'D' được vẽ bằng nét đứt; 9 cạnh nhìn thấy vẽ nét liền."
  ];
  return {
-  id:'H7-36',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-36',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình hộp chữ nhật, hình lập phương',sidebarTitle:'Vẽ hình hộp chữ nhật, hình lập phương',
   subtitle:`Đang xem: ${label} · Phân biệt rõ 9 cạnh nhìn thấy (nét liền) và 3 cạnh khuất (nét đứt)`,
   problem:`Chọn ${label.toLowerCase()} hoặc hình còn lại và thực hành vẽ hình biểu diễn trên giấy (cạnh thấy nét liền, cạnh khuất nét đứt).`,
@@ -224,7 +224,7 @@ function buildPrismVariant(kind){
   const proof={kind,verticalOk,hiddenEdges:1,visibleEdges:8,verified:verticalOk};
   const checkItems=["Hai mặt đáy ABC và A'B'C' là hai tam giác song song và bằng nhau.","Ba cạnh bên AA', BB', CC' song song, thẳng đứng và bằng nhau.","Cạnh đáy khuất AC vẽ bằng nét đứt; 8 cạnh còn lại vẽ nét liền."];
   return {
-   id:'H7-37',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+   id:'H7-37',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
    title:'Vẽ hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác',sidebarTitle:'Vẽ hình lăng trụ đứng tam giác, tứ giác',
    subtitle:`Đang xem: ${label} ABC.A'B'C' · Ba cạnh bên song song thẳng đứng, cạnh AC khuất nét đứt`,
    problem:'Chọn hình lăng trụ đứng tam giác hoặc lăng trụ đứng tứ giác và thực hành vẽ hình biểu diễn trên giấy.',
@@ -258,7 +258,7 @@ function buildPrismVariant(kind){
  const proof={kind,verticalOk,hiddenEdges:3,visibleEdges:9,verified:verticalOk};
  const checkItems=["Hai mặt đáy ABCD và A'B'C'D' là hai tứ giác song song bằng nhau.","Bốn cạnh bên AA', BB', CC', DD' thẳng đứng song song và bằng nhau.","Ba cạnh khuất AA', AB, AD được vẽ bằng nét đứt; 9 cạnh thấy vẽ nét liền."];
  return {
-  id:'H7-37',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-37',grade:7,chapter:CH10,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác',sidebarTitle:'Vẽ hình lăng trụ đứng tam giác, tứ giác',
   subtitle:`Đang xem: ${label} ABCD.A'B'C'D' · Bốn cạnh bên thẳng đứng, 3 cạnh khuất nét đứt`,
   problem:'Chọn hình lăng trụ đứng tam giác hoặc lăng trụ đứng tứ giác và thực hành vẽ hình biểu diễn trên giấy.',

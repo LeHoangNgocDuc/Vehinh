@@ -47,7 +47,7 @@ export function createH708TriangleSSSLesson({abCm=6,acCm=5,bcCm=4}={}){
   'Đỉnh C là giao điểm chính xác của hai cung tròn (A; AC) và (B; BC).'
  ];
  return {
-  id:'H7-08',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-08',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác biết ba cạnh (c.c.c)',sidebarTitle:'Vẽ tam giác biết ba cạnh',
   subtitle:`Đề bài mẫu: Dựng ΔABC có AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm, BC = ${fmtCm(bcCm)} cm`,
   problem:`Dựng tam giác ABC biết độ dài ba cạnh AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm và BC = ${fmtCm(bcCm)} cm.`,
@@ -88,7 +88,7 @@ export function createH709TriangleSASLesson({abCm=6,acCm=4.5,angleADeg=60}={}){
  const proof={ab:dist(A,B)/SVG_UNITS_PER_CM,ac:dist(A,C)/SVG_UNITS_PER_CM,angleA:angA,verified:Math.abs(dist(A,B)-ab)<1e-5&&Math.abs(dist(A,C)-ac)<1e-5&&Math.abs(angA-angleADeg)<1e-5};
  const checkItems=[`AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm.`,`Góc xen giữa ∠BAC = ${angleADeg}°.`,'Cạnh BC nối hai đầu mút B và C khép kín tam giác ABC.'];
  return {
-  id:'H7-09',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-09',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác biết hai cạnh và góc xen giữa (c.g.c)',sidebarTitle:'Vẽ tam giác biết 2 cạnh và góc xen giữa',
   subtitle:`Đề bài mẫu: Dựng ΔABC có AB = ${fmtCm(abCm)} cm, ∠A = ${angleADeg}°, AC = ${fmtCm(acCm)} cm`,
   problem:`Dựng tam giác ABC biết AB = ${fmtCm(abCm)} cm, ∠A = ${angleADeg}° và AC = ${fmtCm(acCm)} cm.`,
@@ -132,7 +132,7 @@ export function createH710TriangleASALesson({abCm=6,angleADeg=50,angleBDeg=60}={
  const proof={ab:dist(A,B)/SVG_UNITS_PER_CM,angleA:aA,angleB:aB,angleC:aC,verified:Math.abs(aA-angleADeg)<1e-4&&Math.abs(aB-angleBDeg)<1e-4&&Math.abs(aA+aB+aC-180)<1e-4};
  const checkItems=[`AB = ${fmtCm(abCm)} cm.`,`Hai góc kề cạnh AB: ∠A = ${angleADeg}° và ∠B = ${angleBDeg}° (tổng ${angleADeg+angleBDeg}° < 180°).`,`Hai tia cắt nhau tại C và ∠C = ${180-angleADeg-angleBDeg}°. `];
  return {
-  id:'H7-10',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-10',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác biết một cạnh và hai góc kề (g.c.g)',sidebarTitle:'Vẽ tam giác biết 1 cạnh và 2 góc kề',
   subtitle:`Đề bài mẫu: Dựng ΔABC có AB = ${fmtCm(abCm)} cm, ∠A = ${angleADeg}°, ∠B = ${angleBDeg}°`,
   problem:`Dựng tam giác ABC biết AB = ${fmtCm(abCm)} cm và hai góc kề ∠A = ${angleADeg}°, ∠B = ${angleBDeg}°.`,
@@ -174,7 +174,7 @@ export function createH711CopyTriangleSSSLesson(){
  };
  const checkItems=["A'B' = AB (chép trực tiếp bằng compa).","A'C' = AC và B'C' = BC (cùng khẩu độ compa).","Kết luận: ΔA'B'C' = ΔABC theo trường hợp cạnh – cạnh – cạnh (c.c.c)."];
  return {
-  id:'H7-11',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-11',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác bằng tam giác mẫu theo trường hợp c.c.c',sidebarTitle:'Chép tam giác theo c.c.c',
   subtitle:"Đo từng cạnh trên tam giác mẫu ΔABC bằng compa rồi dời sang dựng ΔA'B'C'",
   problem:"Cho trước tam giác mẫu ABC. Chỉ dùng thước thẳng không chia vạch và compa, hãy dựng tam giác A'B'C' bằng tam giác ABC theo trường hợp c.c.c.",
@@ -224,7 +224,7 @@ export function createH712CopyTriangleSASLesson(){
  };
  const checkItems=["A'B' = AB (chép bằng compa).",`∠A' = ∠A = ${degA}° (đo và chuyển bằng thước đo góc).`,"A'C' = AC (chép bằng compa) ⇒ ΔA'B'C' = ΔABC (c.g.c)."];
  return {
-  id:'H7-12',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-12',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác bằng tam giác mẫu theo trường hợp c.g.c',sidebarTitle:'Chép tam giác theo c.g.c',
   subtitle:"Chép cạnh AB bằng compa, đo và dựng góc xen giữa ∠A' = ∠A, rồi chép cạnh AC",
   problem:"Cho trước tam giác mẫu ABC. Hãy dựng tam giác A'B'C' bằng tam giác ABC theo trường hợp cạnh – góc – cạnh (c.g.c).",
@@ -279,7 +279,7 @@ export function createH713CopyTriangleASALesson(){
  };
  const checkItems=["A'B' = AB (chép bằng compa).",`∠A' = ∠A = ${degA}° và ∠B' = ∠B = ${degB}°.`,"Kết luận: ΔA'B'C' = ΔABC theo trường hợp góc – cạnh – góc (g.c.g)."];
  return {
-  id:'H7-13',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-13',grade:7,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác bằng tam giác mẫu theo trường hợp g.c.g',sidebarTitle:'Chép tam giác theo g.c.g',
   subtitle:"Chép cạnh đáy AB bằng compa, đo và dựng hai góc kề ∠A' = ∠A và ∠B' = ∠B",
   problem:"Cho trước tam giác mẫu ABC. Hãy dựng tam giác A'B'C' bằng tam giác ABC theo trường hợp góc – cạnh – góc (g.c.g).",

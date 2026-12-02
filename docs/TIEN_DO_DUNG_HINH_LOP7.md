@@ -2,7 +2,7 @@
 
 - **Bộ sách đối chiếu:** SGK Toán 7 – *Kết nối tri thức với cuộc sống* (Tập 1 & Tập 2)
 - **Nguyên tắc:** Giữ nguyên 100% phong cách giao diện, bộ dụng cụ, toàn màn hình và thuyết minh tiếng Việt của lớp 6.
-- **Trạng thái tổng thể:** Đã hoàn thành lập trình & kiểm thử tự động **37/37 mã bài Toán 7 (`H7-01` → `H7-37`)** chia theo 5 đợt kiểm thử (`Đợt A` → `Đợt E`), đạt **106/106 test (`npm.cmd run verify`)** và build sạch `dist/`.
+- **Trạng thái tổng thể:** Toàn bộ **37/37 mã bài Toán 7 (`H7-01` → `H7-37`)** đã được giáo viên **chính thức nghiệm thu** (ngày 2026-12-03), đạt **106/106 test (`npm.cmd run verify`)** và đã build cập nhật vào `dist/`.
 - **Mốc Git các đợt:**
   - `4a07aa3`: Xác nhận nghiệm thu `H7-21`.
   - `a9b45e6`: Hoàn thành `H7-01`.
@@ -18,8 +18,8 @@
 
 | Trạng thái | Số lượng | Mã bài |
 | --- | ---: | --- |
-| **Đã nghiệm thu** | 1 | `H7-21` (giáo viên nghiệm thu ngày 2026-12-02) |
-| **Chờ giáo viên nghiệm thu** | 36 | `H7-01`..`H7-20`, `H7-22`..`H7-37` (trong đó `H7-03` giữ nguyên mẫu chuẩn 31 bước) |
+| **Đã nghiệm thu** | 37 | Toàn bộ `H7-01` → `H7-37` (giáo viên nghiệm thu ngày 2026-12-02 & 2026-12-03) |
+| **Chờ giáo viên nghiệm thu** | 0 | — |
 | **Đang phát triển / Cần sửa / Chưa thực hiện** | 0 | — |
 
 ---

@@ -53,7 +53,7 @@ export function createH722AngleOppositeSideLesson(){
   `Đối diện góc C (≈ ${angC.toFixed(0)}°) là cạnh AB (= ${ab.toFixed(1)} cm) — góc lớn nhất đối diện cạnh lớn nhất.`
  ];
  return {
-  id:'H7-22',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-22',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác và xác định góc – cạnh đối diện',sidebarTitle:'Góc và cạnh đối diện trong tam giác',
   subtitle:'Lần lượt làm nổi bật từng góc và cạnh đối diện tương ứng để so sánh số đo và độ dài',
   problem:'Vẽ tam giác ABC (AB = 8 cm, AC ≈ 5,7 cm, BC ≈ 7,4 cm). Xác định từng cặp góc – cạnh đối diện và đối chiếu thứ tự lớn nhỏ.',
@@ -87,7 +87,7 @@ export function createH723PerpendicularOnLineLesson({dA=[180,410],dB=[780,410],t
  const proof={dotP,perpendicular:Math.abs(dotP)<1e-8,hOnLine:dist(H,projectToLine(H,dA,dB))<1e-6,verified:Math.abs(dotP)<1e-8};
  const checkItems=['Điểm H thuộc đường thẳng d.','Đỉnh góc vuông của ê-ke đặt đúng tại H, một cạnh góc vuông trùng d.','Đường thẳng vừa kẻ vuông góc với d tại H (tích vô hướng = 0, góc 90°).'];
  return {
-  id:'H7-23',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-23',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường vuông góc đi qua điểm thuộc đường thẳng',sidebarTitle:'Vẽ đường vuông góc qua điểm thuộc đường thẳng',
   subtitle:'Áp cạnh góc vuông ê-ke trùng d, trượt đến H và kẻ theo cạnh góc vuông còn lại',
   problem:'Cho đường thẳng d và điểm H thuộc d. Dùng thước thẳng và ê-ke dựng đường thẳng vuông góc với d tại H.',
@@ -119,7 +119,7 @@ export function createH724DropPerpendicularLesson({dA=[180,425],dB=[780,425],A=[
  const proof={altitude:f.altitude,dotP,perpendicular:Math.abs(dotP)<1e-8,verified:Math.abs(dotP)<1e-8&&f.altitude>12};
  const checkItems=['Điểm A nằm ngoài đường thẳng d.','Chân đường vuông góc H là hình chiếu vuông góc của A lên d.','Đoạn AH vuông góc với d tại H (∠AHd = 90°, tích vô hướng = 0).'];
  return {
-  id:'H7-24',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-24',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Hạ đường vuông góc từ điểm ngoài đường thẳng',sidebarTitle:'Hạ đường vuông góc từ điểm ngoài đường thẳng',
   subtitle:'Trượt ê-ke dọc d đến khi cạnh góc vuông còn lại đi qua A, kẻ AH và đánh dấu chân H',
   problem:'Cho đường thẳng d và điểm A nằm ngoài d. Dùng ê-ke hạ đường vuông góc AH từ A xuống d và đánh dấu chân đường vuông góc H.',
@@ -158,7 +158,7 @@ export function createH725ObliqueProjectionLesson(){
   `Đoạn BH = ${(bh/SVG_UNITS_PER_CM).toFixed(1)} cm nằm trên d là hình chiếu của đường xiên AB lên d.`
  ];
  return {
-  id:'H7-25',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-25',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường xiên và hình chiếu vuông góc trên một đường thẳng',sidebarTitle:'Đường xiên và hình chiếu vuông góc',
   subtitle:'Hạ đường vuông góc AH, chọn điểm B khác H trên d, kẻ đường xiên AB và làm nổi bật hình chiếu BH',
   problem:'Cho đường thẳng d và điểm A ngoài d. Hạ đường vuông góc AH, lấy điểm B ≠ H trên d, kẻ đường xiên AB và xác định hình chiếu BH.',
@@ -200,7 +200,7 @@ export function createH726TriangleInequalityLesson({abCm=6.5,acCm=5,bcCm=4}={}){
   `Tam giác ABC dựng được có AB = ${fmtCm(abCm)} cm, AC = ${fmtCm(acCm)} cm, BC = ${fmtCm(bcCm)} cm.`
  ];
  return {
-  id:'H7-26',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-26',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác thỏa điều kiện bất đẳng thức tam giác',sidebarTitle:'Tam giác thỏa bất đẳng thức tam giác',
   subtitle:`Kiểm tra ${fmtCm(acCm)} + ${fmtCm(bcCm)} > ${fmtCm(abCm)} rồi dựng bằng giao hai cung tròn`,
   problem:`Cho ba đoạn thẳng có độ dài ${fmtCm(abCm)} cm, ${fmtCm(acCm)} cm và ${fmtCm(bcCm)} cm. Kiểm tra điều kiện bất đẳng thức tam giác rồi dựng tam giác ABC.`,

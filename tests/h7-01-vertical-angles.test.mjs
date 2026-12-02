@@ -30,8 +30,8 @@ test('H7-01: Cấu trúc đủ 19 bước đơn thao tác, chuẩn phong cách l
  assert.equal(lesson.id,'H7-01');
  assert.equal(lesson.grade,7);
  assert.equal(lesson.template,'v4');
- assert.equal(lesson.status,'testing');
- assert.equal(lesson.reviewStatus,'Chờ nghiệm thu');
+ assert.equal(lesson.status,'approved');
+ assert.equal(lesson.reviewStatus,'Đã nghiệm thu');
  assert.equal(lesson.steps.length,19);
  assert.match(lesson.source,/Bài 8/);
  assert.deepEqual(lesson.tools,['Thước thẳng','Thước đo góc','Bút chì']);

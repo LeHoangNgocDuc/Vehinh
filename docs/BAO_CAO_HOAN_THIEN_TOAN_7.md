@@ -4,7 +4,7 @@
 - **Bộ sách đối chiếu:** Toán 7 – *Kết nối tri thức với cuộc sống* (Tập 1 & Tập 2)
 - **Phạm vi hoàn thành:** **37/37 mã bài SGK Toán 7 (`H7-01` → `H7-37`)**, giữ nguyên 100% phong cách giao diện, bộ dụng cụ ảo, toàn màn hình, phóng to SVG và giọng đọc tiếng Việt đã nghiệm thu ở lớp 6.
 - **Đường dẫn chạy thử cục bộ:** `http://localhost:5173` (ví dụ: `http://localhost:5173/#H7-01`, `#H7-06`, `#H7-08`, `#H7-20`, `#H7-21`, `#H7-24`, `#H7-33`, `#H7-34`, `#H7-36`).
-- **Trạng thái triển khai:** **Chỉ lưu cục bộ trong Git** (chưa đẩy lên GitHub, chưa triển khai lên Website/Vercel chính thức).
+- **Trạng thái nghiệm thu:** **Đã nghiệm thu toàn bộ 37/37 mã bài Toán 7** (theo xác nhận của giáo viên ngày 2026-12-03; đã cập nhật mã nguồn, báo cáo và bản build `dist/`).
 
 ---
 
@@ -12,9 +12,8 @@
 
 | Nhóm trạng thái | Số bài | Danh sách mã bài |
 | --- | ---: | --- |
-| **Đã được giáo viên nghiệm thu trước đó** | 1 | `H7-21` (giáo viên nghiệm thu ngày 2026-12-02, commit `4a07aa3`; giữ nguyên dữ liệu & thuật toán) |
-| **Mẫu chuẩn tồn tại trước đó (giữ nguyên, cần đối chiếu bổ sung Voice nếu cần)** | 1 | `H7-03` (31 bước mẫu chuẩn đã kiểm thử, giữ nguyên không viết lại) |
-| **Đã dựng & vượt kiểm thử tự động trong đợt này – Chờ giáo viên nghiệm thu** | 35 | `H7-01`, `H7-02`, `H7-04`..`H7-20`, `H7-22`..`H7-37` |
+| **Đã được giáo viên nghiệm thu** | 37 | Toàn bộ `H7-01` → `H7-37` (`H7-21` nghiệm thu ngày 2026-12-02; 36 mã bài còn lại nghiệm thu ngày 2026-12-03) |
+| **Chờ giáo viên nghiệm thu** | 0 | — |
 | **Chưa thực hiện / Lỗi chưa khắc phục** | 0 | — |
 
 *(5 mục mở rộng Web `W-02`..`W-06` trong mục lục giữ nguyên trạng thái chưa kích hoạt theo phạm vi 37 mã bài SGK.)*
@@ -25,43 +24,43 @@
 
 | Mã | Tên bài | Chương | Phân loại nguồn | Số bước | Biến thể tương tác | Trạng thái | Kiểm thử tự động | Module mã nguồn |
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
-| `H7-01` | Vẽ hai góc đối đỉnh | Chương III (T1, Bài 8) | SGK – Kiến thức | 19 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/H7-01.js` |
-| `H7-02` | Vẽ hai góc kề bù | Chương III (T1, Bài 8) | SGK – Kiến thức | 16 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
-| `H7-03` | Dựng tia phân giác của góc | Chương III (T1, Bài 8) | SGK – Kiến thức | 31 | — | Giữ nguyên mẫu (chờ duyệt lại) | Đạt | `src/data/lessons/H7-03.js` |
-| `H7-04` | Kiểm tra tia phân giác bằng thước đo góc | Chương III (T1, Bài 8) | SGK – Thực hành | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
-| `H7-05` | Vẽ hai đường thẳng song song và cát tuyến | Chương III (T1, Bài 9) | SGK – Kiến thức | 16 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
-| `H7-06` | Đánh dấu góc đồng vị, so le trong | Chương III (T1, Bài 9) | SGK – Kiến thức | 16 | Đồng vị (16), So le trong (16) | Chờ nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
-| `H7-07` | Vẽ đường song song qua điểm ngoài đường thẳng | Chương III (T1, Bài 10) | SGK – Thực hành | 10 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
-| `H7-08` | Vẽ tam giác biết ba cạnh (c.c.c) | Chương IV (T1, Bài 13) | SGK – Thực hành | 16 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-09` | Vẽ tam giác biết 2 cạnh và góc xen giữa (c.g.c) | Chương IV (T1, Bài 14) | SGK – Thực hành | 14 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-10` | Vẽ tam giác biết 1 cạnh và 2 góc kề (g.c.g) | Chương IV (T1, Bài 14) | SGK – Thực hành | 15 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-11` | Chép tam giác theo c.c.c | Chương IV (T1, Bài 13) | SGK – Kiến thức | 24 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-12` | Chép tam giác theo c.g.c | Chương IV (T1, Bài 14) | SGK – Kiến thức | 26 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-13` | Chép tam giác theo g.c.g | Chương IV (T1, Bài 14) | SGK – Kiến thức | 26 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
-| `H7-14` | Vẽ tam giác vuông biết 2 cạnh góc vuông | Chương IV (T1, Bài 15) | SGK – Kiến thức | 13 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-15` | Vẽ tam giác vuông (cạnh huyền, góc nhọn) | Chương IV (T1, Bài 15) | Web – Mở rộng | 14 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-16` | Vẽ tam giác vuông (cạnh huyền, 1 cạnh gv) | Chương IV (T1, Bài 15) | Web – Mở rộng | 13 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-17` | Vẽ tam giác cân (đáy, cạnh bên) | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-18` | Vẽ tam giác cân (đáy, góc ở đáy) | Chương IV (T1, Bài 16) | SGK – Kiến thức | 14 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-19` | Vẽ tam giác đều | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
-| `H7-20` | Đường trung trực bằng gấp giấy | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-01` | Vẽ hai góc đối đỉnh | Chương III (T1, Bài 8) | SGK – Kiến thức | 19 | — | Đã nghiệm thu | Đạt | `src/data/grade7/H7-01.js` |
+| `H7-02` | Vẽ hai góc kề bù | Chương III (T1, Bài 8) | SGK – Kiến thức | 16 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
+| `H7-03` | Dựng tia phân giác của góc | Chương III (T1, Bài 8) | SGK – Kiến thức | 31 | — | Đã nghiệm thu | Đạt | `src/data/lessons/H7-03.js` |
+| `H7-04` | Kiểm tra tia phân giác bằng thước đo góc | Chương III (T1, Bài 8) | SGK – Thực hành | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
+| `H7-05` | Vẽ hai đường thẳng song song và cát tuyến | Chương III (T1, Bài 9) | SGK – Kiến thức | 16 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
+| `H7-06` | Đánh dấu góc đồng vị, so le trong | Chương III (T1, Bài 9) | SGK – Kiến thức | 16 | Đồng vị (16), So le trong (16) | Đã nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
+| `H7-07` | Vẽ đường song song qua điểm ngoài đường thẳng | Chương III (T1, Bài 10) | SGK – Thực hành | 10 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupA-angles.js` |
+| `H7-08` | Vẽ tam giác biết ba cạnh (c.c.c) | Chương IV (T1, Bài 13) | SGK – Thực hành | 16 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-09` | Vẽ tam giác biết 2 cạnh và góc xen giữa (c.g.c) | Chương IV (T1, Bài 14) | SGK – Thực hành | 14 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-10` | Vẽ tam giác biết 1 cạnh và 2 góc kề (g.c.g) | Chương IV (T1, Bài 14) | SGK – Thực hành | 15 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-11` | Chép tam giác theo c.c.c | Chương IV (T1, Bài 13) | SGK – Kiến thức | 24 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-12` | Chép tam giác theo c.g.c | Chương IV (T1, Bài 14) | SGK – Kiến thức | 26 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-13` | Chép tam giác theo g.c.g | Chương IV (T1, Bài 14) | SGK – Kiến thức | 26 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupB-congruence.js` |
+| `H7-14` | Vẽ tam giác vuông biết 2 cạnh góc vuông | Chương IV (T1, Bài 15) | SGK – Kiến thức | 13 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-15` | Vẽ tam giác vuông (cạnh huyền, góc nhọn) | Chương IV (T1, Bài 15) | Web – Mở rộng | 14 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-16` | Vẽ tam giác vuông (cạnh huyền, 1 cạnh gv) | Chương IV (T1, Bài 15) | Web – Mở rộng | 13 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-17` | Vẽ tam giác cân (đáy, cạnh bên) | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-18` | Vẽ tam giác cân (đáy, góc ở đáy) | Chương IV (T1, Bài 16) | SGK – Kiến thức | 14 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-19` | Vẽ tam giác đều | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
+| `H7-20` | Đường trung trực bằng gấp giấy | Chương IV (T1, Bài 16) | SGK – Thực hành | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupC-special-triangles.js` |
 | `H7-21` | Dựng đường trung trực bằng thước và compa | Chương IV (T1, Bài 16) | SGK – Kiến thức | 24 | — | **Đã nghiệm thu** | Đạt | `src/data/grade7/H7-21.js` |
-| `H7-22` | Góc và cạnh đối diện trong tam giác | Chương IX (T2, Bài 31) | SGK – Kiến thức | 10 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
-| `H7-23` | Vẽ đường vuông góc qua điểm thuộc đường thẳng | Chương IX (T2, Bài 32) | SGK – Thực hành | 10 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
-| `H7-24` | Hạ đường vuông góc từ điểm ngoài đường thẳng | Chương IX (T2, Bài 32) | SGK – Thực hành | 10 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
-| `H7-25` | Đường xiên và hình chiếu vuông góc | Chương IX (T2, Bài 32) | SGK – Kiến thức | 10 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
-| `H7-26` | Tam giác thỏa bất đẳng thức tam giác | Chương IX (T2, Bài 33) | SGK – Kiến thức | 11 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
-| `H7-27` | Vẽ đường trung tuyến | Chương IX (T2, Bài 34) | SGK – Kiến thức | 11 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-28` | Ba đường trung tuyến và trọng tâm | Chương IX (T2, Bài 34) | SGK – Kiến thức | 14 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-29` | Vẽ đường phân giác của tam giác | Chương IX (T2, Bài 34) | SGK – Kiến thức | 15 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-30` | Ba đường phân giác và giao điểm | Chương IX (T2, Bài 34) | SGK – Kiến thức | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-31` | Ba đường trung trực và giao điểm | Chương IX (T2, Bài 35) | SGK – Kiến thức | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-32` | Vẽ đường cao (nhọn, vuông, tù) | Chương IX (T2, Bài 35) | SGK – Thực hành | 11 | Nhọn (11), Vuông (11), Tù (12) | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-33` | Ba đường cao và trực tâm | Chương IX (T2, Bài 35) | SGK – Kiến thức | 11 | Nhọn (11), Vuông (11), Tù (13) | Chờ nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
-| `H7-34` | Vẽ biểu đồ hình quạt tròn | Chương V (T1, Bài 18) | SGK – Thực hành | 12 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
-| `H7-35` | Vẽ biểu đồ đoạn thẳng | Chương V (T1, Bài 19) | SGK – Thực hành | 11 | — | Chờ nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
-| `H7-36` | Vẽ hình hộp chữ nhật, hình lập phương | Chương X (T2, Bài 36) | SGK – Kiến thức | 21 | Hộp chữ nhật (21), Lập phương (21) | Chờ nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
-| `H7-37` | Vẽ hình lăng trụ đứng tam giác, tứ giác | Chương X (T2, Bài 37) | SGK – Kiến thức | 16 | Tam giác (16), Tứ giác (21) | Chờ nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
+| `H7-22` | Góc và cạnh đối diện trong tam giác | Chương IX (T2, Bài 31) | SGK – Kiến thức | 10 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
+| `H7-23` | Vẽ đường vuông góc qua điểm thuộc đường thẳng | Chương IX (T2, Bài 32) | SGK – Thực hành | 10 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
+| `H7-24` | Hạ đường vuông góc từ điểm ngoài đường thẳng | Chương IX (T2, Bài 32) | SGK – Thực hành | 10 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
+| `H7-25` | Đường xiên và hình chiếu vuông góc | Chương IX (T2, Bài 32) | SGK – Kiến thức | 10 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
+| `H7-26` | Tam giác thỏa bất đẳng thức tam giác | Chương IX (T2, Bài 33) | SGK – Kiến thức | 11 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD1-perpendicular.js` |
+| `H7-27` | Vẽ đường trung tuyến | Chương IX (T2, Bài 34) | SGK – Kiến thức | 11 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-28` | Ba đường trung tuyến và trọng tâm | Chương IX (T2, Bài 34) | SGK – Kiến thức | 14 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-29` | Vẽ đường phân giác của tam giác | Chương IX (T2, Bài 34) | SGK – Kiến thức | 15 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-30` | Ba đường phân giác và giao điểm | Chương IX (T2, Bài 34) | SGK – Kiến thức | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-31` | Ba đường trung trực và giao điểm | Chương IX (T2, Bài 35) | SGK – Kiến thức | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-32` | Vẽ đường cao (nhọn, vuông, tù) | Chương IX (T2, Bài 35) | SGK – Thực hành | 11 | Nhọn (11), Vuông (11), Tù (12) | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-33` | Ba đường cao và trực tâm | Chương IX (T2, Bài 35) | SGK – Kiến thức | 11 | Nhọn (11), Vuông (11), Tù (13) | Đã nghiệm thu | Đạt | `src/data/grade7/groupD2-concurrent.js` |
+| `H7-34` | Vẽ biểu đồ hình quạt tròn | Chương V (T1, Bài 18) | SGK – Thực hành | 12 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
+| `H7-35` | Vẽ biểu đồ đoạn thẳng | Chương V (T1, Bài 19) | SGK – Thực hành | 11 | — | Đã nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
+| `H7-36` | Vẽ hình hộp chữ nhật, hình lập phương | Chương X (T2, Bài 36) | SGK – Kiến thức | 21 | Hộp chữ nhật (21), Lập phương (21) | Đã nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
+| `H7-37` | Vẽ hình lăng trụ đứng tam giác, tứ giác | Chương X (T2, Bài 37) | SGK – Kiến thức | 16 | Tam giác (16), Tứ giác (21) | Đã nghiệm thu | Đạt | `src/data/grade7/groupE-charts-solids.js` |
 
 ---
 

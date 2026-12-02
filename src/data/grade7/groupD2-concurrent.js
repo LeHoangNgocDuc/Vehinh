@@ -43,7 +43,7 @@ export function createH727MedianLesson(){
  const proof={bm,mc,equalHalves:Math.abs(bm-mc)<1e-6,mOnBC:dist(M,projectToLine(M,B,C))<1e-6,verified:Math.abs(bm-mc)<1e-6};
  const checkItems=['M là trung điểm của cạnh BC (BM = MC).','Đoạn thẳng AM nối đỉnh A với trung điểm M của cạnh đối diện BC.','AM là đường trung tuyến xuất phát từ đỉnh A của tam giác ABC.'];
  return {
-  id:'H7-27',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-27',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ một đường trung tuyến của tam giác',sidebarTitle:'Vẽ đường trung tuyến',
   subtitle:'Xác định trung điểm M của cạnh đối diện BC rồi dùng thước nối đỉnh A với M',
   problem:'Cho tam giác ABC. Hãy xác định trung điểm M của cạnh BC và dựng đường trung tuyến AM.',
@@ -77,7 +77,7 @@ export function createH728CentroidLesson(){
  const proof={concurrent,rA,rB,rC,ratio2to1,verified:concurrent&&ratio2to1};
  const checkItems=['Ba đường trung tuyến AM, BN, CP đồng quy tại duy nhất một điểm G (trọng tâm).','Tỉ số độ dài: AG / GM = BG / GN = CG / GP = 2 (AG = 2/3 AM).','Trọng tâm G luôn nằm bên trong tam giác.'];
  return {
-  id:'H7-28',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-28',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường trung tuyến và xác định trọng tâm',sidebarTitle:'Ba đường trung tuyến và trọng tâm',
   subtitle:'Lần lượt lấy ba trung điểm M, N, P, kẻ AM, BN, CP và kiểm chứng tỉ số AG : GM = 2 : 1',
   problem:'Cho tam giác ABC. Hãy dựng ba đường trung tuyến AM, BN, CP, xác định trọng tâm G và kiểm tra tỉ số AG : GM.',
@@ -115,7 +115,7 @@ export function createH729TriangleBisectorLesson(){
  const proof={a1,a2,equalHalves:Math.abs(a1-a2)<1e-4,dOnBC:dist(D,projectToLine(D,B,C))<1e-5,verified:Math.abs(a1-a2)<1e-4&&dist(D,projectToLine(D,B,C))<1e-5};
  const checkItems=['Cung tâm A cắt AB tại P, AC tại Q (AP = AQ).','Hai cung cùng bán kính tâm P và Q cắt nhau tại K trong góc A.','Đường phân giác AD cắt BC tại D và chia ∠BAC thành hai góc bằng nhau (∠BAD = ∠CAD).'];
  return {
-  id:'H7-29',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-29',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ một đường phân giác của tam giác',sidebarTitle:'Vẽ đường phân giác của tam giác',
   subtitle:'Dùng thước và compa dựng tia phân giác góc A cắt cạnh đối diện BC tại D',
   problem:'Cho tam giác ABC. Dùng thước thẳng và compa dựng đường phân giác AD của tam giác ABC (D thuộc BC).',
@@ -153,7 +153,7 @@ export function createH730IncenterLesson(){
  const proof={r1,r2,r3,equalDist,concurrent,verified:equalDist&&concurrent};
  const checkItems=['Ba đường phân giác AD, BE, CF đồng quy tại duy nhất một điểm I.',`Điểm I cách đều ba cạnh của tam giác: d(I, AB) = d(I, BC) = d(I, CA) ≈ ${(r1/SVG_UNITS_PER_CM).toFixed(2)} cm.`,'I là tâm đường tròn nội tiếp tam giác ABC.'];
  return {
-  id:'H7-30',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-30',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường phân giác và xác định giao điểm I',sidebarTitle:'Ba đường phân giác và giao điểm',
   subtitle:'Lần lượt dựng ba đường phân giác AD, BE, CF, chấm giao điểm I và kiểm chứng I cách đều ba cạnh',
   problem:'Cho tam giác ABC. Dựng ba đường phân giác AD, BE, CF, xác định điểm đồng quy I và kiểm tra khoảng cách từ I đến ba cạnh.',
@@ -189,7 +189,7 @@ export function createH731CircumcenterLesson(){
  const proof={OA,OB,OC,equalRadii,concurrent,verified:equalRadii&&concurrent};
  const checkItems=['Ba đường trung trực của AB, BC, CA đồng quy tại điểm O.',`OA = OB = OC ≈ ${(OA/SVG_UNITS_PER_CM).toFixed(2)} cm (O cách đều ba đỉnh A, B, C).`,'Đường tròn tâm O bán kính OA đi qua cả ba đỉnh A, B, C (đường tròn ngoại tiếp).'];
  return {
-  id:'H7-31',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-31',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường trung trực và giao điểm cách đều ba đỉnh',sidebarTitle:'Ba đường trung trực và giao điểm',
   subtitle:'Dựng ba đường trung trực của AB, BC, CA đồng quy tại O và kiểm chứng OA = OB = OC',
   problem:'Cho tam giác nhọn ABC. Dựng ba đường trung trực của ba cạnh, xác định điểm đồng quy O và vẽ đường tròn ngoại tiếp minh họa.',
@@ -249,7 +249,7 @@ function buildSingleAltitudeVariant(kind){
   step('Kiểm tra và kết luận',`${cfg.label}: AH ⊥ BC tại H (tích vô hướng = 0). ${cfg.note}`,'Ghi nhớ vị trí chân đường cao thay đổi theo tam giác nhọn, vuông hay tù.',{type:'finishSummary',vertex:H,highlightRightAngle:{vertex:H,u:f.unit,v:f.normal,size:18},conclusion:`Đường cao AH ⊥ BC (${cfg.label})`,items:[cfg.label,'AH ⊥ BC (90°)',kind==='obtuse'?'H nằm ngoài BC':kind==='right'?'H trùng đỉnh B':'H nằm trong BC']},'none',1300,null,'Đạt nếu AH vuông góc đường thẳng BC tại chân H.',`Đường cao A H vuông góc với đường thẳng B C tại H. ${cfg.note}`)
  );
  return {
-  id:'H7-32',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-32',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ một đường cao của tam giác nhọn, vuông, tù',sidebarTitle:'Vẽ đường cao (nhọn, vuông, tù)',
   subtitle:`Đang xem: ${cfg.label} · Trượt ê-ke hạ đường cao AH vuông góc đường thẳng BC`,
   problem:`Chọn loại tam giác (nhọn, vuông hoặc tù) và dùng ê-ke dựng đường cao AH kẻ từ đỉnh A xuống đường thẳng chứa cạnh BC.`,
@@ -315,7 +315,7 @@ function buildOrthocenterVariant(kind){
   step('Kiểm tra và kết luận',`${cfg.label}: Ba đường cao đồng quy tại trực tâm H. ${cfg.posText}`,'Trực tâm không phải lúc nào cũng nằm bên trong tam giác.',{type:'finishSummary',vertex:H,conclusion:`Ba đường cao đồng quy tại trực tâm H (${cfg.label})`,items:[cfg.label,'3 đường cao đồng quy tại H',kind==='obtuse'?'H nằm ngoài ΔABC':kind==='right'?'H trùng đỉnh vuông B':'H nằm trong ΔABC']},'none',1350,null,'Đạt nếu ba đường cao vuông góc cạnh đối diện và đồng quy tại H.',`Ba đường cao của ${cfg.label.toLowerCase()} đồng quy tại trực tâm H. ${cfg.posText}`)
  );
  return {
-  id:'H7-33',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H7-33',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường cao và xác định trực tâm',sidebarTitle:'Ba đường cao và trực tâm',
   subtitle:`Đang xem: ${cfg.label} · ${cfg.posText}`,
   problem:'Chọn loại tam giác (nhọn, vuông hoặc tù), dựng ba đường cao và quan sát vị trí của trực tâm H.',

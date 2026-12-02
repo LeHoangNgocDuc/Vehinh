@@ -57,7 +57,7 @@ export function createH702SupplementaryLesson({O=[480,350],angleDeg=65}={}){
  ];
  return {
   id:'H7-02',grade:7,chapter:'Chương III · Góc và đường thẳng song song',template:'v4',
-  sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai góc kề bù và kiểm tra tổng số đo',
   sidebarTitle:'Vẽ hai góc kề bù',
   subtitle:`Đề bài mẫu: Vẽ hai góc kề bù ∠xOz (${deg}°) và ∠zOy (${supp}°), kiểm tra tổng bằng 180°`,
@@ -103,7 +103,7 @@ export function createH704CheckBisectorLesson({O=[320,410],angleDeg=70,rayDeg=35
  ];
  return {
   id:'H7-04',grade:7,chapter:'Chương III · Góc và đường thẳng song song',template:'v4',
-  sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Kiểm tra tia phân giác bằng thước đo góc',
   sidebarTitle:'Kiểm tra tia phân giác bằng thước đo góc',
   subtitle:`Đề bài mẫu: Cho ∠xOy = ${angleDeg}° và tia Oz bên trong góc. Dùng thước đo góc kiểm tra Oz`,
@@ -169,7 +169,7 @@ function buildParallelWithTransversal({id,title,sidebarTitle,subtitle,problem,so
 
  return {
   id,grade:7,chapter:'Chương III · Góc và đường thẳng song song',template:'v4',
-  sourceType:'SGK – Kiến thức',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title,sidebarTitle,subtitle,problem,
   tools:['Thước thẳng','Ê-ke','Bút chì'],
   source,sourceNote:NOTE_G7,check:checkItems.join(' '),checkItems,
@@ -256,7 +256,7 @@ export function createH707ParallelThroughPointLesson({dA=[185,405],dB=[775,405],
  ];
  return {
   id:'H7-07',grade:7,chapter:'Chương III · Góc và đường thẳng song song',template:'v4',
-  sourceType:'SGK – Thực hành',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường thẳng song song đi qua điểm nằm ngoài (Tiên đề Euclid)',
   sidebarTitle:'Vẽ đường song song qua điểm ngoài đường thẳng',
   subtitle:"Đề bài mẫu: Cho đường thẳng d và điểm A nằm ngoài d. Dùng thước dẫn và ê-ke trượt vẽ d' qua A song song d",
