@@ -96,3 +96,34 @@ export function perpendicularFrame(target,lineA,lineB){
  const normal=[-unit[1]*side,unit[0]*side];
  return {foot,unit,normal,side,altitude,rotation:Math.atan2(unit[1],unit[0]),length};
 }
+/** Conventional drawing scale: 50 SVG units per 1 cm (not physical mm without screen calibration). */
+export const SVG_UNITS_PER_CM=50;
+export function segmentEndpoint(origin,lengthCm,angleRad=0,unitsPerCm=SVG_UNITS_PER_CM){
+ if(!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite))throw new Error('Tọa độ điểm gốc không hợp lệ.');
+ if(!Number.isFinite(lengthCm)||lengthCm<=0)throw new Error('Độ dài đoạn thẳng phải là số dương.');
+ if(!Number.isFinite(angleRad)||!Number.isFinite(unitsPerCm)||unitsPerCm<=0)throw new Error('Hướng vẽ hoặc tỉ lệ đơn vị không hợp lệ.');
+ const len=unitsPerCm*lengthCm;
+ return [origin[0]+len*Math.cos(angleRad),origin[1]+len*Math.sin(angleRad)];
+}
+export function rulerMarkPoint(origin,angleRad,cm,unitsPerCm=SVG_UNITS_PER_CM){
+ return polar(origin,cm*unitsPerCm,angleRad);
+}
+export function verifySegmentLength({A,B,lengthCm,angleRad=0,unitsPerCm=SVG_UNITS_PER_CM},tol=1e-6){
+ const expectedUnits=unitsPerCm*lengthCm;
+ const actualUnits=dist(A,B);
+ const actualCm=actualUnits/unitsPerCm;
+ const distinctEndpoints=actualUnits>tol;
+ const lengthMatches=Math.abs(actualUnits-expectedUnits)<tol;
+ const cmMatches=Math.abs(actualCm-lengthCm)<tol;
+ const zeroMark=rulerMarkPoint(A,angleRad,0,unitsPerCm);
+ const targetMark=rulerMarkPoint(A,angleRad,lengthCm,unitsPerCm);
+ const zeroMarkMatchesA=dist(zeroMark,A)<tol;
+ const targetMarkMatchesB=dist(targetMark,B)<tol;
+ const expectedDir=[Math.cos(angleRad),Math.sin(angleRad)];
+ const directionMatches=distinctEndpoints&&dot2(unitVector(A,B),expectedDir)>1-1e-9;
+ return {
+  expectedUnits,actualUnits,actualCm,
+  distinctEndpoints,lengthMatches,cmMatches,directionMatches,zeroMarkMatchesA,targetMarkMatchesB,
+  verified:Boolean(distinctEndpoints&&lengthMatches&&cmMatches&&directionMatches&&zeroMarkMatchesA&&targetMarkMatchesB)
+ };
+}

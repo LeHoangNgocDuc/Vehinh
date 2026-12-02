@@ -96,6 +96,7 @@ function choose(id){
  grade=item.grade;
  const lesson=demos[id];
  $('app').dataset.lesson=id;
+ $('app').dataset.template=lesson?.template==='v4'?'v4':'v3';
  history.replaceState(null,'',`#${encodeURIComponent(id)}`);
  player.load(lesson?.steps||[]);
  tabUI();
@@ -126,8 +127,9 @@ function activeStepIndex(state,total){
 function render(state=player.state){
  const item=lessonLookup.get(selected),lesson=demos[selected];
  if(!item)return;
- const isH703=selected==='H7-03';
+ const isV4=lesson?.template==='v4';
  $('app').dataset.lesson=selected;
+ $('app').dataset.template=isV4?'v4':'v3';
  $('lessonCode').textContent=selected;
  $('lessonTitle').textContent=lesson?.title||item.title;
  $('lessonSubtitle').textContent=lesson?.subtitle||'Đang xây dựng kịch bản và hoạt ảnh hướng dẫn';
@@ -146,12 +148,12 @@ function render(state=player.state){
  }
 
  const isReady=Boolean(lesson),total=lesson?.steps.length||0,cursor=state.cursor,complete=isReady&&cursor===total&&!state.busy;
- const shownIdx=isH703?activeStepIndex(state,total):Math.min(cursor,Math.max(0,total-1));
+ const shownIdx=isV4?activeStepIndex(state,total):Math.min(cursor,Math.max(0,total-1));
  const step=lesson?.steps[shownIdx];
 
  if(!isReady){
   $('stepCounter').textContent='Chưa có bước mô phỏng';
- }else if(isH703){
+ }else if(isV4){
   $('stepCounter').textContent=`${pad2(shownIdx+1)}/${pad2(total)}`;
  }else{
   $('stepCounter').textContent=complete?`Đã hoàn thành ${total}/${total} bước`:`Bước ${cursor+1} / ${total}`;
@@ -165,7 +167,7 @@ function render(state=player.state){
   $('actionTitle').textContent='Bài đang biên soạn';
   $('teacherText').textContent='Dạng bài này đã có trong mục lục nhưng chưa đủ dữ liệu mô phỏng. Các nét vẽ sẽ chỉ xuất hiện khi kịch bản được biên soạn và kiểm tra toán học.';
   $('warningText').textContent='Không dùng hình minh họa suy đoán thay cho một quy trình dựng có kiểm chứng.';
- }else if(isH703){
+ }else if(isV4){
   $('actionTitle').textContent=`Bước ${pad2(shownIdx+1)} – ${step.title}`;
   $('teacherText').textContent=step.teacher;
   $('warningText').textContent=step.warning;
@@ -175,12 +177,12 @@ function render(state=player.state){
   $('warningText').textContent=complete?'Kiểm tra các quan hệ hình học bằng thước hoặc compa; đừng chỉ ước lượng bằng mắt.':step?.warning||'Đặt và giữ dụng cụ đúng vị trí.';
  }
 
- $('currentInstrument').textContent=isReady?(complete&&!isH703?'Đo và kiểm tra':instrumentNames[step?.instrument]||'Dụng cụ'):'Chưa có';
+ $('currentInstrument').textContent=isReady?(complete&&!isV4?'Đo và kiểm tra':instrumentNames[step?.instrument]||'Dụng cụ'):'Chưa có';
  $('toolName').textContent=isReady?(instrumentNames[step?.instrument]||'Dụng cụ'):'Chưa có mô phỏng';
 
  if(!isReady){
   $('boardHint').textContent='Chưa có dữ liệu động';
- }else if(isH703&&cursor===0&&!state.busy){
+ }else if(isV4&&cursor===0&&!state.busy){
   $('boardHint').textContent=`Sẵn sàng · Bấm "Bước tiếp theo" hoặc "Tự động vẽ" để bắt đầu Bước 01`;
  }else if(state.busy&&state.paused){
   $('boardHint').textContent=`Đang tạm dừng: ${step?.title}`;
@@ -189,10 +191,10 @@ function render(state=player.state){
  }else if(complete){
   $('boardHint').textContent='Đã hoàn thành bài dựng';
  }else{
-  $('boardHint').textContent=isH703?`Đã xong Bước ${pad2(shownIdx+1)}: ${step?.title}`:`Sẵn sàng: ${step?.title}`;
+  $('boardHint').textContent=isV4?`Đã xong Bước ${pad2(shownIdx+1)}: ${step?.title}`:`Sẵn sàng: ${step?.title}`;
  }
 
- const showCheck=isReady&&(isH703?(shownIdx===total-1&&(state.busy||complete)):(cursor>=total-1||complete));
+ const showCheck=isReady&&(isV4?(shownIdx===total-1&&(state.busy||complete)):(cursor>=total-1||complete));
  $('finishCard').hidden=!showCheck;
  const checkList=$('checkList');
  if(showCheck&&Array.isArray(lesson.checkItems)&&checkList){
@@ -218,7 +220,7 @@ function render(state=player.state){
   for(let i=0;i<total;i++){
    const li=document.createElement('li'),b=document.createElement('button');
    b.type='button';
-   b.textContent=isH703?`${pad2(i+1)}. ${lesson.steps[i].title}`:lesson.steps[i].title;
+   b.textContent=isV4?`${pad2(i+1)}. ${lesson.steps[i].title}`:lesson.steps[i].title;
    b.onclick=()=>{player.seek(i);$('stepMenu').open=false;player.next();};
    li.append(b);
    $('stepJump').append(li);
@@ -226,14 +228,14 @@ function render(state=player.state){
   $('stepJump').dataset.lesson=selected;
  }
  if(!lesson){$('stepJump').replaceChildren();$('stepJump').dataset.lesson='';}
- [...$('stepJump').children].forEach((li,i)=>li.classList.toggle('current',i===(isH703?shownIdx:(complete?total-1:cursor))));
+ [...$('stepJump').children].forEach((li,i)=>li.classList.toggle('current',i===(isV4?shownIdx:(complete?total-1:cursor))));
 
  const isRunning=!state.paused&&(state.busy||state.auto);
  $('play').textContent=state.busy&&state.paused?'▶ Tiếp tục':isRunning?'▶ Đang tự vẽ':'▶ Tự động vẽ';
  if($('pause'))$('pause').disabled=!isReady||!isRunning;
  $('next').disabled=!isReady||(state.busy&&!state.paused)||complete;
  $('prev').disabled=!isReady||(cursor===0&&!state.busy);
- $('replay').disabled=!isReady||(!isH703&&cursor===0&&!state.busy);
+ $('replay').disabled=!isReady||(!isV4&&cursor===0&&!state.busy);
  $('reset').disabled=!isReady;
  $('play').disabled=!isReady||isRunning;
  $('exportButton').disabled=!isReady;
@@ -275,7 +277,7 @@ $('next').onclick=()=>{
 $('replay').onclick=()=>{
  const lesson=demos[selected];
  if(!lesson)return;
- const idx=selected==='H7-03'?activeStepIndex(player.state,lesson.steps.length):(player.state.busy?player.state.cursor:Math.max(0,player.state.cursor-1));
+ const idx=lesson.template==='v4'?activeStepIndex(player.state,lesson.steps.length):(player.state.busy?player.state.cursor:Math.max(0,player.state.cursor-1));
  player.seek(idx);
  player.next();
 };

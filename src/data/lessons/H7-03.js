@@ -94,6 +94,7 @@ export function createH703BisectorLesson(){
  return {
   id:'H7-03',
   grade:7,
+  template:'v4',
   title:'Dựng tia phân giác của một góc bằng thước và compa',
   sidebarTitle:'Dựng tia phân giác của một góc bằng thước và compa',
   subtitle:'Đề bài mẫu: Cho góc xOy = 60°. Dùng thước thẳng và compa dựng tia phân giác OP',

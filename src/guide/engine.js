@@ -1,6 +1,6 @@
 import {defs,ruler,compass,setSquare,protractor,pencil} from '../instruments/index.js';
 import {compassPose} from '../instruments/compass.js';
-import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngleLerp,escapeXml,TAU} from '../core/geometry.js';
+import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngleLerp,escapeXml,TAU,SVG_UNITS_PER_CM,rulerMarkPoint} from '../core/geometry.js';
 
 const coords=p=>`${Number(p[0].toFixed(3))} ${Number(p[1].toFixed(3))}`;
 const line=(a,b)=>`M${coords(a)} L${coords(b)}`;
@@ -46,6 +46,18 @@ function drawAngleMark(a,u){
  return `<g data-shape="angle-mark">${sector}${arc}${ticks}</g>`;
 }
 
+function drawDimensionCallout(c,u){
+ if(!c||u<=0)return '';
+ const alpha=clamp(u,0,1),pA=c.a,pB=c.b,offsetY=c.offsetY??-42;
+ const theta=angle(pA,pB),nAngle=theta+(offsetY<0?-Math.PI/2:Math.PI/2),dOff=Math.abs(offsetY);
+ const qA=polar(pA,dOff,nAngle),qB=polar(pB,dOff,nAngle);
+ const extA0=polar(pA,8,nAngle),extA1=polar(pA,dOff+7,nAngle);
+ const extB0=polar(pB,8,nAngle),extB1=polar(pB,dOff+7,nAngle);
+ const mid=lerp(qA,qB,.5),txt=String(c.text||'');
+ const w=Math.max(96,txt.length*9.4+24);
+ return `<g opacity="${alpha.toFixed(3)}" data-dimension="callout"><path d="${line(extA0,extA1)} ${line(extB0,extB1)}" stroke="#0c7866" stroke-width="1.6" opacity=".75"/><path d="${line(qA,qB)}" stroke="#0c7866" stroke-width="1.8" stroke-dasharray="4 3" opacity=".8"/><rect x="${(mid[0]-w/2).toFixed(2)}" y="${(mid[1]-14).toFixed(2)}" width="${w.toFixed(2)}" height="28" rx="9" fill="#ffffff" fill-opacity=".96" stroke="#5fb39a" stroke-width="1.5"/><text x="${mid[0].toFixed(2)}" y="${(mid[1]+5).toFixed(2)}" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0b6b59">${escapeXml(txt)}</text></g>`;
+}
+
 function drawFinishSummary(a,u){
  const alpha=clamp(u,0,1);
  if(alpha<=0)return '';
@@ -53,13 +65,19 @@ function drawFinishSummary(a,u){
   const p=item.p;
   return `<g opacity="${alpha.toFixed(3)}"><rect x="${(p[0]-24).toFixed(2)}" y="${(p[1]-15).toFixed(2)}" width="48" height="24" rx="8" fill="#ffffff" fill-opacity=".92" stroke="#85ccb8" stroke-width="1.2"/><text x="${p[0].toFixed(2)}" y="${(p[1]+2).toFixed(2)}" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0b6b59">${escapeXml(item.text)}</text></g>`;
  }).join('');
+ const dim=a.dimensionCallout?drawDimensionCallout(a.dimensionCallout,alpha):'';
  const items=a.items||[];
- const pills=items.slice(0,3).map((txt,idx)=>{
-  const cx=270+idx*210;
-  return `<g><rect x="${cx-92}" y="566" width="184" height="30" rx="9" fill="#ffffff" stroke="#9ad5c3" stroke-width="1.2"/><text x="${cx}" y="586" text-anchor="middle" font-size="14.5" font-weight="700" fill="#135d4e">${escapeXml(txt)}</text></g>`;
+ const conclusion=a.conclusion||items[items.length-1]||'OP là tia phân giác của góc xOy.';
+ const pillItems=a.conclusion?items:items.slice(0,-1);
+ const nPills=pillItems.length;
+ const pillW=nPills===2?240:184;
+ const stepX=nPills===2?270:210;
+ const startX=480-((nPills-1)*stepX)/2;
+ const pills=pillItems.map((txt,idx)=>{
+  const cx=startX+idx*stepX;
+  return `<g><rect x="${cx-pillW/2}" y="566" width="${pillW}" height="30" rx="9" fill="#ffffff" stroke="#9ad5c3" stroke-width="1.2"/><text x="${cx}" y="586" text-anchor="middle" font-size="14.5" font-weight="700" fill="#135d4e">${escapeXml(txt)}</text></g>`;
  }).join('');
- const conclusion=items[3]||'OP là tia phân giác của góc xOy.';
- return `${labels}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
+ return `${labels}${dim}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
 }
 
 const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark']);
@@ -111,10 +129,48 @@ function toolBadge(p,text){
  return `<g pointer-events="none"><rect x="${(x-w/2).toFixed(2)}" y="${(y-20).toFixed(2)}" width="${w.toFixed(2)}" height="28" rx="9" fill="#fffdf4" stroke="#deb968" stroke-width="1.3"/><text x="${x}" y="${y-1}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6f4c18">${escapeXml(text)}</text></g>`;
 }
 
+function renderRulerHighlights(a,b,marks=[],sweepToCm=null,guidePoint=null,unitsPerCm=SVG_UNITS_PER_CM){
+ const theta=angle(a,b);
+ let out='';
+ if(Number.isFinite(sweepToCm)&&sweepToCm>0){
+  const endPt=rulerMarkPoint(a,theta,sweepToCm,unitsPerCm);
+  const bandA=polar(a,10,theta+Math.PI/2),bandB=polar(endPt,10,theta+Math.PI/2);
+  out+=`<path d="${line(a,endPt)}" stroke="#e68a15" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="${line(bandA,bandB)}" stroke="#f8c15c" stroke-width="10" stroke-linecap="butt" opacity=".28"/>`;
+ }
+ if(Array.isArray(marks)){
+  for(const mk of marks){
+   const pt=rulerMarkPoint(a,theta,mk.cm,unitsPerCm);
+   const tickTip=polar(pt,24,theta+Math.PI/2);
+   const labelPt=polar(pt,42,theta+Math.PI/2);
+   const labelTxt=mk.label??String(mk.cm);
+   const w=Math.max(32,labelTxt.length*9+14);
+   out+=`<path d="${line(pt,tickTip)}" stroke="#d97706" stroke-width="3.2" stroke-linecap="round"/><circle cx="${pt[0].toFixed(2)}" cy="${pt[1].toFixed(2)}" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.6"/>`;
+   if(labelTxt){
+    out+=`<rect x="${(labelPt[0]-w/2).toFixed(2)}" y="${(labelPt[1]-12).toFixed(2)}" width="${w.toFixed(2)}" height="23" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/><text x="${labelPt[0].toFixed(2)}" y="${(labelPt[1]+4).toFixed(2)}" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">${escapeXml(labelTxt)}</text>`;
+   }
+  }
+ }
+ if(guidePoint){
+  const targetCm=Number.isFinite(sweepToCm)?sweepToCm:(marks?.[marks.length-1]?.cm??0);
+  const srcPt=rulerMarkPoint(a,theta,targetCm,unitsPerCm);
+  const g0=polar(srcPt,26,theta+Math.PI/2),g1=polar(guidePoint,-18,theta+Math.PI/2);
+  out+=`<path d="${line(g0,g1)}" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${guidePoint[0].toFixed(2)}" cy="${guidePoint[1].toFixed(2)}" r="6" fill="none" stroke="#d97706" stroke-width="2.2"/>`;
+ }
+ return `<g pointer-events="none" data-ruler-highlights="true">${out}</g>`;
+}
+
 function renderStaticTool(spec){
  if(!spec)return '';
  const op=spec.opacity??1;
- if(spec.kind==='ruler')return ruler(spec.a,spec.b,'g',op);
+ if(spec.kind==='ruler'){
+  const body=ruler(spec.a,spec.b,'g',op);
+  const marks=spec.markHighlights?renderRulerHighlights(spec.a,spec.b,spec.markHighlights,spec.sweepToCm??null,spec.guidePoint??null):'';
+  const badge=spec.badge?toolBadge(lerp(spec.a,spec.b,.5),spec.badge):'';
+  return body+marks+badge;
+ }
+ if(spec.kind==='rulerWithPencil'){
+  return ruler(spec.a,spec.b,'g',op)+pencil(spec.pencilAt,-48,.72,'g');
+ }
  if(spec.kind==='compass'){
   const body=compass(spec.center,spec.radius,spec.angle??0,'g',1);
   return spec.lift?aerialLift(body,spec.center,spec.lift,op):`<g opacity="${op}">${body}</g>`;
@@ -153,6 +209,57 @@ export function activeStrokeEndpoint(action,strokeProgress){
   if(u<=.78)return polar(action.vertex,action.radius,mix(action.start,action.end,u/.78));
   const mid=(action.start+action.end)/2;
   return lerp(polar(action.vertex,action.radius-7,mid),polar(action.vertex,action.radius+7,mid),(u-.78)/.22);
+ }
+ return null;
+}
+
+export function activeRulerState(action,rawProgress,moveProgress){
+ if(!action)return null;
+ const raw=clamp(rawProgress,0,1),m=clamp(moveProgress,0,1);
+ const pack=(origin,end,theta,lift=0,opacity=1)=>({
+  origin,end,angle:theta,zeroMark:origin,
+  markAtCm:cm=>rulerMarkPoint(origin,theta,cm),
+  lift,opacity
+ });
+ if(action.type==='rulerPlace'){
+  const len=action.length??dist(action.a,action.b);
+  const toAngle=angle(action.a,action.b),fromAngle=action.fromAngle??toAngle;
+  const origin=lerp(action.fromOrigin||[action.a[0],action.a[1]+95],action.a,m);
+  const theta=shortestAngleLerp(fromAngle,toAngle,m);
+  const lift=(action.lowLift?8:22)*Math.sin(Math.PI*raw);
+  return pack(origin,polar(origin,len,theta),theta,lift,1);
+ }
+ if(action.type==='rulerRotate'){
+  const theta=shortestAngleLerp(action.fromAngle,action.toAngle,m);
+  return pack(action.pivot,polar(action.pivot,action.length,theta),theta,0,1);
+ }
+ if(action.type==='rulerLift'){
+  const len=action.length??dist(action.a,action.b),fromAngle=angle(action.a,action.b),toAngle=action.toAngle??fromAngle;
+  const origin=lerp(action.a,action.toOrigin||[action.a[0]-80,action.a[1]+120],m);
+  const theta=shortestAngleLerp(fromAngle,toAngle,m);
+  const lift=(action.liftPx??28)*easeOutQuad(raw);
+  const opacity=mix(1,action.endOpacity??.12,m);
+  return pack(origin,polar(origin,len,theta),theta,lift,opacity);
+ }
+ if(action.type==='rulerMarkFocus'){
+  if(action.enterFrom){
+   const len=action.length??dist(action.a,action.b);
+   const tMove=clamp(raw/.45,0,1),eMove=easeInOutCubic(tMove);
+   const origin=lerp(action.enterFrom.origin,action.a,eMove);
+   const toAngle=angle(action.a,action.b);
+   const theta=shortestAngleLerp(action.enterFrom.angle??toAngle,toAngle,eMove);
+   const lift=16*Math.sin(Math.PI*tMove);
+   return pack(origin,polar(origin,len,theta),theta,lift,1);
+  }
+  return pack(action.a,action.b,angle(action.a,action.b),0,1);
+ }
+ if(action.type==='line'&&!action.withSetSquare){
+  const [ra,rb]=action.rulerSpan||[action.a,action.b];
+  return pack(ra,rb,angle(ra,rb),0,1);
+ }
+ if(action.restingTool?.kind==='ruler'||action.restingTool?.kind==='rulerWithPencil'){
+  const rt=action.restingTool;
+  return pack(rt.a,rt.b,angle(rt.a,rt.b),0,rt.opacity??1);
  }
  return null;
 }
@@ -200,22 +307,38 @@ function toolVisual(a,raw,m,u,lesson){
  const resting=a.restingTool?renderStaticTool(a.restingTool):'';
 
  if(a.type==='rulerPlace'){
-  const len=a.length??dist(a.a,a.b);
-  const toAngle=angle(a.a,a.b),fromAngle=a.fromAngle??toAngle;
-  const origin=lerp(a.fromOrigin||[a.a[0],a.a[1]+95],a.a,m);
-  const theta=shortestAngleLerp(fromAngle,toAngle,m);
-  const lift=22*Math.sin(Math.PI*raw);
-  return aerialLift(ruler(origin,polar(origin,len,theta)),origin,lift,1);
+  const rs=activeRulerState(a,raw,m);
+  const hl=a.markHighlights?renderRulerHighlights(rs.origin,rs.end,a.markHighlights,a.sweepToCm??null,a.guidePoint??null):'';
+  const badge=a.badge?toolBadge([rs.origin[0]+80,rs.origin[1]-rs.lift],a.badge):'';
+  return aerialLift(ruler(rs.origin,rs.end)+hl,rs.origin,rs.lift,1)+badge;
  }
  if(a.type==='rulerRotate'){
-  const theta=shortestAngleLerp(a.fromAngle,a.toAngle,m);
-  return ruler(a.pivot,polar(a.pivot,a.length,theta));
+  const rs=activeRulerState(a,raw,m);
+  return ruler(rs.origin,rs.end)+(a.markHighlights?renderRulerHighlights(rs.origin,rs.end,a.markHighlights):'');
  }
  if(a.type==='rulerLift'){
-  const len=dist(a.a,a.b),fromAngle=angle(a.a,a.b),toAngle=a.toAngle??fromAngle;
-  const origin=lerp(a.a,a.toOrigin||[a.a[0]-80,a.a[1]+120],m);
-  const theta=shortestAngleLerp(fromAngle,toAngle,m);
-  return aerialLift(ruler(origin,polar(origin,len,theta)),a.a,28*easeOutQuad(raw),1-.88*m);
+  const rs=activeRulerState(a,raw,m);
+  return aerialLift(ruler(rs.origin,rs.end),a.a,rs.lift,rs.opacity);
+ }
+ if(a.type==='rulerMarkFocus'){
+  const rs=activeRulerState(a,raw,m);
+  if(a.enterFrom){
+   const tFocus=clamp((raw-.45)/.55,0,1);
+   const sweep=tFocus>0&&Number.isFinite(a.sweepToCm)?mix(a.sweepFromCm??0,a.sweepToCm,easeOutQuad(tFocus)):null;
+   const marks=tFocus>0?(a.marks||[]):[];
+   const hl=renderRulerHighlights(rs.origin,rs.end,marks,sweep,tFocus>.35?a.guidePoint:null);
+   const badge=a.badge&&tFocus>.25?toolBadge(lerp(rs.origin,rs.end,.5),a.badge):'';
+   return aerialLift(ruler(rs.origin,rs.end)+hl,rs.origin,rs.lift,1)+badge;
+  }
+  const sweep=Number.isFinite(a.sweepToCm)?mix(a.sweepFromCm??0,a.sweepToCm,easeOutQuad(raw)):null;
+  const hl=renderRulerHighlights(rs.origin,rs.end,raw>.22?(a.marks||[]):[],sweep,raw>.35?a.guidePoint:null);
+  const badge=a.badge&&raw>.25?toolBadge(lerp(rs.origin,rs.end,.5),a.badge):'';
+  return ruler(rs.origin,rs.end)+hl+badge;
+ }
+ if(a.type==='pencilLift'){
+  const p=lerp(a.from,a.to,m);
+  const lift=(a.liftPx??24)*easeOutQuad(raw);
+  return resting+aerialLift(pencil(p,-48,.72,'g'),a.from,lift,1-.85*m);
  }
  if(a.type==='compassPlace'){
   const c=lerp(a.from,a.to,m),ang=shortestAngleLerp(a.fromAngle??a.angle,a.angle,m);
@@ -260,7 +383,7 @@ function toolVisual(a,raw,m,u,lesson){
  if(a.type==='finishSummary'){
   if(!a.fadeFromTool||raw>=.48)return '';
   const tOut=clamp(raw/.48,0,1);
-  return aerialLift(renderStaticTool({...a.fadeFromTool,opacity:1-tOut}),a.vertex,20*tOut,1-tOut);
+  return aerialLift(renderStaticTool({...a.fadeFromTool,opacity:1-tOut}),a.vertex||a.fadeFromTool.a||a.fadeFromTool.center,20*tOut,1-tOut);
  }
 
  // Legacy & shared actions

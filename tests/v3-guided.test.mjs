@@ -13,7 +13,8 @@ test('Mục lục có 157 mã duy nhất, 4 lớp, chapter đúng danh mục',()
  assert.equal(all.filter(l=>l.id.startsWith('W')).length,13);
 });
 test('Bốn bài có cấu trúc step rõ lời thoại/cảnh báo và đúng dụng cụ',()=>{
- assert.deepEqual(Object.keys(demos),['H6-13','H7-03','H8-13','H9-28']);
+ for(const id of ['H6-13','H7-03','H8-13','H9-28'])assert.ok(demos[id],id);
+ assert.deepEqual(Object.keys(demos),['H6-13','H6-10','H7-03','H8-13','H9-28']);
  for(const l of demoList){assert.ok(validateDemo(l));assert.ok(l.steps.length>=10);assert.ok(l.steps.every(s=>s.action&&s.teacher&&s.warning&&s.title&&s.instrument));}
 });
 test('Lớp 6: trung điểm nằm trên AB và chia AB làm hai phần bằng nhau',()=>{
