@@ -31,8 +31,8 @@ test('H7-21: Cấu trúc đủ đúng 24 bước đơn thao tác, chuẩn phong 
  assert.equal(lesson.id,'H7-21');
  assert.equal(lesson.grade,7);
  assert.equal(lesson.template,'v4');
- assert.equal(lesson.status,'testing');
- assert.equal(lesson.reviewStatus,'Chờ nghiệm thu');
+ assert.equal(lesson.status,'approved');
+ assert.equal(lesson.reviewStatus,'Đã nghiệm thu');
  assert.equal(lesson.steps.length,24);
  assert.match(lesson.source,/Bài 16/);
  assert.deepEqual(lesson.tools,['Thước thẳng','Compa','Bút chì']);

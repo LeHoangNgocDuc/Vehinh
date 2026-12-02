@@ -3,7 +3,7 @@
 - **Bộ sách đối chiếu:** SGK Toán 7 – *Kết nối tri thức với cuộc sống* (Tập 1 & Tập 2)
 - **Nguyên tắc:** Giữ nguyên phong cách giao diện, bộ dụng cụ, toàn màn hình và thuyết minh tiếng Việt của lớp 6; chỉ dựng từng bài theo xác nhận của giáo viên.
 - **Điểm khôi phục Git trước khi bổ sung Toán 7 (`H7-21`):** `acf6375`
-- **Giai đoạn hiện tại:** Hoàn thành mô phỏng & kiểm thử bài **`H7-21`** (24 bước đơn thao tác) — đang ở trạng thái **Chờ giáo viên nghiệm thu**. **Không tự động dựng các bài lớp 7 khác khi chưa có xác nhận.**
+- **Giai đoạn hiện tại:** Bài **`H7-21`** đã được giáo viên chính thức **nghiệm thu** (2026-12-02). Chuyển sang xây dựng duy nhất bài **`H7-01`**.
 
 ---
 
@@ -11,8 +11,8 @@
 
 | Trạng thái | Số lượng | Mã bài |
 | --- | ---: | --- |
-| Đã nghiệm thu | 0 | *(Không tự đánh dấu khi chưa có xác nhận nghiệm thu riêng trong đợt Toán 7)* |
-| Chờ giáo viên nghiệm thu | 2 | `H7-21` (mới dựng 24 bước, đầy đủ Voice + Fullscreen), `H7-03` (đã tồn tại 31 bước từ giai đoạn trước; cần đánh giá lại theo tiêu chuẩn Toán 7 + Voice) |
+| Đã nghiệm thu | 1 | `H7-21` (giáo viên nghiệm thu ngày 2026-12-02) |
+| Chờ giáo viên nghiệm thu | 1 | `H7-03` (đã tồn tại 31 bước từ giai đoạn trước; cần đánh giá lại theo tiêu chuẩn Toán 7 + Voice) |
 | Đang phát triển | 0 | — |
 | Cần sửa | 0 | — |
 | Chưa thực hiện | 35 | `H7-01`, `H7-02`, `H7-04`..`H7-20`, `H7-22`..`H7-37` |
@@ -52,7 +52,7 @@
 | `H7-18` | Vẽ tam giác cân biết cạnh đáy và góc ở đáy | Chưa thực hiện | Chưa có mô phỏng |
 | `H7-19` | Vẽ tam giác đều | Chưa thực hiện | Chưa có mô phỏng |
 | `H7-20` | Xác định đường trung trực bằng gấp giấy | Chưa thực hiện | Chưa có mô phỏng |
-| `H7-21` | Dựng đường trung trực bằng thước và compa | **Chờ giáo viên nghiệm thu** | `src/data/grade7/H7-21.js` · 24 bước đơn thao tác, `proof.verified = true`, 24/24 `speechText` tiếng Việt, tái sử dụng toàn bộ Voice & Fullscreen lớp 6; đạt `91/91` test (`npm run verify`) |
+| `H7-21` | Dựng đường trung trực bằng thước và compa | **Đã nghiệm thu** | `src/data/grade7/H7-21.js` · 24 bước đơn thao tác, `proof.verified = true`, 24/24 `speechText` tiếng Việt; giáo viên nghiệm thu ngày 2026-12-02 |
 
 ### CHƯƠNG V – THU THẬP VÀ BIỂU DIỄN DỮ LIỆU (Tập 1, Bài 18–19)
 
