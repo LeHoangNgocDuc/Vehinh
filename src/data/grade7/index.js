@@ -3,6 +3,7 @@ import {createH701VerticalAnglesLesson} from './H7-01.js';
 import {createH721PerpendicularBisectorLesson} from './H7-21.js';
 import {createGroupALessons} from './groupA-angles.js';
 import {createGroupBLessons} from './groupB-congruence.js';
+import {createGroupCLessons} from './groupC-special-triangles.js';
 
 /**
  * Keeps H7-03 first in the Grade 7 registry so legacy Grade 7 tab tests
@@ -14,6 +15,7 @@ export function createGrade7Lessons(){
   createH701VerticalAnglesLesson(),
   ...createGroupALessons(),
   ...createGroupBLessons(),
+  ...createGroupCLessons(),
   createH721PerpendicularBisectorLesson()
  ];
 }
