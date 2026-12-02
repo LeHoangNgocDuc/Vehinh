@@ -4,7 +4,12 @@ import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngle
 
 const coords=p=>`${Number(p[0].toFixed(3))} ${Number(p[1].toFixed(3))}`;
 const line=(a,b)=>`M${coords(a)} L${coords(b)}`;
-const stroke=(d,{aux=false,result=false}={})=>`<path d="${d}" fill="none" stroke="${aux?'#6996a6':result?'#0c7866':'#1e384d'}" stroke-width="${aux?1.75:result?4:3.2}" stroke-linecap="round" stroke-linejoin="round" ${aux?'stroke-dasharray="6 5"':''}/>`;
+const stroke=(d,{aux=false,result=false,axis=false,color=null,width=null}={})=>{
+ const col=color||(axis?'#c95b2b':aux?'#6996a6':result?'#0c7866':'#1e384d');
+ const w=width||(axis?2.6:aux?1.75:result?4:3.2);
+ const dash=axis?'stroke-dasharray="10 5 2 5"':aux?'stroke-dasharray="6 5"':'';
+ return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
+};
 
 function arcPath(c,r,a,b,t=1){
  const u=clamp(t,0,1);
@@ -65,7 +70,7 @@ function drawFinishSummary(a,u){
   const p=item.p;
   return `<g opacity="${alpha.toFixed(3)}"><rect x="${(p[0]-24).toFixed(2)}" y="${(p[1]-15).toFixed(2)}" width="48" height="24" rx="8" fill="#ffffff" fill-opacity=".92" stroke="#85ccb8" stroke-width="1.2"/><text x="${p[0].toFixed(2)}" y="${(p[1]+2).toFixed(2)}" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0b6b59">${escapeXml(item.text)}</text></g>`;
  }).join('');
- const dim=a.dimensionCallout?drawDimensionCallout(a.dimensionCallout,alpha):'';
+ const dim=(a.dimensionCallout?drawDimensionCallout(a.dimensionCallout,alpha):'')+(a.dimensionCallouts||[]).map(c=>drawDimensionCallout(c,alpha)).join('');
  const items=a.items||[];
  const conclusion=a.conclusion||items[items.length-1]||'OP là tia phân giác của góc xOy.';
  const pillItems=a.conclusion?items:items.slice(0,-1);
@@ -80,7 +85,62 @@ function drawFinishSummary(a,u){
  return `${labels}${dim}<g opacity="${alpha.toFixed(3)}" data-summary="finish"><rect x="148" y="514" width="664" height="96" rx="16" fill="#eaf8f3" stroke="#5fb39a" stroke-width="1.6"/><text x="480" y="542" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0d5c4d">Đã hoàn thành bài dựng · ${escapeXml(conclusion)}</text>${pills}</g>`;
 }
 
-const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark']);
+function drawRightAngle(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const s=a.size||16,v=a.vertex;
+ const p1=[v[0]+a.u[0]*s,v[1]+a.u[1]*s];
+ const p2=[p1[0]+a.v[0]*s,p1[1]+a.v[1]*s];
+ const p3=[v[0]+a.v[0]*s,v[1]+a.v[1]*s];
+ const t1=clamp(progress*2,0,1),t2=clamp(progress*2-1,0,1);
+ let d=line(p1,lerp(p1,p2,t1));
+ if(t2>0)d+=` ${line(p2,lerp(p2,p3,t2))}`;
+ return `<path d="${d}" fill="none" stroke="#0c7866" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-shape="right-angle"/>`;
+}
+
+function drawChartAxes(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const o=a.origin,xEnd=[o[0]+a.xLen,o[1]],yEnd=[o[0],o[1]-a.yLen];
+ const uY=clamp(progress/.48,0,1),uX=clamp((progress-.48)/.52,0,1);
+ const yCur=lerp(o,yEnd,uY),xCur=lerp(o,xEnd,uX);
+ let out='';
+ if(uY>.2&&Array.isArray(a.yTicks)){
+  const tickAlpha=clamp((uY-.2)/.8,0,1);
+  for(const tk of a.yTicks){
+   out+=`<g opacity="${tickAlpha.toFixed(3)}"><path d="${line([o[0],tk.y],[xEnd[0]-14,tk.y])}" stroke="#dce9ef" stroke-width="1" stroke-dasharray="4 4"/><path d="${line([o[0]-5,tk.y],[o[0]+5,tk.y])}" stroke="#31576b" stroke-width="1.6"/><text x="${o[0]-12}" y="${tk.y+4}" text-anchor="end" font-size="13" font-weight="700" fill="#31576b">${escapeXml(tk.label??String(tk.value))}</text></g>`;
+  }
+ }
+ out+=`<path d="${line(o,yCur)}" stroke="#1e384d" stroke-width="2.8" stroke-linecap="round"/>`;
+ if(uY>.92)out+=`<path d="M${yEnd[0]-5} ${yEnd[1]+10} L${yEnd[0]} ${yEnd[1]} L${yEnd[0]+5} ${yEnd[1]+10}" fill="none" stroke="#1e384d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(uX>0)out+=`<path d="${line(o,xCur)}" stroke="#1e384d" stroke-width="2.8" stroke-linecap="round"/>`;
+ if(uX>.92)out+=`<path d="M${xEnd[0]-10} ${xEnd[1]-5} L${xEnd[0]} ${xEnd[1]} L${xEnd[0]-10} ${xEnd[1]+5}" fill="none" stroke="#1e384d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(uY>.85&&a.yLabel)out+=`<text x="${o[0]-14}" y="${yEnd[1]-14}" text-anchor="start" font-size="13.5" font-weight="800" fill="#1b4d5f">${escapeXml(a.yLabel)}</text>`;
+ if(uX>.85&&a.xLabel)out+=`<text x="${xEnd[0]+4}" y="${o[1]+26}" text-anchor="end" font-size="13.5" font-weight="800" fill="#1b4d5f">${escapeXml(a.xLabel)}</text>`;
+ if(uX>.6&&Array.isArray(a.categories)){
+  const cAlpha=clamp((uX-.6)/.4,0,1);
+  for(const cat of a.categories){
+   out+=`<text x="${cat.x}" y="${o[1]+24}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23485a" opacity="${cAlpha.toFixed(3)}">${escapeXml(cat.label)}</text>`;
+  }
+ }
+ if(uX>.7&&a.title)out+=`<text x="${o[0]+a.xLen/2}" y="${yEnd[1]-28}" text-anchor="middle" font-size="17" font-weight="800" fill="#133d4f">${escapeXml(a.title)}</text>`;
+ if(uX>.7&&Array.isArray(a.legend)){
+  const lx=xEnd[0]-160,ly=yEnd[1]-6;
+  out+=a.legend.map((lg,i)=>`<g><rect x="${lx}" y="${ly+i*24}" width="16" height="14" rx="3" fill="${lg.fill}" stroke="${lg.stroke||'#1e384d'}" stroke-width="1.2"/><text x="${lx+23}" y="${ly+i*24+12}" font-size="12.5" font-weight="700" fill="#23485a">${escapeXml(lg.label)}</text></g>`).join('');
+ }
+ return `<g data-shape="chart-axes">${out}</g>`;
+}
+
+function drawChartBar(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const h=a.height*progress,y=a.yBase-h;
+ const valAlpha=clamp((progress-.55)/.45,0,1);
+ const label=a.valueLabel&&valAlpha>0?`<text x="${(a.x+a.width/2).toFixed(2)}" y="${(y-8).toFixed(2)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#143b4d" opacity="${valAlpha.toFixed(3)}">${escapeXml(a.valueLabel)}</text>`:'';
+ return `<g data-shape="chart-bar"><rect x="${a.x.toFixed(2)}" y="${y.toFixed(2)}" width="${a.width.toFixed(2)}" height="${h.toFixed(2)}" rx="4" fill="${a.fill||'#2fa890'}" stroke="${a.stroke||'#0f6b5a'}" stroke-width="1.8"/>${label}</g>`;
+}
+
+const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar']);
 
 function draw(a,t){
  if(!a)return '';
@@ -92,10 +152,27 @@ function draw(a,t){
    const r=a.aux?4.8:5.5;
    return `<g opacity="${appear.toFixed(3)}"><circle cx="${Number(a.p[0].toFixed(3))}" cy="${Number(a.p[1].toFixed(3))}" r="${r}" fill="${a.aux?'#548396':'#173e57'}" stroke="white" stroke-width="1.6"/>${a.name?textLabel([a.p[0]+(a.dx??0),a.p[1]+(a.dy??0)],a.name):''}</g>`;
   }
-  case 'line':return stroke(line(a.a,lerp(a.a,a.b,u)),a);
+  case 'line':{
+   const main=stroke(line(a.a,lerp(a.a,a.b,u)),a);
+   const lbl=a.lineLabel&&u>.6?`<g opacity="${clamp((u-.6)/.4,0,1).toFixed(3)}">${textLabel([a.lineLabel.p[0]+(a.lineLabel.dx??0),a.lineLabel.p[1]+(a.lineLabel.dy??0)],a.lineLabel.text,0)}</g>`:'';
+   return main+lbl;
+  }
   case 'circle':return stroke(arcPath(a.center,a.radius,-Math.PI/2,-Math.PI/2+TAU,u),a);
   case 'arc':return stroke(arcPath(a.center,a.radius,a.start,a.end,u),a);
   case 'angleMark':return drawAngleMark(a,u);
+  case 'rightAngle':return drawRightAngle(a,u);
+  case 'polygonFill':{
+   const pts=(a.points||[]).map(p=>`${Number(p[0].toFixed(2))},${Number(p[1].toFixed(2))}`).join(' ');
+   return `<polygon points="${pts}" fill="${a.fill||'#10a683'}" fill-opacity="${((a.opacity??.12)*u).toFixed(3)}" stroke="${a.stroke||'none'}" stroke-width="${a.strokeWidth||0}"/>`;
+  }
+  case 'protractorMark':{
+   const appear=clamp((u-.35)/.65,0,1);
+   if(appear<=0||!a.markPoint)return '';
+   const p=a.markPoint;
+   return `<g opacity="${appear.toFixed(3)}"><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="4.8" fill="#c97416" stroke="#fff" stroke-width="1.5"/>${a.name?textLabel([p[0]+(a.dx??0),p[1]+(a.dy??0)],a.name):''}</g>`;
+  }
+  case 'chartAxes':return drawChartAxes(a,u);
+  case 'chartBar':return drawChartBar(a,u);
   case 'ticks':{
    const mid=lerp(a.a,a.b,.5),theta=angle(a.a,a.b)+Math.PI/2,drawn=Math.max(1,a.count||1);
    return Array.from({length:drawn},(_,i)=>{
@@ -174,6 +251,10 @@ function renderStaticTool(spec){
  if(spec.kind==='compass'){
   const body=compass(spec.center,spec.radius,spec.angle??0,'g',1);
   return spec.lift?aerialLift(body,spec.center,spec.lift,op):`<g opacity="${op}">${body}</g>`;
+ }
+ if(spec.kind==='setsquare'){
+  const along=spec.along||[240,0];
+  return setSquare(spec.at,[spec.at[0]+along[0],spec.at[1]+along[1]],'g',op,{side:spec.side||1,size:spec.size||260});
  }
  if(spec.kind==='protractor')return protractor(spec.center,spec.mark??null,'g',op,spec.rotation??0,spec.face??1);
  return '';
@@ -380,6 +461,41 @@ function toolVisual(a,raw,m,u,lesson){
   const curDeg=mix(a.fromDeg,a.toDeg,easeOutQuad(raw));
   return protractor(a.center,null,'g',.92,a.rotation??0,a.face??1)+protractorSectorOverlay(a.center,a.fromDeg,curDeg,raw>.2?a.label:'',a.prevSector);
  }
+ if(a.type==='protractorMark'){
+  const curDeg=mix(0,a.degrees,easeOutQuad(raw));
+  const face=a.face??1,rotRad=((a.rotation??0)*Math.PI)/180;
+  const tip=a.markPoint?lerp(polar(a.center,215,rotRad),a.markPoint,easeOutQuad(raw)):polar(a.center,215,rotRad-face*curDeg*Math.PI/180);
+  return protractor(a.center,curDeg,'g',.92,a.rotation??0,face)+pencil(tip,-45,.72,'g');
+ }
+ if(a.type==='protractorLift'){
+  const c=lerp(a.center,a.to||[a.center[0]+110,a.center[1]-95],m);
+  return aerialLift(protractor(c,null,'g',.92,a.rotation??0,a.face??1),a.center,26*easeOutQuad(raw),1-.88*m);
+ }
+ if(a.type==='setSquareLift'){
+  const at=lerp(a.at,a.toAt||[a.at[0]+90,a.at[1]-80],m);
+  const along=a.along||[240,0];
+  return aerialLift(setSquare(at,[at[0]+along[0],at[1]+along[1]],'g',1,{side:a.side||1,size:a.size||260}),a.at,26*easeOutQuad(raw),1-.88*m);
+ }
+ if(a.type==='rightAngle'){
+  const s=a.size||16,v=a.vertex;
+  const p1=[v[0]+a.u[0]*s,v[1]+a.u[1]*s],p2=[p1[0]+a.v[0]*s,p1[1]+a.v[1]*s],p3=[v[0]+a.v[0]*s,v[1]+a.v[1]*s];
+  const tip=u<=.5?lerp(p1,p2,u*2):lerp(p2,p3,(u-.5)*2);
+  return resting+pencil(tip,-45,.68,'g');
+ }
+ if(a.type==='chartAxes'){
+  const o=a.origin,yEnd=[o[0],o[1]-a.yLen],xEnd=[o[0]+a.xLen,o[1]];
+  if(raw<=.48){
+   const tip=lerp(o,yEnd,clamp(raw/.48,0,1));
+   return ruler(yEnd,o)+pencil(tip,-45,.7,'g');
+  }
+  const tip=lerp(o,xEnd,clamp((raw-.48)/.52,0,1));
+  return ruler(o,xEnd)+pencil(tip,-45,.7,'g');
+ }
+ if(a.type==='chartBar'){
+  const topY=a.yBase-a.height*u;
+  const guide=a.yAxisX!==undefined?`<path d="${line([a.yAxisX,topY],[a.x+a.width,topY])}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" opacity=".7"/>`:'';
+  return guide+pencil([a.x+a.width/2,topY],-45,.68,'g');
+ }
  if(a.type==='finishSummary'){
   if(!a.fadeFromTool||raw>=.48)return '';
   const tOut=clamp(raw/.48,0,1);
@@ -441,10 +557,9 @@ function transient(a,t){
 }
 
 function focusPointsFor(a){
- if(!a)return [];
- if(Array.isArray(a.focusPoints))return a.focusPoints;
- const single=a.center||a.pivot||a.p||a.to||a.a||a.at||a.from||null;
- return single?[single]:[];
+ if(!a||typeof a!=='object')return [];
+ const raw=Array.isArray(a.focusPoints)?a.focusPoints:[a.center||a.pivot||a.p||a.to||a.a||a.at||a.from||null];
+ return raw.filter(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1]));
 }
 
 function highlight(a,t){
@@ -484,7 +599,7 @@ export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,sh
 
  if(current){
   const a=current.action;
-  const isStroke=a&&['line','arc','circle','angleMark'].includes(a.type);
+  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','chartBar'].includes(a.type);
   const u=isStroke?strokeProgress:raw;
   if(a&&PERSISTENT_TYPES.has(a.type)){
    const body=draw(a,u);
@@ -527,7 +642,7 @@ export function validateDemo(lesson){
  if(!lesson||!lesson.id||!Array.isArray(lesson.steps)||!lesson.steps.length)throw new Error('Bài học phải có id và danh sách bước.');
  for(let i=0;i<lesson.steps.length;i++){
   const s=lesson.steps[i];
-  if(!s.title||!s.teacher||!s.warning||!s.action||!s.instrument||!Number.isFinite(s.duration)){
+  if(typeof s.title!=='string'||!s.title||typeof s.teacher!=='string'||!s.teacher||typeof s.warning!=='string'||!s.warning||!s.action||typeof s.action!=='object'||typeof s.action.type!=='string'||typeof s.instrument!=='string'||!s.instrument||!Number.isFinite(s.duration)){
    throw new Error(`Bài ${lesson.id}, bước ${i+1}: thiếu trường bắt buộc.`);
   }
  }

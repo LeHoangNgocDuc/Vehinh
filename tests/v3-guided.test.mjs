@@ -14,7 +14,7 @@ test('Mục lục có 157 mã duy nhất, 4 lớp, chapter đúng danh mục',()
 });
 test('Bốn bài có cấu trúc step rõ lời thoại/cảnh báo và đúng dụng cụ',()=>{
  for(const id of ['H6-13','H7-03','H8-13','H9-28'])assert.ok(demos[id],id);
- assert.deepEqual(Object.keys(demos),['H6-13','H6-10','H7-03','H8-13','H9-28']);
+ for(let n=1;n<=33;n++){const id=`H6-${String(n).padStart(2,'0')}`;assert.ok(demos[id],`Thiếu bài khối 6: ${id}`);}
  for(const l of demoList){assert.ok(validateDemo(l));assert.ok(l.steps.length>=10);assert.ok(l.steps.every(s=>s.action&&s.teacher&&s.warning&&s.title&&s.instrument));}
 });
 test('Lớp 6: trung điểm nằm trên AB và chia AB làm hai phần bằng nhau',()=>{

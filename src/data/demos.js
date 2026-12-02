@@ -1,6 +1,6 @@
 import {dist,lerp,angle,polar,projectToLine,circleIntersections,lineIntersection,TAU} from '../core/geometry.js';
 import {createH703BisectorLesson} from './lessons/H7-03.js';
-import {createH610SegmentLesson} from './grade6/H6-10.js';
+import {createGrade6Lessons} from './grade6/index.js';
 
 /** Teacher-authored demonstration scripts. These are NOT verbatim textbook procedures. */
 const S=(title,teacher,warning,action,instrument='none',duration=1350,check='')=>({title,teacher,warning,action,instrument,duration,check});
@@ -94,5 +94,5 @@ function circumcircle(){
   S('Kiểm tra ba đỉnh','Em kiểm tra cả A, B, C đều nằm đúng trên đường tròn.','Nếu một đỉnh nằm ngoài, tâm hoặc bán kính đã đặt sai.',CHECK('OA = OB = OC'),'none',900,'Đường tròn tâm O đi qua ba đỉnh A, B, C.')
  ]};
 }
-export const demos=Object.fromEntries([midpoint(),createH610SegmentLesson(),bisector(),parallel(),circumcircle()].map(l=>[l.id,l]));
+export const demos=Object.fromEntries([...createGrade6Lessons(),bisector(),parallel(),circumcircle()].map(l=>[l.id,l]));
 export const demoList=Object.values(demos);

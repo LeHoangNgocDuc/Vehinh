@@ -127,3 +127,19 @@ export function verifySegmentLength({A,B,lengthCm,angleRad=0,unitsPerCm=SVG_UNIT
   verified:Boolean(distinctEndpoints&&lengthMatches&&cmMatches&&directionMatches&&zeroMarkMatchesA&&targetMarkMatchesB)
  };
 }
+export function isCollinear(a,b,c,tol=1e-5){
+ const area2=Math.abs(cross2([b[0]-a[0],b[1]-a[1]],[c[0]-a[0],c[1]-a[1]]));
+ const scale=Math.max(1,dist(a,b),dist(b,c),dist(a,c));
+ return area2/scale<tol;
+}
+export function reflectPointAcrossLine(p,a,b){
+ const h=projectToLine(p,a,b);
+ return [2*h[0]-p[0],2*h[1]-p[1]];
+}
+export function reflectPointAcrossPoint(p,center){
+ return [2*center[0]-p[0],2*center[1]-p[1]];
+}
+export function regularPolygonVertices(center,radius,sides,startAngle=0){
+ if(!Number.isInteger(sides)||sides<3)throw new Error('Số cạnh đa giác đều phải >= 3.');
+ return Array.from({length:sides},(_,i)=>polar(center,radius,startAngle+(TAU*i)/sides));
+}
