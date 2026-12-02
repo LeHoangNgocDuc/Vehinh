@@ -274,22 +274,25 @@ function renderStaticTool(spec){
  return '';
 }
 
-function protractorSectorOverlay(center,fromDeg,toDeg,label,prevSector=null){
+function protractorSectorOverlay(center,fromDeg,toDeg,label,prevSector=null,rotation=0,face=1){
+ const rotRad=(rotation*Math.PI)/180,side=face===-1?-1:1;
  const arcSector=(d0,d1,fill,strokeCol)=>{
   if(Math.abs(d1-d0)<.2)return '';
-  const rIn=148,a0=-d0*Math.PI/180,a1=-d1*Math.PI/180;
+  const rIn=148,a0=rotRad-side*d0*Math.PI/180,a1=rotRad-side*d1*Math.PI/180;
   const p0=polar(center,rIn,a0),p1=polar(center,rIn,a1);
-  return `<path d="M${coords(center)} L${coords(p0)} A${rIn} ${rIn} 0 0 0 ${coords(p1)} Z" fill="${fill}"/><path d="${arcPath(center,rIn,a0,a1,1)}" fill="none" stroke="${strokeCol}" stroke-width="3"/>`;
+  const sweep=a1>=a0?1:0;
+  return `<path d="M${coords(center)} L${coords(p0)} A${rIn} ${rIn} 0 0 ${sweep} ${coords(p1)} Z" fill="${fill}"/><path d="${arcPath(center,rIn,a0,a1,1)}" fill="none" stroke="${strokeCol}" stroke-width="3"/>`;
  };
  let out='';
  if(prevSector)out+=arcSector(prevSector[0],prevSector[1],'rgba(16,166,131,0.12)','#159a7c');
  out+=arcSector(fromDeg,toDeg,'rgba(240,168,48,0.22)','#d47a17');
- const rimStart=polar(center,215,-fromDeg*Math.PI/180),rimEnd=polar(center,215,-toDeg*Math.PI/180);
+ const rimStart=polar(center,215,rotRad-side*fromDeg*Math.PI/180),rimEnd=polar(center,215,rotRad-side*toDeg*Math.PI/180);
  out+=`<circle cx="${rimStart[0].toFixed(2)}" cy="${rimStart[1].toFixed(2)}" r="5" fill="#0c7866" stroke="#fff" stroke-width="1.5"/>`;
  out+=`<circle cx="${rimEnd[0].toFixed(2)}" cy="${rimEnd[1].toFixed(2)}" r="6" fill="#d47a17" stroke="#fff" stroke-width="1.6"/>`;
  if(label){
-  const midDeg=(fromDeg+toDeg)/2,labelPos=polar(center,112,-midDeg*Math.PI/180);
-  out+=`<g><rect x="${(labelPos[0]-52).toFixed(2)}" y="${(labelPos[1]-15).toFixed(2)}" width="104" height="28" rx="9" fill="#fff9eb" stroke="#df9936" stroke-width="1.5"/><text x="${labelPos[0].toFixed(2)}" y="${(labelPos[1]+4).toFixed(2)}" text-anchor="middle" font-size="15" font-weight="800" fill="#9c540d">${escapeXml(label)}</text></g>`;
+  const midDeg=(fromDeg+toDeg)/2,labelPos=polar(center,112,rotRad-side*midDeg*Math.PI/180);
+  const w=Math.max(104,String(label).length*8.5+24);
+  out+=`<g><rect x="${(labelPos[0]-w/2).toFixed(2)}" y="${(labelPos[1]-15).toFixed(2)}" width="${w.toFixed(2)}" height="28" rx="9" fill="#fff9eb" stroke="#df9936" stroke-width="1.5"/><text x="${labelPos[0].toFixed(2)}" y="${(labelPos[1]+4).toFixed(2)}" text-anchor="middle" font-size="15" font-weight="800" fill="#9c540d">${escapeXml(label)}</text></g>`;
  }
  return out;
 }
@@ -473,7 +476,7 @@ function toolVisual(a,raw,m,u,lesson){
  }
  if(a.type==='protractorMeasure'){
   const curDeg=mix(a.fromDeg,a.toDeg,easeOutQuad(raw));
-  return protractor(a.center,null,'g',.92,a.rotation??0,a.face??1)+protractorSectorOverlay(a.center,a.fromDeg,curDeg,raw>.2?a.label:'',a.prevSector);
+  return protractor(a.center,null,'g',.92,a.rotation??0,a.face??1)+protractorSectorOverlay(a.center,a.fromDeg,curDeg,raw>.2?a.label:'',a.prevSector,a.rotation??0,a.face??1);
  }
  if(a.type==='protractorMark'){
   const curDeg=mix(0,a.degrees,easeOutQuad(raw));
@@ -648,7 +651,7 @@ export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,sh
    if(prevStep?.afterTool){
     if(prevStep.afterTool.kind==='protractorMeasure'){
      const pm=prevStep.afterTool;
-     tool=protractor(pm.center,null,'g',.92,pm.rotation??0,pm.face??1)+protractorSectorOverlay(pm.center,pm.fromDeg,pm.toDeg,pm.label,pm.prevSector);
+     tool=protractor(pm.center,null,'g',.92,pm.rotation??0,pm.face??1)+protractorSectorOverlay(pm.center,pm.fromDeg,pm.toDeg,pm.label,pm.prevSector,pm.rotation??0,pm.face??1);
     }else{
      tool=renderStaticTool(prevStep.afterTool);
     }

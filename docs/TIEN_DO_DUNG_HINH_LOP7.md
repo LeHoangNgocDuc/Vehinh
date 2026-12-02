@@ -3,7 +3,7 @@
 - **Bộ sách đối chiếu:** SGK Toán 7 – *Kết nối tri thức với cuộc sống* (Tập 1 & Tập 2)
 - **Nguyên tắc:** Giữ nguyên phong cách giao diện, bộ dụng cụ, toàn màn hình và thuyết minh tiếng Việt của lớp 6; chỉ dựng từng bài theo xác nhận của giáo viên.
 - **Điểm khôi phục Git trước khi bổ sung Toán 7 (`H7-21`):** `acf6375`
-- **Giai đoạn hiện tại:** Bài **`H7-21`** đã được giáo viên chính thức **nghiệm thu** (2026-12-02). Chuyển sang xây dựng duy nhất bài **`H7-01`**.
+- **Giai đoạn hiện tại:** Bài **`H7-21`** đã được giáo viên **nghiệm thu** (2026-12-02, commit `4a07aa3`). Bài **`H7-01`** vừa hoàn thành (19 bước đơn thao tác) và đang ở trạng thái **Chờ giáo viên nghiệm thu**. **Dừng dựng bài tiếp theo cho tới khi giáo viên xác nhận.**
 
 ---
 
@@ -12,10 +12,10 @@
 | Trạng thái | Số lượng | Mã bài |
 | --- | ---: | --- |
 | Đã nghiệm thu | 1 | `H7-21` (giáo viên nghiệm thu ngày 2026-12-02) |
-| Chờ giáo viên nghiệm thu | 1 | `H7-03` (đã tồn tại 31 bước từ giai đoạn trước; cần đánh giá lại theo tiêu chuẩn Toán 7 + Voice) |
+| Chờ giáo viên nghiệm thu | 2 | `H7-01` (mới dựng 19 bước, đầy đủ Voice + Fullscreen), `H7-03` (đã tồn tại 31 bước từ giai đoạn trước; cần đánh giá lại theo tiêu chuẩn Toán 7 + Voice) |
 | Đang phát triển | 0 | — |
 | Cần sửa | 0 | — |
-| Chưa thực hiện | 35 | `H7-01`, `H7-02`, `H7-04`..`H7-20`, `H7-22`..`H7-37` |
+| Chưa thực hiện | 34 | `H7-02`, `H7-04`..`H7-20`, `H7-22`..`H7-37` |
 
 *(Ghi chú: 5 bài mở rộng Web `W-02`..`W-06` trong mục lục giữ nguyên trạng thái chưa kích hoạt cho tới khi có chỉ định riêng.)*
 
@@ -27,7 +27,7 @@
 
 | Mã | Nội dung | Trạng thái | Ghi chú đánh giá & kiểm thử |
 | --- | --- | --- | --- |
-| `H7-01` | Vẽ hai góc đối đỉnh | Chưa thực hiện | Chưa có mô phỏng |
+| `H7-01` | Vẽ hai góc đối đỉnh | **Chờ giáo viên nghiệm thu** | `src/data/grade7/H7-01.js` · 19 bước đơn thao tác (thước thẳng + thước đo góc xoay 180° kiểm chứng), `proof.verified = true`, 19/19 `speechText` tiếng Việt; đạt `96/96` test (`npm run verify`) |
 | `H7-02` | Vẽ hai góc kề bù | Chưa thực hiện | Chưa có mô phỏng |
 | `H7-03` | Dựng tia phân giác của góc | **Chờ giáo viên nghiệm thu** | Đã có mô phỏng 31 bước tại `src/data/lessons/H7-03.js` (`8` test riêng đạt); chưa có `speechText` thủ công từng bước (dùng `formatMathForSpeech`), không tự ghi "Đã nghiệm thu" |
 | `H7-04` | Kiểm tra tia phân giác bằng thước đo góc | Chưa thực hiện | Chưa có mô phỏng |
@@ -100,3 +100,19 @@
 - **Kiểm thử tự động (`npm.cmd run verify`):** **91/91** bài kiểm thử đạt (`0` lỗi), `42` tệp nguồn hợp lệ, build `dist/` thành công.
 - **Kiểm thử trình duyệt thực tế (báo cáo trung thực):** Chưa kết nối được tự động tới Google Chrome qua Chrome DevTools MCP do Chrome trên máy chưa bật `chrome://inspect/#remote-debugging` (`ENOENT: DevToolsActivePort`), nên chưa chụp ảnh màn hình trực tiếp từ Chrome và chưa kiểm thử trên điện thoại thật; đã xuất sẵn 5 ảnh SVG kết xuất trực tiếp từ bộ máy tại `docs/snapshots/H7-21/` để giáo viên xem trước và kính mời giáo viên mở `http://localhost:5173/#H7-21` kiểm tra thực tế.
 - **Bảo toàn Lớp 6:** Toàn bộ `33/33` bài lớp 6 (`H6-01`..`H6-33`), `H7-03`, `H8-13`, `H9-28` và `classic.html` hoạt động bình thường.
+
+---
+
+## Nhật ký kiểm thử bài `H7-01` – Vẽ hai góc đối đỉnh
+
+- **URL chạy thử cục bộ:** `http://localhost:5173/#H7-01`
+- **Đối chiếu SGK:** Toán 7 – Kết nối tri thức với cuộc sống – Tập 1 – Chương III – Bài 8 (*Góc ở vị trí đặc biệt. Tia phân giác của một góc*).
+- **Dữ kiện & kiểm chứng số:** Đỉnh chung `O = (480, 310)`, hai đường thẳng `xx'` và `yy'` cắt nhau tại `O`, `∠xOy = 50°` → kiểm chứng tự động hai cặp tia đối nhau (`dot(u_Ox, u_Ox') = -1`, `dot(u_Oy, u_Oy') = -1`), `∠xOy = ∠x'Oy' = 50°`, góc kề bù `∠xOy' = ∠x'Oy = 130°` (`50° + 130° = 180°`); kiểm thử tổng quát với `35°`, `72°`, `120°` và chặn góc không hợp lệ (`≤ 0°`, `≥ 180°`).
+- **Ảnh SVG xuất từ engine các pha chính (`docs/snapshots/H7-01/`):**
+  1. `01-ke-duong-xx.svg` – Bước 04: Kẻ tia đối `Ox'` tạo đường thẳng `xx'`.
+  2. `02-do-50-do.svg` – Bước 08: Đặt tâm thước đo góc tại `O`, đánh dấu vạch `50°`.
+  3. `03-ke-duong-yy.svg` – Bước 12: Kẻ tia đối `Oy'` tạo đường thẳng `yy'` cắt `xx'` tại `O`.
+  4. `04-kiem-tra-goc-doi-dinh.svg` – Bước 17: Xoay thước đo góc `180°` quanh `O` để đo kiểm chứng `∠x'Oy' = 50°`.
+  5. `05-hoan-chinh.svg` – Bước 19: Kết luận hai góc đối đỉnh `∠xOy = ∠x'Oy' = 50°` kèm ký hiệu hai góc bằng nhau.
+- **Kiểm thử tự động (`npm.cmd run verify`):** **96/96** bài kiểm thử đạt (`0` lỗi), `43` tệp nguồn hợp lệ, build `dist/` thành công.
+- **Bảo toàn:** Toàn bộ `33/33` bài lớp 6, `H7-21` (**Đã nghiệm thu**), `H7-03`, `H8-13`, `H9-28` và `classic.html` đều đạt kiểm thử hồi quy; không dựng thêm bài lớp 7 khác (`H7-02`, `H7-04`.. giữ nguyên trạng thái chưa có mô phỏng).

@@ -164,3 +164,23 @@ export function verifyPerpendicularBisector({A,B,M,N,H,r},tol=1e-6){
   verified:Boolean(distinctAB&&distinctMN&&validRadius&&equalM&&equalN&&perpendicular&&hOnSegment&&equalHalves)
  };
 }
+export function verifyVerticalAngles({O,X,Xp,Y,Yp,expectedDeg},tol=1e-6){
+ const uX=unitVector(O,X),uXp=unitVector(O,Xp);
+ const uY=unitVector(O,Y),uYp=unitVector(O,Yp);
+ const dotX=dot2(uX,uXp),dotY=dot2(uY,uYp);
+ const oppositeX=Math.abs(dotX+1)<1e-7&&pointSegmentDistance(O,X,Xp)<tol;
+ const oppositeY=Math.abs(dotY+1)<1e-7&&pointSegmentDistance(O,Y,Yp)<tol;
+ const angleXOY=angleBetweenRaysDeg(O,X,Y);
+ const angleXpOYp=angleBetweenRaysDeg(O,Xp,Yp);
+ const angleXOYp=angleBetweenRaysDeg(O,X,Yp);
+ const angleXpOY=angleBetweenRaysDeg(O,Xp,Y);
+ const nonDegenerate=angleXOY>1e-3&&angleXOY<180-1e-3;
+ const equalVertical=Math.abs(angleXOY-angleXpOYp)<1e-5&&Math.abs(angleXOYp-angleXpOY)<1e-5;
+ const supplementary=Math.abs(angleXOY+angleXOYp-180)<1e-5;
+ const matchesExpected=expectedDeg===undefined||Math.abs(angleXOY-expectedDeg)<1e-5;
+ return {
+  dotX,dotY,angleXOY,angleXpOYp,angleXOYp,angleXpOY,
+  oppositeX,oppositeY,nonDegenerate,equalVertical,supplementary,matchesExpected,
+  verified:Boolean(oppositeX&&oppositeY&&nonDegenerate&&equalVertical&&supplementary&&matchesExpected)
+ };
+}
