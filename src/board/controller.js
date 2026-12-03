@@ -3,6 +3,7 @@ import {construct,requiredPicks,pickMatches,resolveAnchors} from './construction
 import {renderBoard} from '../render/scene.js';
 import {pencil,compass,ruler,eraser,setSquare} from '../instruments/index.js';
 import {clamp,dist,angle,TAU,polar,lerp} from '../core/geometry.js';
+import {clientToSvg} from '../core/gridSnap.js';
 const quickNames={midpoint:'trung điểm',bisector:'đường trung trực',perp:'đường vuông góc',parallel:'đường song song',anglebisector:'tia phân giác',anglemark:'ký hiệu góc'};
 export class FreeBoard{
  constructor(svg,{onChange=()=>{},onHint=()=>{}}={}){
@@ -17,7 +18,15 @@ export class FreeBoard{
  get shapes(){return this.history.present;}
  get resolved(){return resolveAnchors(this.shapes);}
  setTool(tool){this.cancel();this.tool=tool;this.render();if(quickNames[tool])this.onHint(`Dựng ${quickNames[tool]}: chọn ${tool==='perp'||tool==='parallel'?'một điểm rồi một đoạn thẳng':tool==='anglebisector'?'ba điểm A, B, C':'hai điểm phân biệt'}.`);}
- pos(e){const matrix=this.svg.getScreenCTM();if(!matrix)return[0,0];const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());return[clamp(p.x,30,930),clamp(p.y,70,620)];}
+ pos(e){
+  if(this.svg?.getScreenCTM&&typeof DOMPoint!=='undefined'){
+   const matrix=this.svg.getScreenCTM();if(!matrix)return[0,0];
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+   return[clamp(p.x,30,930),clamp(p.y,70,620)];
+  }
+  const [x,y]=clientToSvg(this.svg,e.clientX,e.clientY);
+  return[clamp(x,30,930),clamp(y,70,620)];
+ }
  target(e){const p=this.pos(e);return ['point','line','circle'].includes(this.tool)?snapPoint(p,this.resolved,this.snap,this.grid==='notebook'?10:20):p;}
  newId(){return `point-${++this.counter}-${Date.now().toString(36)}`;}
  nearestPoint(p,tolerance=13){return this.shapes.find(s=>s.k==='point'&&dist(s.p,p)<tolerance)||null;}

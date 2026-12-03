@@ -1,4 +1,5 @@
 import {mix,lerp,dist,angle,polar,easeInOutCubic,shortestAngleLerp,projectToLine,perpendicularFrame,xy,linePath,TAU,escapeXml} from '../core/geometry.js';
+import {labelKey} from './labelLayout.js';
 import {setSquareSlidePose} from '../instruments/setSquare.js';
 import {defs,pencil,compass,ruler,eraser,parabolaTool,protractor,setSquare} from '../instruments/index.js';
 const C={ink:'#3b504e',aux:'#9da9a0',result:'#236956',blue:'#317fa8'};
@@ -6,8 +7,15 @@ function pathCurve(o,t=1){let n=Math.max(2,Math.ceil(150*t));let pts=Array.from(
 function poly(pts){return 'M'+pts.map(xy).join('L')}
 function arcPts(o,t=1){let n=Math.max(2,Math.ceil(100*t));return Array.from({length:n},(_,i)=>polar(o.c,o.r,mix(o.a,o.b,t*i/(n-1))))}
 function partialPts(pts,t){let n=(pts.length-1)*t,j=Math.floor(n);return pts.slice(0,j+1).concat(j<pts.length-1?[lerp(pts[j],pts[j+1],n-j)]:[])}
-export function drawing(o,t=1){let col=o.result?C.result:o.aux?C.aux:C.ink,w=o.result?3:1.8;
- if(o.k==='point')return `<g opacity="${t}"><circle cx="${o.p[0]}" cy="${o.p[1]}" r="3.5" fill="${C.ink}"/>${o.name?`<text class="point-label" x="${o.p[0]+(o.dx??10)}" y="${o.p[1]+(o.dy??-12)}" style="fill:none;stroke:#fff;stroke-width:5">${escapeXml(o.name)}</text><text class="point-label" x="${o.p[0]+(o.dx??10)}" y="${o.p[1]+(o.dy??-12)}" style="fill:#173a34;stroke:none">${escapeXml(o.name)}</text>`:''}</g>`;
+export function drawing(o,t=1,labelMap=null){let col=o.result?C.result:o.aux?C.aux:C.ink,w=o.result?3:1.8;
+ if(o.k==='point'){
+  let lx=o.p[0]+(o.dx??10),ly=o.p[1]+(o.dy??-12),anchor='';
+  if(o.name&&!o.manualLabel&&labelMap){
+   const lay=labelMap.get(labelKey(o.name,o.p));
+   if(lay){lx=Number(lay.cx.toFixed(2));ly=Number((lay.cy+lay.fontSize*.34).toFixed(2));anchor=' text-anchor="middle"';}
+  }
+  return `<g opacity="${t}"><circle cx="${o.p[0]}" cy="${o.p[1]}" r="3.5" fill="${C.ink}"/>${o.name?`<text class="point-label"${anchor} x="${lx}" y="${ly}" style="fill:none;stroke:#fff;stroke-opacity:.82;stroke-width:2.4">${escapeXml(o.name)}</text><text class="point-label"${anchor} x="${lx}" y="${ly}" style="fill:#173a34;stroke:none">${escapeXml(o.name)}</text>`:''}</g>`;
+ }
  if(o.k==='line')return `<path d="${linePath(o.a,lerp(o.a,o.b,t))}" stroke="${col}" stroke-width="${w}" ${o.aux?'stroke-dasharray="6 5" opacity=".75"':''} fill="none" stroke-linecap="round"/>`;
  if(o.k==='arc')return `<path d="${poly(arcPts(o,t))}" stroke="${col}" stroke-width="1.6" ${o.aux?'stroke-dasharray="6 5" opacity=".75"':''} fill="none"/>`;
  if(o.k==='curve')return `<path d="${poly(pathCurve(o.o,t))}" fill="none" stroke="${C.result}" stroke-width="3" stroke-linecap="round"/>`;

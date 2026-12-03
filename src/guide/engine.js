@@ -1,6 +1,35 @@
 import {defs,ruler,compass,setSquare,protractor,pencil} from '../instruments/index.js';
 import {compassPose} from '../instruments/compass.js';
 import {dist,lerp,mix,polar,angle,clamp,easeInOutCubic,easeOutQuad,shortestAngleLerp,escapeXml,TAU,SVG_UNITS_PER_CM,rulerMarkPoint} from '../core/geometry.js';
+import {computeEffectiveLabelFont,getStepLabelLayout,labelKey} from './labelPlan.js';
+
+/* Bố trí nhãn tự động từng bước (V4.1): không dùng hộp nền trắng che nét, tự trượt mượt khi thêm nét mới. */
+let ACTIVE_LAYOUT_PREV=null,ACTIVE_LAYOUT_NEXT=null,ACTIVE_LAYOUT_BLEND=1;
+function textAt(cx,cy,text,fs=20.5,key=''){
+  const content=escapeXml(text),x=Number(cx.toFixed(2)),y=Number((cy+fs*.34).toFixed(2));
+  const dataKey=key?` data-label-key="${escapeXml(key)}"`:'';
+  const at=`x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-size="${fs}" font-style="italic" font-weight="700" class="point-name"${dataKey}`;
+  return `<text ${at} fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="2.4" stroke-linejoin="round">${content}</text><text ${at} fill="#1d4352" stroke="none">${content}</text>`;
+}
+/** Tên điểm: tách khỏi tọa độ điểm; vị trí do labelLayout quyết định (ổn định, không che nét). */
+function pointLabel(p,name,dx,dy){
+  if(!name)return '';
+  const key=labelKey(name,p);
+  const next=ACTIVE_LAYOUT_NEXT?.labels.get(key);
+  const prev=ACTIVE_LAYOUT_PREV?.labels.get(key);
+  const lay=next||prev;
+  if(!lay)return textLabel([p[0]+(dx??0),p[1]+(dy??0)],name);
+  const cx=(prev&&next)?mix(prev.cx,next.cx,ACTIVE_LAYOUT_BLEND):lay.cx;
+  const cy=(prev&&next)?mix(prev.cy,next.cy,ACTIVE_LAYOUT_BLEND):lay.cy;
+  let leader='';
+  if(lay.leader){
+    const hw=lay.w/2,hh=lay.h/2;
+    const q=[clamp(p[0],cx-hw,cx+hw),clamp(p[1],cy-hh,cy+hh)];
+    const d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,s=[p[0]+(q[0]-p[0])/d*7,p[1]+(q[1]-p[1])/d*7];
+    leader=`<path d="${line(s,q)}" stroke="#6a8a99" stroke-width="1" fill="none" data-leader="true"/>`;
+  }
+  return leader+textAt(cx,cy,name,lay.fontSize,key);
+}
 
 const coords=p=>`${Number(p[0].toFixed(3))} ${Number(p[1].toFixed(3))}`;
 const line=(a,b)=>`M${coords(a)} L${coords(b)}`;
@@ -265,7 +294,7 @@ function draw(a,t){
    const appear=a.smoothTouch?clamp((u-.25)/.75,0,1):u;
    if(appear<=0)return '';
    const r=a.aux?4.8:5.5;
-   return `<g opacity="${appear.toFixed(3)}"><circle cx="${Number(a.p[0].toFixed(3))}" cy="${Number(a.p[1].toFixed(3))}" r="${r}" fill="${a.aux?'#548396':'#173e57'}" stroke="white" stroke-width="1.6"/>${a.name?textLabel([a.p[0]+(a.dx??0),a.p[1]+(a.dy??0)],a.name):''}</g>`;
+   return `<g opacity="${appear.toFixed(3)}"><circle cx="${Number(a.p[0].toFixed(3))}" cy="${Number(a.p[1].toFixed(3))}" r="${r}" fill="${a.aux?'#548396':'#173e57'}" stroke="white" stroke-width="1.6"/>${pointLabel(a.p,a.name,a.dx,a.dy)}</g>`;
   }
   case 'line':{
    const main=stroke(line(a.a,lerp(a.a,a.b,u)),a);
@@ -284,7 +313,7 @@ function draw(a,t){
    const appear=clamp((u-.35)/.65,0,1);
    if(appear<=0||!a.markPoint)return '';
    const p=a.markPoint;
-   return `<g opacity="${appear.toFixed(3)}"><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="4.8" fill="#c97416" stroke="#fff" stroke-width="1.5"/>${a.name?textLabel([p[0]+(a.dx??0),p[1]+(a.dy??0)],a.name):''}</g>`;
+   return `<g opacity="${appear.toFixed(3)}"><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="4.8" fill="#c97416" stroke="#fff" stroke-width="1.5"/>${pointLabel(p,a.name,a.dx,a.dy)}</g>`;
   }
   case 'chartAxes':return drawChartAxes(a,u);
   case 'chartBar':return drawChartBar(a,u);
@@ -730,7 +759,20 @@ function highlight(a,t){
  return `<g pointer-events="none">${pts.map(p=>`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${(10+16*u).toFixed(2)}" fill="none" stroke="#f0b548" stroke-width="2.6" opacity="${(.68*(1-u)).toFixed(3)}"/><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="5.5" fill="#ffd674" opacity=".62"/>`).join('')}</g>`;
 }
 
-export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,showTools=true}={}){
+export function renderGuidedScene(lesson,state,{grid='notebook',showAux=false,showTools=true,labelFont=null,zoomScale=1,fontScale=1}={}){
+  const effFont=computeEffectiveLabelFont({labelFont,zoomScale,fontScale});
+  const total=lesson.steps?.length||0;
+  const cursor=clamp(state.cursor??0,0,total);
+  const fadeAt=(()=>{const f=lesson.steps.findIndex(s=>s.action?.type==='fadeAux');return f>=0?f:lesson.steps.findIndex(s=>s.action?.type==='finishSummary');})();
+  const auxVisNow=Boolean(showAux||(fadeAt<0||cursor<=fadeAt));
+  ACTIVE_LAYOUT_PREV=getStepLabelLayout(lesson,cursor,{fontSize:effFont,auxVisible:auxVisNow});
+  ACTIVE_LAYOUT_NEXT=state.busy?getStepLabelLayout(lesson,Math.min(total,cursor+1),{fontSize:effFont,auxVisible:auxVisNow}):ACTIVE_LAYOUT_PREV;
+  ACTIVE_LAYOUT_BLEND=state.busy?clamp(state.movementProgress??easeInOutCubic(clamp(state.progress??0,0,1)),0,1):1;
+  try{return renderGuidedSceneInner(lesson,state,{grid,showAux,showTools});}
+  finally{ACTIVE_LAYOUT_PREV=null;ACTIVE_LAYOUT_NEXT=null;ACTIVE_LAYOUT_BLEND=1;}
+}
+
+function renderGuidedSceneInner(lesson,state,{grid,showAux,showTools}){
  const cursor=clamp(state.cursor??0,0,lesson.steps.length);
  const raw=clamp(state.progress??0,0,1);
  const moveProgress=clamp(state.movementProgress??easeInOutCubic(raw),0,1);

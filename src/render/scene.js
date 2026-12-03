@@ -1,8 +1,17 @@
 import {defs} from '../instruments/index.js';
 import {drawing,toolFor} from './primitives.js';
+import {layoutFromShapes} from './labelLayout.js';
 import {escapeXml,lerp,xy,clamp,easeInOutCubic,easeOutQuad} from '../core/geometry.js';
 
-// The drawing itself is centered at ~40% of the useful upper drawing area.
+const sceneLayoutCache=new WeakMap();
+function cachedSceneLabels(lesson){
+ let m=sceneLayoutCache.get(lesson);
+ if(m)return m;
+ const all=[...(lesson.base||[]),...(lesson.steps||[]).flatMap(s=>[...(s.add||[]),...(s.obj?[s.obj]:[])])].filter(Boolean);
+ m=layoutFromShapes(all,{fontSize:20,bounds:{x0:12,y0:70,x1:948,y1:642}}).labels;
+ sceneLayoutCache.set(lesson,m);
+ return m;
+}
 // Practice pointer coordinates must invert precisely this camera transform.
 export const LESSON_CAMERA_Y=-58;
 function partial(pts,t){const n=(pts.length-1)*t,j=Math.floor(n);return pts.slice(0,j+1).concat(j<pts.length-1?[lerp(pts[j],pts[j+1],n-j)]:[]);}
@@ -26,7 +35,7 @@ function auxAlpha(lesson,state,born,showAux){
  }
  return .8;
 }
-function shapeWithOpacity(o,alpha){return alpha<=0?'':o.aux?`<g opacity="${alpha}">${drawing(o)}</g>`:drawing(o);}
+function shapeWithOpacity(o,alpha,labelMap=null){return alpha<=0?'':o.aux?`<g opacity="${alpha}">${drawing(o,1,labelMap)}</g>`:drawing(o,1,labelMap);}
 function pulseAt(s,t){
  const p=s?.target||s?.c||s?.o||s?.obj?.c||s?.obj?.a||s?.a;
  if(!Array.isArray(p)||p.length!==2)return'';
@@ -40,18 +49,23 @@ export function renderScene(lesson,state,{showAux=false,showTools=true,grid='dot
  for(let i=0;i<state.cursor;i++)for(const o of lesson.steps[i].add)collected.push({o,born:i});
  let mask=collected.filter(({o})=>o.k==='erased').map(({o})=>erasePath(o.pts)).join('');
  if(current?.kind==='erase')mask+=erasePath(partial(current.pts,motion));
- let content=collected.map(({o,born})=>shapeWithOpacity(o,o.aux?auxAlpha(lesson,state,born,showAux):1)).join('');
+ const labelMap=cachedSceneLabels(lesson);
+ let content=collected.map(({o,born})=>shapeWithOpacity(o,o.aux?auxAlpha(lesson,state,born,showAux):1,labelMap)).join('');
  if(current){
   if(['arc','line','setsquareLine','curve','free'].includes(current.kind)){
    // Exactly the same progress is used for toolFor and drawing.
-   content+=drawing(current.obj,motion);
+   content+=drawing(current.obj,motion,labelMap);
   }else if(['reveal','protractorMark'].includes(current.kind)){
-   content+=current.add.map(o=>o.aux?`<g opacity="${showAux?1:.8}">${drawing(o,motion)}</g>`:drawing(o,motion)).join('');
+   content+=current.add.map(o=>o.aux?`<g opacity="${showAux?1:.8}">${drawing(o,motion,labelMap)}</g>`:drawing(o,motion,labelMap)).join('');
   }
  }
  const tool=showTools&&current?toolFor(current,motion):'';
  const mark=current?pulseAt(current,motion):'';
  return `<title>${escapeXml(lesson.title)}</title>${defs()}${gridBackground(grid)}<defs><mask id="eraseMask" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="650"><rect width="960" height="650" fill="white"/>${mask}</mask></defs><g transform="translate(0 ${LESSON_CAMERA_Y})"><g mask="url(#eraseMask)">${content}</g>${mark}${tool}</g>`;
 }
-export function renderBoard(shapes,{grid='dots',tool='',showAux=false}={}){return defs()+gridBackground(grid)+shapes.filter(o=>showAux||!o.aux).map(o=>drawing(o)).join('')+tool;}
+export function renderBoard(shapes,{grid='dots',tool='',showAux=false}={}){
+ const vis=shapes.filter(o=>showAux||!o.aux);
+ const {labels:labelMap}=layoutFromShapes(vis,{fontSize:20,bounds:{x0:12,y0:64,x1:948,y1:642}});
+ return defs()+gridBackground(grid)+vis.map(o=>drawing(o,1,labelMap)).join('')+tool;
+}
 export function svgDocument(markup){return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650"><style>.point-label{font:italic 22px Georgia,serif;fill:#253d38;paint-order:stroke;stroke:#fbfaf5;stroke-width:5}.axis-label{font:18px Arial,sans-serif;fill:#668072}</style><rect width="960" height="650" fill="#fbfaf5"/>${markup}</svg>`;}

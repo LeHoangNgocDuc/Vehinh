@@ -3,13 +3,17 @@ import {demos,demoList} from '../data/demos.js';
 import {ConstructionPlayer} from '../core/player.js';
 import {renderGuidedScene,validateDemo} from './engine.js';
 import {escapeXml} from '../core/geometry.js';
+import {clientToSvg} from '../core/gridSnap.js';
+import {setLabelOverride,clearLabelOverride,getLabelOverrides} from '../render/labelLayout.js';
+import {invalidateLessonLayout} from './labelPlan.js';
 import {FullscreenController,SvgViewportZoom} from './fullscreen.js';
 import {VoiceGuide} from './voice-guide.js';
 
 for(const lesson of demoList)validateDemo(lesson);
 const $=id=>document.getElementById(id);
 const lessonLookup=new Map(grades.flatMap(g=>g.chapters.flatMap(c=>c.lessons.map(l=>[l.id,{...l,grade:g.id,chapter:c}]))));
-let grade=6,selected='H6-13',selectedVariant='',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null,rotateHintDismissed=false;
+let grade=6,selected='H6-13',selectedVariant='',search='',grid='notebook',showAux=false,showTools=true,noticeTimer=null,rotateHintDismissed=false,booted=false;
+const fontScaleOf=mode=>mode==='xlarge'?1.34:mode==='large'?1.16:1;
 function activeLesson(id=selected){
  const base=demos[id];
  if(!base)return null;
@@ -79,6 +83,7 @@ function syncZoomUI(z=zoom.state){
  if($('zoomIn'))$('zoomIn').disabled=!z.canZoomIn;
  if($('zoomOut'))$('zoomOut').disabled=!z.canZoomOut;
  if($('zoomReset'))$('zoomReset').disabled=!z.isZoomed;
+ if(booted)render();
 }
 
 function syncFullscreenUI(fs=fullscreen.state){
@@ -383,7 +388,9 @@ function render(state=player.state){
  }
 
  const svg=$('drawing');
- svg.innerHTML=lesson?renderGuidedScene(lesson,state,{grid,showAux,showTools}):placeholder(selected);
+ const fontScale=fontScaleOf($('fontSizeSelect')?.value||'normal');
+ svg.innerHTML=lesson?renderGuidedScene(lesson,state,{grid,showAux,showTools,zoomScale:zoom.scale||1,fontScale}):placeholder(selected);
+ if($('resetLabelsBtn'))$('resetLabelsBtn').hidden=!(lesson&&getLabelOverrides(lesson.id).size>0);
 
  if(lesson&&$('stepJump').dataset.lesson!==`${selected}:${selectedVariant}`){
   $('stepJump').replaceChildren();
@@ -409,15 +416,22 @@ function render(state=player.state){
  $('reset').disabled=!isReady;
  $('play').disabled=!isReady||isRunning;
  $('exportButton').disabled=!isReady;
+ if($('exportPngButton'))$('exportPngButton').disabled=!isReady;
  if($('speakStep'))$('speakStep').disabled=!isReady;
 }
 
-function exportSvg(){
+function buildExportSvgDocument(){
  const lesson=activeLesson();
- if(!lesson)return;
- const body=renderGuidedScene(lesson,player.state,{grid,showAux,showTools:false});
- const style='<style>.geo-label{font:italic bold 23px Georgia,serif;fill:#234b5a;stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}</style>';
- const content=`<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">${style}${body}<text x="938" y="636" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" fill="#679b91">SMART HÌNH HỌC · Đ</text></svg>`;
+ if(!lesson)return null;
+ const fontScale=fontScaleOf($('fontSizeSelect')?.value||'normal');
+ const body=renderGuidedScene(lesson,player.state,{grid,showAux,showTools:false,zoomScale:1,fontScale});
+ const style='<style>.geo-label{font:italic bold 21px Georgia,serif;fill:#234b5a;stroke:#fff;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}</style>';
+ return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">${style}${body}<text x="938" y="636" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" fill="#679b91">SMART HÌNH HỌC · Đ</text></svg>`;
+}
+
+function exportSvg(){
+ const content=buildExportSvgDocument();
+ if(!content)return;
  const url=URL.createObjectURL(new Blob([content],{type:'image/svg+xml;charset=utf-8'}));
  const a=document.createElement('a');
  a.href=url;
@@ -425,6 +439,33 @@ function exportSvg(){
  a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  note('Đã tạo ảnh SVG theo trạng thái hiện tại.');
+}
+
+function exportPng(){
+ const content=buildExportSvgDocument();
+ if(!content)return;
+ const url=URL.createObjectURL(new Blob([content],{type:'image/svg+xml;charset=utf-8'}));
+ const img=new Image();
+ img.onload=()=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=1920;canvas.height=1300;
+  const ctx=canvas.getContext?.('2d');
+  if(ctx){
+   ctx.scale(2,2);
+   ctx.drawImage(img,0,0,960,650);
+   canvas.toBlob?.(blob=>{
+    if(!blob)return;
+    const pngUrl=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=pngUrl;a.download=`SmartHinhHoc_${selected}.png`;a.click();
+    setTimeout(()=>URL.revokeObjectURL(pngUrl),1000);
+   },'image/png');
+  }
+  URL.revokeObjectURL(url);
+  note('Đã xuất ảnh PNG độ phân giải cao.');
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);note('Trình duyệt không hỗ trợ xuất PNG trực tiếp.');};
+ img.src=url;
 }
 
 $('gradeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(b)switchGrade(Number(b.dataset.grade));});
@@ -466,6 +507,51 @@ $('gridToggle').onchange=()=>{grid=$('gridToggle').checked?'notebook':'white';re
 $('auxToggle').onchange=()=>{showAux=$('auxToggle').checked;render();};
 $('toolToggle').onchange=()=>{showTools=$('toolToggle').checked;render();};
 $('exportButton').onclick=exportSvg;
+if($('exportPngButton'))$('exportPngButton').onclick=exportPng;
+if($('resetLabelsBtn')){
+ $('resetLabelsBtn').onclick=()=>{
+  const lesson=activeLesson();
+  if(!lesson)return;
+  clearLabelOverride(lesson.id);
+  invalidateLessonLayout(lesson);
+  render();
+  note('Đã khôi phục vị trí tên điểm tự động.');
+ };
+}
+
+// Kéo thủ công tên điểm trên bảng vẽ SVG (giáo viên tinh chỉnh vị trí nhãn)
+if($('drawing')){
+ let dragLabel=null;
+ $('drawing').addEventListener('pointerdown',e=>{
+  const target=e.target?.closest?.('.point-name[data-label-key]');
+  const lesson=activeLesson();
+  if(!target||!lesson)return;
+  const key=target.getAttribute('data-label-key');
+  const parts=key?key.split('|'):[];
+  if(parts.length<3)return;
+  const px=Number(parts[parts.length-2]),py=Number(parts[parts.length-1]);
+  if(!Number.isFinite(px)||!Number.isFinite(py))return;
+  e.stopPropagation();
+  e.preventDefault();
+  dragLabel={key,px,py,lesson};
+  $('drawing').setPointerCapture?.(e.pointerId);
+ });
+ $('drawing').addEventListener('pointermove',e=>{
+  if(!dragLabel)return;
+  e.stopPropagation();
+  const [sx,sy]=clientToSvg($('drawing'),e.clientX,e.clientY);
+  setLabelOverride(dragLabel.lesson.id,dragLabel.key,sx-dragLabel.px,sy-dragLabel.py);
+  invalidateLessonLayout(dragLabel.lesson);
+  render();
+ });
+ const endLabelDrag=e=>{
+  if(!dragLabel)return;
+  $('drawing').releasePointerCapture?.(e.pointerId);
+  dragLabel=null;
+ };
+ $('drawing').addEventListener('pointerup',endLabelDrag);
+ $('drawing').addEventListener('pointercancel',endLabelDrag);
+}
 
 // Fullscreen & Zoom controls
 if($('fullscreenBtn'))$('fullscreenBtn').onclick=()=>fullscreen.toggle();
@@ -474,7 +560,7 @@ if($('zoomOut'))$('zoomOut').onclick=()=>zoom.zoomOut();
 if($('zoomReset'))$('zoomReset').onclick=()=>zoom.reset();
 if($('rotateHintClose'))$('rotateHintClose').onclick=()=>{rotateHintDismissed=true;syncFullscreenUI();};
 if($('guideCollapseBtn'))$('guideCollapseBtn').onclick=()=>fullscreen.toggleGuideCollapsed();
-if($('fontSizeSelect'))$('fontSizeSelect').onchange=()=>fullscreen.setFontSize($('fontSizeSelect').value);
+if($('fontSizeSelect'))$('fontSizeSelect').onchange=()=>{fullscreen.setFontSize($('fontSizeSelect').value);render();};
 
 // Voice guidance controls
 if($('voiceToggle')){
@@ -529,5 +615,6 @@ document.addEventListener('keydown',e=>{
 syncZoomUI();
 syncFullscreenUI();
 syncVoiceUI();
+booted=true;
 const initial=decodeURIComponent(window.location.hash.replace('#',''));
 choose(lessonLookup.has(initial)?initial:'H6-13');
