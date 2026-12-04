@@ -4,6 +4,9 @@ import {demos} from '../src/data/demos.js';
 import {createH902Lesson} from '../src/data/grade9/H9-02.js';
 import {createH903Lesson} from '../src/data/grade9/H9-03.js';
 import {createH904Lesson} from '../src/data/grade9/H9-04.js';
+import {createH906Lesson} from '../src/data/grade9/H9-06.js';
+import {createH907Lesson} from '../src/data/grade9/H9-07.js';
+import {createH908Lesson} from '../src/data/grade9/H9-08.js';
 import {renderGuidedScene,validateDemo} from '../src/guide/engine.js';
 import {getStepLabelLayout,verifyLabelLayout} from '../src/guide/labelPlan.js';
 import {easeInOutCubic,easeOutQuad} from '../src/core/geometry.js';
@@ -42,4 +45,12 @@ test('Toán 9 Đợt 1 (H9-01..H9-04): Tam giác vuông lượng giác và vẽ 
  assert.throws(()=>createH903Lesson({distCm:6,elevDeg:85}));
  assert.throws(()=>createH904Lesson({rCm:0}));
  assert.throws(()=>createH904Lesson({rCm:5}));
+});
+
+test('Toán 9 Đợt 2 (H9-05..H9-08): Tâm đường tròn từ hai dây, đường kính, dây vuông góc và dây cách đều tâm',()=>{
+ for(const id of ['H9-05','H9-06','H9-07','H9-08'])assertGrade9Lesson(demos[id]);
+ assert.throws(()=>createH906Lesson({rCm:1}));
+ assert.throws(()=>createH907Lesson({rCm:3,ohCm:3.2}));
+ assert.throws(()=>createH908Lesson({rCm:3,dCm:3}));
+ assert.throws(()=>createH908Lesson({rCm:3,dCm:-0.5}));
 });
