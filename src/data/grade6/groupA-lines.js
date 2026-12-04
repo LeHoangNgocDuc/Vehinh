@@ -12,6 +12,7 @@ import {
  isCollinear,
  verifySegmentLength
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='')=>({
  title,teacher,warning,action,instrument,duration,afterTool,check
@@ -24,12 +25,12 @@ const SOURCE_B35='SGK Toán 6 – Kết nối tri thức với cuộc sống –
 const NOTE_V4='Kịch bản chia nhỏ từng thao tác là đề xuất sư phạm bổ trợ, không phải phần trích nguyên văn SGK.';
 
 export function createH601(){
- const d0=[190,335],d1=[770,335],A=[360,335],B=[585,335],C=[475,205];
+ const d0=[190,340],d1=[770,340],A=[360,340],B=[590,340],C=[480,200];
  const rLen=580,rEnd=polar(d0,rLen,0);
  const distA=pointSegmentDistance(A,d0,d1),distB=pointSegmentDistance(B,d0,d1),distC=pointSegmentDistance(C,d0,d1);
  const checkItems=['A ∈ d và B ∈ d (cùng nằm trên đường thẳng d).','C ∉ d (nằm ngoài đường thẳng d).','Tên điểm viết chữ in hoa, tên đường thẳng viết chữ in thường.'];
  return {
-  id:'H6-01',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-01',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Chấm điểm, đặt tên và biểu diễn điểm thuộc, không thuộc đường thẳng',
   sidebarTitle:'Chấm điểm, đặt tên và biểu diễn điểm thuộc/không thuộc đường thẳng',
   subtitle:'Đề bài mẫu: Vẽ đường thẳng d, lấy A, B ∈ d và C ∉ d',
@@ -56,14 +57,14 @@ export function createH601(){
 }
 
 export function createH602(){
- const A=[290,365],B=[640,255];
+ const A=[290,360],B=[640,250];
  const theta=angle(A,B);
  const d0=lerp(A,B,-0.25),d1=lerp(A,B,1.25);
  const rLen=dist(d0,d1)+20,rEnd=polar(d0,rLen,theta);
  const nearO=[220,455],nearA=0.05;
  const checkItems=['Đường thẳng d đi qua chính xác cả hai điểm A và B.','Đường thẳng kéo dài về cả hai phía vượt qua A và B.','Có duy nhất một đường thẳng đi qua hai điểm phân biệt A và B.'];
  return {
-  id:'H6-02',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-02',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Dùng thước thẳng vẽ đường thẳng đi qua hai điểm',
   sidebarTitle:'Dùng thước thẳng vẽ đường thẳng đi qua hai điểm',
   subtitle:'Đề bài mẫu: Cho hai điểm phân biệt A, B. Vẽ đường thẳng d đi qua A và B',
@@ -89,11 +90,11 @@ export function createH602(){
 }
 
 export function createH603(){
- const d0=[190,355],d1=[770,355],A=[280,355],B=[470,355],C=[670,355],D=[490,210];
+ const d0=[190,360],d1=[770,360],A=[280,360],B=[470,360],C=[670,360],D=[490,210];
  const rLen=580,rEnd=polar(d0,rLen,0);
  const checkItems=['A, B, C cùng nằm trên đường thẳng d nên ba điểm A, B, C thẳng hàng.','D không nằm trên d nên ba điểm A, B, D không thẳng hàng.','Điểm B nằm giữa hai điểm A và C.'];
  return {
-  id:'H6-03',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-03',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ ba điểm thẳng hàng và không thẳng hàng',
   sidebarTitle:'Vẽ ba điểm thẳng hàng, không thẳng hàng',
   subtitle:'Đề bài mẫu: Vẽ A, B, C thẳng hàng trên đường thẳng d và điểm D sao cho A, B, D không thẳng hàng',
@@ -124,14 +125,14 @@ export function createH604(){
  const b0=[200,250],b1=[760,250];
  const vec=[a1[0]-a0[0],a1[1]-a0[1]];
  const foot=projectToLine(b0,a0,a1);
- const c0=[330,455],c1=[605,155];
+ const c0=[330,450],c1=[600,150];
  const I=lineIntersection(a0,a1,c0,c1);
  const J=lineIntersection(b0,b1,c0,c1);
  const rLen=560;
  const parallelCross=cross2([a1[0]-a0[0],a1[1]-a0[1]],[b1[0]-b0[0],b1[1]-b0[1]]);
  const checkItems=['Đường thẳng a và b song song nhau (a ∥ b, không có điểm chung).','Đường thẳng c cắt a tại I và cắt b tại J.','Nếu hai đường thẳng có từ hai điểm chung phân biệt trở lên thì chúng trùng nhau.'];
  return {
-  id:'H6-04',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-04',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hai đường thẳng cắt nhau, song song hoặc trùng nhau',
   sidebarTitle:'Vẽ hai đường thẳng cắt nhau, song song hoặc trùng nhau',
   subtitle:'Đề bài mẫu: Vẽ hai đường thẳng song song a ∥ b bằng ê-ke trượt và đường thẳng c cắt chúng tại I, J',
@@ -161,12 +162,12 @@ export function createH604(){
 }
 
 export function createH605(){
- const O=[240,365],theta=-Math.PI/9; // -20° hướng lên phải
+ const O=[240,360],theta=-Math.PI/9; // -20° hướng lên phải
  const xEnd=polar(O,450,theta),A=polar(O,275,theta);
  const rLen=470,rEnd=polar(O,rLen,theta);
  const checkItems=['Tia Ox có gốc là điểm O và kéo dài mãi về phía x.','Không vẽ vượt ngược ra phía sau gốc O.','Điểm A nằm trên tia Ox nên tia OA trùng với tia Ox.'];
  return {
-  id:'H6-05',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-05',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ tia có gốc và hướng cho trước',
   sidebarTitle:'Vẽ tia có gốc và hướng cho trước',
   subtitle:'Đề bài mẫu: Vẽ tia Ox gốc O hướng sang phải chếch lên trên, lấy điểm A thuộc tia Ox',
@@ -196,7 +197,7 @@ export function createH606(){
  const rLen=580;
  const checkItems=['Tia Ox và tia Oy chung gốc O và tạo thành đường thẳng xy → hai tia đối nhau.','Điểm A thuộc tia Ox → tia Ox và tia OA là hai tia trùng nhau.','Điểm B thuộc tia Oy → tia Oy và tia OB là hai tia trùng nhau.'];
  return {
-  id:'H6-06',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-06',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hai tia đối nhau và hai tia trùng nhau',
   sidebarTitle:'Vẽ hai tia đối nhau, hai tia trùng nhau',
   subtitle:'Đề bài mẫu: Vẽ hai tia đối nhau Ox, Oy; lấy A ∈ Ox, B ∈ Oy để nhận biết hai tia trùng nhau',
@@ -223,11 +224,11 @@ export function createH606(){
 }
 
 export function createH607(){
- const O=[210,335],M=segmentEndpoint(O,4,0),N=segmentEndpoint(O,8,0),xEnd=polar(O,520,0);
+ const O=[210,340],M=segmentEndpoint(O,4,0),N=segmentEndpoint(O,8,0),xEnd=polar(O,520,0);
  const rLen=530,rEnd=polar(O,rLen,0);
  const checkItems=['M và N cùng thuộc tia Ox.','OM = 4 cm < ON = 8 cm nên điểm M nằm giữa hai điểm O và N.','Ba điểm O, M, N thẳng hàng theo thứ tự O – M – N.'];
  return {
-  id:'H6-07',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-07',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Biểu diễn điểm nằm giữa hai điểm và điểm trên tia',
   sidebarTitle:'Biểu diễn điểm nằm giữa hai điểm, điểm trên tia',
   subtitle:'Đề bài mẫu: Trên tia Ox lấy M (OM = 4 cm) và N (ON = 8 cm), xác định điểm nằm giữa',
@@ -254,12 +255,12 @@ export function createH607(){
 }
 
 export function createH608(){
- const A=[285,370],B=[645,250];
+ const A=[290,370],B=[650,250];
  const theta=angle(A,B),len=dist(A,B),rLen=Math.max(400,len+40),rEnd=polar(A,rLen,theta);
  const nearO=[250,455],nearA=0.05;
  const checkItems=['Đoạn thẳng AB gồm hai đầu mút A, B và tất cả các điểm nằm giữa A và B.','Nét vẽ bắt đầu đúng tại A và dừng chính xác tại B, không kéo vượt quá hai đầu mút.','Hai đầu mút được đặt tên rõ ràng bằng chữ in hoa A, B.'];
  return {
-  id:'H6-08',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-08',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ đoạn thẳng nối hai điểm, đặt tên hai đầu mút',
   sidebarTitle:'Vẽ đoạn thẳng nối hai điểm, đặt tên hai đầu mút',
   subtitle:'Đề bài mẫu: Cho hai điểm A, B. Dùng thước thẳng vẽ đoạn thẳng AB',
@@ -285,13 +286,13 @@ export function createH608(){
 }
 
 export function createH609(){
- const A=[275,320],B=segmentEndpoint(A,7,0);
+ const A=[280,320],B=segmentEndpoint(A,7,0);
  const rLen=450,rEnd=polar(A,rLen,0);
  const nearO=[245,425],nearA=0.1;
  const proof=verifySegmentLength({A,B,lengthCm:7,angleRad:0});
  const checkItems=['Vạch số 0 của thước đặt trùng chính xác đầu mút A.','Mép thước nằm dọc theo đoạn thẳng AB, không bị lệch.','Đầu mút B trùng vạch số 7 nên độ dài đoạn AB = 7 cm.'];
  return {
-  id:'H6-09',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-09',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Dùng thước đo độ dài đoạn thẳng',
   sidebarTitle:'Dùng thước đo độ dài đoạn thẳng',
   subtitle:'Đề bài mẫu: Dùng thước chia vạch cm đo độ dài đoạn thẳng AB cho trước (AB = 7 cm)',
@@ -322,7 +323,7 @@ export function createH611(){
  const proof=verifySegmentLength({A:O,B:M,lengthCm:5,angleRad:0});
  const checkItems=['Điểm M nằm trên tia Ox.','Đoạn thẳng OM có độ dài đúng bằng 5 cm (250 đơn vị SVG quy ước).','Trên tia Ox chỉ có duy nhất một điểm M cách O đúng 5 cm.'];
  return {
-  id:'H6-11',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-11',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Lấy điểm trên tia cách gốc một khoảng cho trước',
   sidebarTitle:'Lấy điểm trên tia cách gốc một khoảng cho trước',
   subtitle:'Đề bài mẫu: Trên tia Ox, lấy điểm M sao cho OM = 5 cm',
@@ -353,7 +354,7 @@ export function createH612(){
  const proofAB=verifySegmentLength({A,B,lengthCm:3}),proofBC=verifySegmentLength({A:B,B:C,lengthCm:5}),proofAC=verifySegmentLength({A,B:C,lengthCm:8});
  const checkItems=['B nằm giữa A và C trên tia Ax.','Cộng độ dài: AC = AB + BC = 3 + 5 = 8 cm.','Trừ độ dài: BC = AC − AB = 8 − 3 = 5 cm.'];
  return {
-  id:'H6-12',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-12',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hai đoạn thẳng liên tiếp minh họa cộng, trừ độ dài',
   sidebarTitle:'Vẽ hai đoạn thẳng liên tiếp để minh họa cộng, trừ độ dài',
   subtitle:'Đề bài mẫu: Vẽ AB = 3 cm và BC = 5 cm liên tiếp trên tia Ax ⇒ AC = 8 cm',
@@ -381,33 +382,39 @@ export function createH612(){
 }
 
 export function createH613(){
- const A=[250,320],B=segmentEndpoint(A,8,0),M=lerp(A,B,.5);
+ const A=[250,320],B=segmentEndpoint(A,8,0);
  const rLen=450,rEnd=polar(A,rLen,0);
- const proof=verifySegmentLength({A,B,lengthCm:8});
- const checkItems=['A, M, B thẳng hàng và M nằm giữa A, B.','AM = MB = 4 cm (= AB / 2).','Hai ký hiệu gạch bằng nhau đặt thống nhất trên AM và MB.'];
+ const segProof=verifySegmentLength({A,B,lengthCm:8});
+ const mid=constructMidpointWithCompass({
+  A,B,nameA:'A',nameB:'B',midName:'M',pName:'P',qName:'Q',
+  radiusFactor:0.62,mode:'full',keepBisectorLine:false,
+  markTicks:true,tickCount:1,markRightAngle:true,includeConclusion:false
+ });
+ const {M,P,Q,r}=mid;
+ const checkItems=[
+  'Hai cung tâm A và B cùng bán kính r > AB/2 cắt nhau tại hai điểm phân biệt P và Q.',
+  'Đường trung trực PQ đi qua P, Q, vuông góc với AB và cắt AB tại trung điểm M.',
+  'A, M, B thẳng hàng và AM = MB = 4 cm (= AB / 2).'
+ ];
  return {
-  id:'H6-13',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
-  title:'Xác định và đánh dấu trung điểm của đoạn thẳng',
-  sidebarTitle:'Dùng thước đo để xác định và đánh dấu trung điểm đoạn thẳng',
-  subtitle:'Đề bài mẫu: Vẽ đoạn thẳng AB dài 8 cm, đo và đánh dấu trung điểm M của AB',
-  problem:'Vẽ đoạn thẳng AB dài 8 cm. Dùng thước đo để xác định và đánh dấu trung điểm M của đoạn thẳng AB.',
-  tools:['Thước thẳng','Bút chì'],source:SOURCE_B35,sourceNote:NOTE_V4,
+  id:'H6-13',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  title:'Dựng và đánh dấu trung điểm của đoạn thẳng bằng thước thẳng và compa',
+  sidebarTitle:'Dựng và đánh dấu trung điểm đoạn thẳng bằng thước và compa',
+  subtitle:'Đề bài mẫu: Vẽ đoạn thẳng AB dài 8 cm rồi dựng trung điểm M bằng compa và thước thẳng',
+  problem:'Vẽ đoạn thẳng AB dài 8 cm. Dùng thước thẳng và compa dựng đường trung trực cắt AB tại trung điểm M.',
+  tools:['Thước thẳng','Compa','Bút chì'],source:SOURCE_B35,sourceNote:NOTE_V4,
   check:checkItems.join(' '),checkItems,
-  geometry:{A,B,M,lengthCm:8},
-  proof:{...proof,AM:dist(A,M)/SVG_UNITS_PER_CM,MB:dist(M,B)/SVG_UNITS_PER_CM,midpoint:Math.abs(dist(A,M)-dist(M,B))<1e-6},
-  measure:{AB:dist(A,B)/SVG_UNITS_PER_CM,AM:dist(A,M)/SVG_UNITS_PER_CM,MB:dist(M,B)/SVG_UNITS_PER_CM},
+  geometry:{A,B,M,P,Q,r,lengthCm:8},
+  proof:{...segProof,...mid.validation,AM:dist(A,M)/SVG_UNITS_PER_CM,MB:dist(M,B)/SVG_UNITS_PER_CM,midpoint:mid.validation.verified,verified:segProof.verified&&mid.validation.verified},
+  measure:{AB:dist(A,B)/SVG_UNITS_PER_CM,AM:dist(A,M)/SVG_UNITS_PER_CM,MB:dist(M,B)/SVG_UNITS_PER_CM,r},
   steps:[
-   step('Chấm điểm A','Em chấm điểm A nhỏ gọn ở bên trái trang giấy.','Chấm nhỏ, rõ ràng để đo chính xác.',{type:'point',p:A,name:'A',dx:-14,dy:-6,smoothTouch:true},'pencil',900),
-   step('Đặt vạch 0 tại A','Em đặt thước nằm ngang, vạch số 0 trùng đúng điểm A.','Không dùng mép ngoài thước thay cho vạch 0.',{type:'rulerPlace',fromOrigin:[160,545],fromAngle:.12,a:A,b:rEnd,length:rLen,markHighlights:[{cm:0,label:'0'}],badge:'Vạch 0 trùng A',focusPoints:[A]},'ruler',1200,{kind:'ruler',a:A,b:rEnd}),
-   step('Xác định vạch 8 cm và chấm B','Em tìm vạch số 8 cm trên thước rồi chấm điểm B.','Giữ thước đứng yên khi đánh dấu B.',{type:'point',p:B,name:'B',dx:14,dy:-6,smoothTouch:true,restingTool:{kind:'ruler',a:A,b:rEnd,markHighlights:[{cm:0,label:'0'},{cm:8,label:'8 cm'}]}},'pencil',1000,{kind:'ruler',a:A,b:rEnd}),
-   step('Kẻ đoạn thẳng AB','Em giữ thước và kéo đầu chì từ A đến đúng B.','Dừng bút đúng tại B, không kéo vượt quá đầu mút.',{type:'line',a:A,b:B,rulerSpan:[A,rEnd],result:true},'ruler',1550,{kind:'ruler',a:A,b:rEnd}),
-   step('Đo độ dài đoạn AB','Quan sát trên thước: vạch 0 tại A và vạch 8 cm tại B, vậy AB = 8 cm.','Luôn bắt đầu đo từ vạch số 0.',{type:'rulerMarkFocus',a:A,b:rEnd,sweepFromCm:0,sweepToCm:8,marks:[{cm:0,label:'0'},{cm:8,label:'8 cm'}],badge:'AB = 8 cm',focusPoints:[A,B]},'ruler',1350,{kind:'ruler',a:A,b:rEnd,markHighlights:[{cm:0,label:'0'},{cm:8,label:'8 cm'}]}),
-   step('Tính nửa độ dài AB','Lấy 8 chia 2 được 4 cm. Trung điểm M phải nằm tại vạch 4 cm tính từ A.','Trung điểm phải cách đều hai đầu mút A và B.',{type:'rulerMarkFocus',a:A,b:rEnd,sweepFromCm:0,sweepToCm:4,marks:[{cm:0,label:'0'},{cm:4,label:'4 cm'},{cm:8,label:'8 cm'}],guidePoint:M,badge:'AB / 2 = 4 cm',focusPoints:[M]},'ruler',1400,{kind:'ruler',a:A,b:rEnd,markHighlights:[{cm:4,label:'4 cm'}],guidePoint:M}),
-   step('Đánh dấu trung điểm M','Tại đúng vạch 4 cm trên đoạn AB, em chấm điểm M.','M phải nằm ngay trên đoạn thẳng AB, không lệch lên hay xuống.',{type:'point',p:M,name:'M',dx:0,dy:-8,smoothTouch:true,restingTool:{kind:'ruler',a:A,b:rEnd,markHighlights:[{cm:4,label:'4 cm'}]}},'pencil',1000,{kind:'ruler',a:A,b:rEnd}),
-   step('Cất thước thẳng','Em nhấc thước ra khỏi hình để đánh dấu hai đoạn bằng nhau.','Giữ rõ ba điểm A, M, B.',{type:'rulerLift',a:A,b:rEnd,toOrigin:[160,555],toAngle:.14,focusPoints:[]},'ruler',1050,null),
-   step('Đánh dấu đoạn AM','Em gạch một nét nhỏ ở chính giữa đoạn AM.','Ký hiệu gạch cần gọn và nằm giữa A, M.',{type:'ticks',a:A,b:M,count:1},'pencil',900),
-   step('Đánh dấu đoạn MB','Em gạch một nét giống hệt như vậy ở chính giữa đoạn MB.','Hai đoạn bằng nhau phải dùng cùng một kiểu ký hiệu gạch.',{type:'ticks',a:M,b:B,count:1},'pencil',900),
-   step('Hoàn thành','Em đã xác định được trung điểm M của đoạn thẳng AB với AM = MB = 4 cm.','Trung điểm M thỏa mãn đồng thời hai điều kiện: nằm giữa A, B và AM = MB.',{type:'finishSummary',vertex:M,dimensionCallouts:[{a:A,b:M,text:'AM = 4 cm',offsetY:-42},{a:M,b:B,text:'MB = 4 cm',offsetY:-42}],items:['M nằm giữa A và B','AM = MB = 4 cm','AB = 8 cm','M là trung điểm của đoạn thẳng AB']},'none',1250)
+   step('Chấm điểm A','Em chấm điểm A nhỏ gọn tại giao điểm ô vở bên trái.','Chấm nhỏ, rõ ràng để dựng chính xác.',{type:'point',p:A,name:'A',dx:-14,dy:-6,smoothTouch:true},'pencil',900),
+   step('Đặt vạch 0 tại A','Em đặt thước nằm ngang, vạch số 0 trùng đúng điểm A.','Không dùng mép ngoài thước thay cho vạch 0.',{type:'rulerPlace',fromOrigin:[160,545],fromAngle:.12,a:A,b:rEnd,length:rLen,markHighlights:[{cm:0,label:'0'}],badge:'Vạch 0 trùng A',focusPoints:[A]},'ruler',1100,{kind:'ruler',a:A,b:rEnd}),
+   step('Xác định vạch 8 cm và chấm B','Em tìm vạch số 8 cm trên thước rồi chấm điểm B.','Giữ thước đứng yên khi đánh dấu B.',{type:'point',p:B,name:'B',dx:14,dy:-6,smoothTouch:true,restingTool:{kind:'ruler',a:A,b:rEnd,markHighlights:[{cm:0,label:'0'},{cm:8,label:'8 cm'}]}},'pencil',950,{kind:'ruler',a:A,b:rEnd}),
+   step('Kẻ đoạn thẳng AB','Em giữ thước và kéo đầu chì từ A đến đúng B.','Dừng bút đúng tại B, không kéo vượt quá đầu mút.',{type:'line',a:A,b:B,rulerSpan:[A,rEnd],result:true},'ruler',1400,{kind:'ruler',a:A,b:rEnd}),
+   step('Cất thước thẳng','Em nhấc thước ra để chuẩn bị dựng trung điểm M bằng compa.','Không đo chia đôi bằng thước vạch; ta sẽ dựng bằng compa.',{type:'rulerLift',a:A,b:rEnd,toOrigin:[160,555],toAngle:.14,focusPoints:[]},'ruler',950,null),
+   ...mid.steps,
+   step('Hoàn thành','Vì M nằm trên AB và AM = MB = 4 cm nên M là trung điểm của đoạn thẳng AB.','Bật nút Nét phụ nếu muốn quan sát lại các cung compa và đường trung trực PQ.',{type:'finishSummary',vertex:M,dimensionCallouts:[{a:A,b:M,text:'AM = 4 cm',offsetY:-42},{a:M,b:B,text:'MB = 4 cm',offsetY:-42}],items:['M ∈ AB, PQ ⊥ AB','AM = MB = 4 cm','Dựng bằng compa & thước','M là trung điểm của đoạn thẳng AB']},'none',1250)
   ]
  };
 }
@@ -417,7 +424,7 @@ export function createH614(){
  const rLen=400,rEndP=polar(P,rLen,0),rEndI=polar(I,250,0);
  const checkItems=['Đo trực tiếp cho PI = 3 cm và IQ = 3 cm.','Điểm I nằm giữa P và Q, cách đều hai đầu mút (PI = IQ).','Hai nửa đoạn thẳng bằng nhau được đánh dấu bằng hai gạch ký hiệu giống nhau.'];
  return {
-  id:'H6-14',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-14',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Kiểm tra và đánh dấu hai nửa đoạn thẳng bằng nhau',
   sidebarTitle:'Kiểm tra và đánh dấu hai nửa đoạn thẳng bằng nhau',
   subtitle:'Đề bài mẫu: Đo kiểm tra PI = IQ = 3 cm trên đoạn PQ = 6 cm và đánh dấu ký hiệu bằng nhau',

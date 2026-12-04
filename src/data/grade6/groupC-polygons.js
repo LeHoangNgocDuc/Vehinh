@@ -20,7 +20,7 @@ const SOURCE_B19='SGK Toán 6 – Kết nối tri thức với cuộc sống –
 const NOTE_V4='Kịch bản chia nhỏ từng thao tác là đề xuất sư phạm bổ trợ theo hướng dẫn thực hành SGK, không phải phần trích nguyên văn.';
 
 export function createH620(){
- const A=[355,420],sideCm=5,B=segmentEndpoint(A,sideCm,0);
+ const A=[350,420],sideCm=5,B=segmentEndpoint(A,sideCm,0);
  const rayA=polar(A,320,-Math.PI/3),rayB=polar(B,320,-2*Math.PI/3);
  const C=lineIntersection(A,rayA,B,rayB);
  const rLen=350,rAB=polar(A,rLen,0);
@@ -30,7 +30,7 @@ export function createH620(){
  const ok=Math.abs(dAB-dBC)<1e-5&&Math.abs(dAB-dCA)<1e-5&&Math.abs(angA-60)<1e-5&&Math.abs(angB-60)<1e-5;
  const checkItems=['Ba cạnh bằng nhau: AB = BC = CA = 5 cm.','Ba góc bằng nhau và đều bằng 60°.','Tam giác ABC là tam giác đều cạnh 5 cm.'];
  return {
-  id:'H6-20',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-20',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ tam giác đều biết độ dài cạnh bằng thước và thước đo góc',
   sidebarTitle:'Vẽ tam giác đều biết độ dài cạnh bằng thước và ê-ke/thước đo góc',
   subtitle:'Đề bài mẫu: Vẽ tam giác đều ABC có độ dài cạnh bằng 5 cm',
@@ -61,13 +61,13 @@ export function createH620(){
 }
 
 export function createH621(){
- const A=[380,415],sideCm=4,B=segmentEndpoint(A,sideCm,0);
+ const A=[380,410],sideCm=4,B=segmentEndpoint(A,sideCm,0);
  const C=[B[0],B[1]-sideCm*SVG_UNITS_PER_CM],D=[A[0],A[1]-sideCm*SVG_UNITS_PER_CM];
  const rAB=polar(A,300,0),rAD=polar(A,260,-Math.PI/2),rBC=polar(B,260,-Math.PI/2),rDC=polar(D,280,0);
  const ok=Math.abs(dist(A,B)-200)<1e-6&&Math.abs(dist(B,C)-200)<1e-6&&Math.abs(dist(C,D)-200)<1e-6&&Math.abs(dist(D,A)-200)<1e-6;
  const checkItems=['Bốn cạnh bằng nhau: AB = BC = CD = DA = 4 cm.','Bốn góc tại A, B, C, D đều là góc vuông 90°.','Hai cạnh đối song song nhau (AB ∥ CD, AD ∥ BC).'];
  return {
-  id:'H6-21',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-21',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hình vuông biết độ dài cạnh bằng thước và ê-ke',
   sidebarTitle:'Vẽ hình vuông biết độ dài cạnh bằng thước và ê-ke',
   subtitle:'Đề bài mẫu: Vẽ hình vuông ABCD có cạnh bằng 4 cm bằng thước thẳng và ê-ke',
@@ -97,7 +97,7 @@ export function createH621(){
 }
 
 export function createH622(){
- const O=[480,295],sideCm=3,r=sideCm*SVG_UNITS_PER_CM;
+ const O=[480,300],sideCm=3,r=sideCm*SVG_UNITS_PER_CM;
  const verts=regularPolygonVertices(O,r,6,0);
  const [A,B,C,D,E,F]=verts;
  const names=['A','B','C','D','E','F'];
@@ -106,7 +106,7 @@ export function createH622(){
  const ok=sides.every(s=>Math.abs(s-r)<1e-6);
  const checkItems=['Lục giác đều ABCDEF ghép từ 6 tam giác đều chung đỉnh O cạnh 3 cm.','Sáu cạnh bằng nhau: AB = BC = CD = DE = EF = FA = 3 cm.','Sáu góc ở các đỉnh đều bằng 120°, các đường chéo chính cắt nhau tại O.'];
  return {
-  id:'H6-22',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-22',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Tạo và vẽ hình lục giác đều từ 6 tam giác đều',
   sidebarTitle:'Tạo/vẽ hình lục giác đều từ các tam giác đều',
   subtitle:'Đề bài mẫu: Ghép 6 tam giác đều cạnh 3 cm chung đỉnh O để tạo hình lục giác đều ABCDEF',
@@ -142,13 +142,13 @@ export function createH622(){
 }
 
 export function createH623(){
- const A=[330,415],lenCm=6,widCm=4;
+ const A=[330,410],lenCm=6,widCm=4;
  const B=segmentEndpoint(A,lenCm,0),C=[B[0],B[1]-widCm*SVG_UNITS_PER_CM],D=[A[0],A[1]-widCm*SVG_UNITS_PER_CM];
  const rAB=polar(A,360,0),rDC=polar(D,360,0);
  const ok=Math.abs(dist(A,B)-300)<1e-6&&Math.abs(dist(A,D)-200)<1e-6&&Math.abs(dist(C,D)-300)<1e-6&&Math.abs(dist(B,C)-200)<1e-6;
  const checkItems=['Hai chiều dài bằng nhau: AB = CD = 6 cm.','Hai chiều rộng bằng nhau: AD = BC = 4 cm.','Bốn góc tại A, B, C, D đều là góc vuông 90°.'];
  return {
-  id:'H6-23',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-23',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hình chữ nhật biết chiều dài và chiều rộng',
   sidebarTitle:'Vẽ hình chữ nhật biết chiều dài và chiều rộng',
   subtitle:'Đề bài mẫu: Vẽ hình chữ nhật ABCD có chiều dài AB = 6 cm, chiều rộng AD = 4 cm',
@@ -179,14 +179,14 @@ export function createH623(){
 
 export function createH624(){
  // Hình thoi qua hai đường chéo vuông góc cắt nhau tại trung điểm O (nếp gấp vuông góc SGK)
- const O=[480,305];
- const A=[330,305],C=[630,305]; // AC = 6 cm
- const B=[480,205],D=[480,405]; // BD = 4 cm
+ const O=[480,300];
+ const A=[330,300],C=[630,300]; // AC = 6 cm
+ const B=[480,200],D=[480,400]; // BD = 4 cm
  const s1=dist(A,B),s2=dist(B,C),s3=dist(C,D),s4=dist(D,A);
  const ok=Math.abs(s1-s2)<1e-6&&Math.abs(s2-s3)<1e-6&&Math.abs(s3-s4)<1e-6;
  const checkItems=['Hai đường chéo AC (6 cm) và BD (4 cm) vuông góc nhau tại trung điểm O.','Bốn cạnh hình thoi bằng nhau: AB = BC = CD = DA.','Hai đường chéo đồng thời là hai trục đối xứng (nếp gấp) của hình thoi.'];
  return {
-  id:'H6-24',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-24',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hình thoi qua hai nếp gấp vuông góc, đo và nối đỉnh',
   sidebarTitle:'Vẽ hình thoi qua thao tác gấp giấy, đo và nối đỉnh',
   subtitle:'Đề bài mẫu: Vẽ hai nếp gấp vuông góc cắt nhau tại O, đo OA = OC = 3 cm, OB = OD = 2 cm rồi nối đỉnh',
@@ -198,7 +198,7 @@ export function createH624(){
   measure:{AC:6,BD:4,sideCm:s1/SVG_UNITS_PER_CM},
   steps:[
    step('Chấm tâm giao điểm O','Em chấm điểm O ở giữa bảng vẽ làm giao điểm hai nếp gấp vuông góc.','Tâm O là trung điểm của cả hai đường chéo.',{type:'point',p:O,name:'O',dx:16,dy:36,smoothTouch:true},'pencil',900),
-   step('Kẻ nếp gấp ngang qua O','Em đặt thước nằm ngang qua O và kẻ đường phụ biểu diễn nếp gấp thứ nhất.','Đường chéo ngang AC dài 6 cm (mỗi bên 3 cm).',{type:'line',a:[290,305],b:[670,305],aux:true,rulerSpan:[A,C]},'ruler',1200),
+   step('Kẻ nếp gấp ngang qua O','Em đặt thước nằm ngang qua O và kẻ đường phụ biểu diễn nếp gấp thứ nhất.','Đường chéo ngang AC dài 6 cm (mỗi bên 3 cm).',{type:'line',a:[290,300],b:[670,300],aux:true,rulerSpan:[A,C]},'ruler',1200),
    step('Đo và chấm A, C cách O đúng 3 cm','Từ O đo sang trái 3 cm chấm A và sang phải 3 cm chấm C.','Đảm bảo OA = OC = 3 cm.',{type:'point',p:A,name:'A',dx:-20,dy:6,smoothTouch:true},'pencil',900),
    step('Đánh dấu đỉnh C','Em chấm đỉnh C cách O đúng 3 cm về bên phải.','Khi gấp đôi theo đường dọc, C trùng khít với A.',{type:'point',p:C,name:'C',dx:20,dy:6,smoothTouch:true},'pencil',900),
    step('Dùng ê-ke kẻ nếp gấp thẳng đứng vuông góc tại O','Em đặt ê-ke vuông góc tại O và kẻ đường phụ biểu diễn nếp gấp thứ hai.','Hai nếp gấp bắt buộc vuông góc với nhau tại O.',{type:'line',a:[480,170],b:[480,440],aux:true,withSetSquare:true,along:[150,0]},'setsquare',1300),
@@ -216,7 +216,7 @@ export function createH624(){
 }
 
 export function createH625(){
- const A=[305,410],lenCm=5,sideCm=3,B=segmentEndpoint(A,lenCm,0);
+ const A=[300,410],lenCm=5,sideCm=3,B=segmentEndpoint(A,lenCm,0);
  const D=segmentEndpoint(A,sideCm,-Math.PI/3); // nghiêng 60°
  const C=[B[0]+(D[0]-A[0]),B[1]+(D[1]-A[1])];
  const vecAB=[B[0]-A[0],B[1]-A[1]];
@@ -226,7 +226,7 @@ export function createH625(){
  const ok=Math.abs(par1)<1e-5&&Math.abs(par2)<1e-5&&Math.abs(dist(A,B)-dist(D,C))<1e-6&&Math.abs(dist(A,D)-dist(B,C))<1e-6;
  const checkItems=['Hai cặp cạnh đối song song: AB ∥ DC và AD ∥ BC.','Hai cặp cạnh đối bằng nhau: AB = DC = 5 cm, AD = BC = 3 cm.','Hình bình hành ABCD có các góc đối bằng nhau.'];
  return {
-  id:'H6-25',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-25',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hình bình hành theo hai cạnh và hướng các cạnh song song',
   sidebarTitle:'Vẽ hình bình hành theo hai cạnh và hướng các cạnh song song',
   subtitle:'Đề bài mẫu: Vẽ hình bình hành ABCD biết AB = 5 cm, AD = 3 cm và góc A = 60°',
@@ -256,15 +256,15 @@ export function createH625(){
 
 export function createH626(){
  // Hình thang cân từ hình chữ nhật PQRS (6 cm x 3 cm), thu đều 1 cm ở hai đầu đáy trên -> đáy nhỏ 4 cm
- const A=[330,405],B=[630,405]; // đáy lớn 6 cm (trùng cạnh dưới hình chữ nhật)
- const S=[330,255],R=[630,255]; // hai đỉnh trên của hình chữ nhật khung
- const D=[380,255],C=[580,255]; // đáy nhỏ 4 cm (thu vào 1 cm mỗi bên)
+ const A=[330,400],B=[630,400]; // đáy lớn 6 cm (trùng cạnh dưới hình chữ nhật)
+ const S=[330,250],R=[630,250]; // hai đỉnh trên của hình chữ nhật khung
+ const D=[380,250],C=[580,250]; // đáy nhỏ 4 cm (thu vào 1 cm mỗi bên)
  const leg1=dist(A,D),leg2=dist(B,C);
  const angA=angleBetweenRaysDeg(A,B,D),angB=angleBetweenRaysDeg(B,A,C);
  const ok=Math.abs(leg1-leg2)<1e-6&&Math.abs(angA-angB)<1e-5&&Math.abs(A[1]-B[1])<1e-6&&Math.abs(D[1]-C[1])<1e-6;
  const checkItems=['Hai đáy song song: AB ∥ DC (đáy lớn AB = 6 cm, đáy nhỏ DC = 4 cm).','Hai cạnh bên bằng nhau: AD = BC.','Hai góc kề đáy bằng nhau: ∠DAB = ∠CBA.'];
  return {
-  id:'H6-26',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-26',grade:6,chapter:'Chương IV · Một số hình phẳng trong thực tiễn',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ hình thang cân từ hình chữ nhật theo hướng dẫn thực hành',
   sidebarTitle:'Vẽ hình thang cân từ hình chữ nhật theo hướng dẫn thực hành',
   subtitle:'Đề bài mẫu: Từ khung hình chữ nhật 6 cm × 3 cm, thu đều 1 cm hai góc trên để tạo hình thang cân ABCD',

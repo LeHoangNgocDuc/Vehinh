@@ -731,7 +731,6 @@ function toolVisual(a,raw,m,u,lesson){
   }
   return resting+pencil(lerp(a.a,a.b,.5),-45,.7,'g');
  }
- if(a.type==='check'&&lesson.id==='H7-03')return protractor([310,405],30,'g',.92,0,1);
  return resting;
 }
 

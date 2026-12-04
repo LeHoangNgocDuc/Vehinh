@@ -21,7 +21,7 @@ export function createH632(){
  const ok=data.every(d=>d.value>0)&&yTicks.length===6;
  const checkItems=['Trục dọc chia vạch đều (0, 4, 8, 12, 16, 20), ghi rõ đơn vị "Số học sinh".','Bốn cột có chiều rộng bằng nhau và khoảng cách giữa các cột đều nhau.','Chiều cao mỗi cột khớp đúng số liệu (16, 12, 10, 8) và có số ghi trên đầu cột.'];
  return {
-  id:'H6-32',grade:6,chapter:'Chương IX · Dữ liệu và xác suất thực nghiệm',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-32',grade:6,chapter:'Chương IX · Dữ liệu và xác suất thực nghiệm',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ biểu đồ cột từ bảng số liệu',
   sidebarTitle:'Vẽ biểu đồ cột từ bảng số liệu',
   subtitle:'Đề bài mẫu: Vẽ biểu đồ cột biểu diễn môn thể thao yêu thích của lớp 6A (16; 12; 10; 8 học sinh)',
@@ -61,7 +61,7 @@ export function createH633(){
  const legend=[{label:'Lớp 6A',fill:fill1,stroke:stroke1},{label:'Lớp 6B',fill:fill2,stroke:stroke2}];
  const checkItems=['Hai cột trong cùng một môn (6A và 6B) vẽ sát nhau, dùng hai màu rõ ràng kèm chú giải.','Các cặp cột giữa 3 môn cách đều nhau và mọi cột đều có cùng chiều rộng.','Chiều cao 6 cột khớp đúng số liệu (8–6; 5–9; 7–6).'];
  return {
-  id:'H6-33',grade:6,chapter:'Chương IX · Dữ liệu và xác suất thực nghiệm',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-33',grade:6,chapter:'Chương IX · Dữ liệu và xác suất thực nghiệm',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ biểu đồ cột kép từ hai dãy số liệu',
   sidebarTitle:'Vẽ biểu đồ cột kép từ hai dãy số liệu',
   subtitle:'Đề bài mẫu: So sánh số huy chương của lớp 6A và lớp 6B ở 3 môn (Điền kinh, Bơi lội, Cờ vua)',

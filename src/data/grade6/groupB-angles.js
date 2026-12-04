@@ -16,12 +16,12 @@ const NOTE_V4='Kịch bản chia nhỏ từng thao tác là đề xuất sư ph�
 export function createH615(){
  const O=[300,410],deg=55,rad=-deg*Math.PI/180,rLen=390;
  const xEnd=polar(O,360,0),yEnd=polar(O,340,rad);
- const A=polar(O,275,0),B=polar(O,260,rad);
+ const A=polar(O,280,0),B=polar(O,260,rad);
  const rOx=polar(O,rLen,0),rOy=polar(O,rLen,rad);
  const measured=angleBetweenRaysDeg(O,xEnd,yEnd);
  const checkItems=['Góc xOy gồm hai tia chung gốc Ox và Oy.','Đỉnh của góc là O, hai cạnh của góc là tia Ox và tia Oy.','Khi viết tên góc ∠xOy hoặc ∠AOB, chữ chỉ đỉnh O luôn đặt ở giữa.'];
  return {
-  id:'H6-15',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-15',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ góc tạo bởi hai tia chung gốc và đặt tên góc',
   sidebarTitle:'Vẽ góc tạo bởi hai tia chung gốc; đặt tên góc',
   subtitle:'Đề bài mẫu: Vẽ góc xOy tạo bởi hai tia chung gốc Ox, Oy và ký hiệu tên góc ∠xOy (∠AOB)',
@@ -48,12 +48,12 @@ export function createH615(){
 }
 
 export function createH616(){
- const O=[320,415],deg=50,rad=-deg*Math.PI/180;
+ const O=[320,410],deg=50,rad=-deg*Math.PI/180;
  const xEnd=polar(O,365,0),yEnd=polar(O,340,rad);
  const measured=angleBetweenRaysDeg(O,xEnd,yEnd);
  const checkItems=['Tâm thước đo góc đặt trùng khít đỉnh O.','Vạch 0° của thang đo ngoài trùng với tia Ox.','Tia Oy đi qua vạch 50° nên ∠xOy = 50°.'];
  return {
-  id:'H6-16',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-16',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Dùng thước đo góc đo số đo góc có sẵn',
   sidebarTitle:'Dùng thước đo góc đo số đo góc có sẵn',
   subtitle:'Đề bài mẫu: Đo số đo góc xOy cho trước bằng thước đo góc (∠xOy = 50°)',
@@ -79,14 +79,14 @@ export function createH616(){
 }
 
 export function createH617(){
- const O=[310,415],deg=65,rad=-deg*Math.PI/180,rLen=390;
+ const O=[310,410],deg=65,rad=-deg*Math.PI/180,rLen=390;
  const xEnd=polar(O,365,0),yEnd=polar(O,345,rad);
  const markPt=polar(O,215,rad);
  const rOx=polar(O,rLen,0),rOy=polar(O,rLen,rad);
  const measured=angleBetweenRaysDeg(O,xEnd,yEnd);
  const checkItems=['Tia Ox kẻ nằm ngang từ đỉnh O.','Điểm chuẩn M đánh dấu chính xác tại vạch 65° trên vành thước đo góc.','Tia Oy đi qua O và M tạo thành ∠xOy = 65°.'];
  return {
-  id:'H6-17',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-17',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ góc có số đo cho trước bằng thước đo góc',
   sidebarTitle:'Vẽ góc có số đo cho trước bằng thước đo góc',
   subtitle:'Đề bài mẫu: Vẽ góc xOy có số đo bằng 65° bằng thước thẳng và thước đo góc',
@@ -115,14 +115,14 @@ export function createH617(){
 
 export function createH618(){
  // 4 góc chuẩn trên lưới 2x2 sạch sẽ
- const O1=[165,245],a1=-45*Math.PI/180,x1=polar(O1,175,0),y1=polar(O1,165,a1);
- const O2=[575,245],a2=-Math.PI/2,x2=polar(O2,175,0),y2=polar(O2,155,a2);
- const O3=[280,455],a3=-125*Math.PI/180,x3=polar(O3,170,0),y3=polar(O3,155,a3);
- const O4=[695,455],a4=-Math.PI,x4=polar(O4,145,0),y4=polar(O4,145,a4);
+ const O1=[170,240],a1=-45*Math.PI/180,x1=polar(O1,175,0),y1=polar(O1,165,a1);
+ const O2=[580,240],a2=-Math.PI/2,x2=polar(O2,175,0),y2=polar(O2,155,a2);
+ const O3=[280,450],a3=-125*Math.PI/180,x3=polar(O3,170,0),y3=polar(O3,155,a3);
+ const O4=[700,450],a4=-Math.PI,x4=polar(O4,145,0),y4=polar(O4,145,a4);
  const d1=angleBetweenRaysDeg(O1,x1,y1),d2=angleBetweenRaysDeg(O2,x2,y2),d3=angleBetweenRaysDeg(O3,x3,y3),d4=angleBetweenRaysDeg(O4,x4,y4);
  const checkItems=['Góc nhọn: 0° < số đo < 90° (ví dụ 45°).','Góc vuông: số đo = 90° (ký hiệu ô vuông góc).','Góc tù: 90° < số đo < 180° (125°); Góc bẹt: số đo = 180° (hai tia đối nhau).'];
  return {
-  id:'H6-18',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-18',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ và nhận biết góc nhọn, góc vuông, góc tù và góc bẹt',
   sidebarTitle:'Vẽ và nhận biết góc nhọn, vuông, tù, bẹt',
   subtitle:'Đề bài mẫu: Vẽ và phân biệt bốn loại góc chuẩn: 45° (nhọn), 90° (vuông), 125° (tù), 180° (bẹt)',
@@ -154,15 +154,15 @@ export function createH618(){
 }
 
 export function createH619(){
- const O=[300,415],aY=-72*Math.PI/180,aZ=-34*Math.PI/180,rLen=390;
+ const O=[300,410],aY=-72*Math.PI/180,aZ=-34*Math.PI/180,rLen=390;
  const xEnd=polar(O,365,0),yEnd=polar(O,345,aY),zEnd=polar(O,360,aZ);
  const M=polar(O,225,-52*Math.PI/180); // điểm trong góc xOy
- const N=[215,245]; // điểm ngoài góc xOy
+ const N=[210,240]; // điểm ngoài góc xOy
  const insideM=isStrictlyInsideConvexAngle(M,O,xEnd,yEnd);
  const insideN=isStrictlyInsideConvexAngle(N,O,xEnd,yEnd);
  const checkItems=['Ba tia Ox, Oz, Oy chung gốc O tạo nên 3 góc chung đỉnh: ∠xOz, ∠zOy, ∠xOy.','Điểm M nằm hoàn toàn bên trong góc xOy.','Điểm N nằm bên ngoài góc xOy.'];
  return {
-  id:'H6-19',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-19',grade:6,chapter:'Chương VIII · Những hình hình học cơ bản',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ các góc chung đỉnh và xác định điểm nằm trong góc',
   sidebarTitle:'Vẽ các góc chung đỉnh và xác định các điểm nằm trong góc',
   subtitle:'Đề bài mẫu: Vẽ 3 tia chung gốc Ox, Oz, Oy; xác định điểm M trong góc và điểm N ngoài góc xOy',

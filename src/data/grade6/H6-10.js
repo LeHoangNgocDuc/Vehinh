@@ -77,6 +77,8 @@ export function createH610SegmentLesson({
   grade:6,
   chapter:'Chương VIII · Những hình hình học cơ bản',
   template:'v4',
+  lockGrid:true,
+  status:'testing',
   reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ đoạn thẳng có độ dài cho trước',
   sidebarTitle:'Vẽ đoạn thẳng có độ dài cho trước',

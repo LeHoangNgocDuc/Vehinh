@@ -425,7 +425,7 @@ function buildExportSvgDocument(){
  if(!lesson)return null;
  const fontScale=fontScaleOf($('fontSizeSelect')?.value||'normal');
  const body=renderGuidedScene(lesson,player.state,{grid,showAux,showTools:false,zoomScale:1,fontScale});
- const style='<style>.geo-label{font:italic bold 21px Georgia,serif;fill:#234b5a;stroke:#fff;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}</style>';
+ const style='<style>.point-name,.geo-label{font:italic bold 20.5px Georgia,serif;stroke-linejoin:round}</style>';
  return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">${style}${body}<text x="938" y="636" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" fill="#679b91">SMART HÌNH HỌC · Đ</text></svg>`;
 }
 
@@ -610,6 +610,11 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}
  else if(e.key==='ArrowLeft'){e.preventDefault();player.previous();}
  else if(e.code==='Space'){e.preventDefault();if(!player.state.paused&&(player.state.busy||player.state.auto||player.state.waitingForAudio))$('pause')?.click();else player.togglePlay();}
+});
+
+window.addEventListener?.('hashchange',()=>{
+ const nextId=decodeURIComponent((window.location?.hash||'').replace('#',''));
+ if(nextId&&nextId!==selected&&lessonLookup.has(nextId))choose(nextId);
 });
 
 syncZoomUI();

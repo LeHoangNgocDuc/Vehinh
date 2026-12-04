@@ -5,6 +5,9 @@ const NUMBER_WORDS={
  '6':'sáu','7':'bảy','8':'tám','9':'chín','10':'mười'
 };
 
+const SUBSCRIPT_DIGITS={'₀':' 0','₁':' 1','₂':' 2','₃':' 3','₄':' 4','₅':' 5','₆':' 6','₇':' 7','₈':' 8','₉':' 9'};
+const UPPER_WORDS_KEEP=new Set(['SGK','SVG','PNG','THCS','THPT','KNTT','GDPT','HTML','CSS','JSON','API','URL','DOM']);
+
 /**
  * Normalizes Vietnamese geometry expressions into natural spoken Vietnamese
  * without altering the displayed mathematical text.
@@ -13,15 +16,30 @@ export function formatMathForSpeech(rawText){
  if(!rawText)return '';
  let text=String(rawText).trim();
 
+ // Subscripts (d₁ -> d 1, a₂ -> a 2) & superscripts (² -> bình phương, ³ -> lập phương)
+ text=text.replace(/[₀₁₂₃₄₅₆₇₈₉]/g,ch=>SUBSCRIPT_DIGITS[ch]||ch);
+ text=text.replace(/²/g,' bình phương ');
+ text=text.replace(/³/g,' lập phương ');
+
  // Common fractions
  text=text.replace(/\b1\/2\b|½/g,'một phần hai');
+ text=text.replace(/\b1\/3\b|⅓/g,'một phần ba');
+ text=text.replace(/\b2\/3\b|⅔/g,'hai phần ba');
+
+ // Triangle notation: "ΔABC" / "△ABC" -> "tam giác A B C"
+ text=text.replace(/[Δ△]\s*([A-Z](?:['′]?[A-Z]){2})\b/g,(_,tri)=>`tam giác ${tri.replace(/['′]/g,' phẩy ').split('').join(' ')}`);
+ text=text.replace(/[Δ△]/g,' tam giác ');
 
  // Segment equality with unit: "AB = 6 cm" -> "Đoạn A B dài 6 xăng-ti-mét"
  text=text.replace(/\b([A-Z]{2})\s*=\s*(\d+(?:[.,]\d+)?)\s*cm\b/g,(_,seg,num)=>`đoạn ${seg.split('').join(' ')} dài ${num.replace(/[.,]/g,' phẩy ')} xăng-ti-mét`);
 
- // Angles: "góc ∠xOy" / "∠xOy" / "góc xOy" / "∠xOP" (avoid duplicate "góc góc")
- text=text.replace(/(?:\bgóc\s*)?∠\s*([A-Za-z]{3})/gi,(_,g)=>`góc ${g.split('').join(' ')}`);
- text=text.replace(/\bgóc\s+([A-Za-z]{3})\b/gi,(_,g)=>`góc ${g.split('').join(' ')}`);
+ // Angles: "góc ∠xOy" / "∠xOy" / "góc xOy" / "∠x'Oy'" (avoid duplicate "góc góc")
+ text=text.replace(/(?:\bgóc\s*)?∠\s*([A-Za-z]['′]?[A-Za-z]['′]?[A-Za-z]['′]?)/gi,(_,g)=>`góc ${g.replace(/([A-Za-z])(['′])?/g,(__,c,p)=>p?`${c} phẩy `:`${c} `).trim()}`);
+ text=text.replace(/\bgóc\s+([A-Za-z]['′]?[A-Za-z]['′]?[A-Za-z]['′]?)\b/g,(_,g)=>{
+  // Only expand 3-letter geometric angle names that contain uppercase vertex/points or ray patterns (xOy, xOP, POy, AOB...)
+  if(!/[A-Z]/.test(g))return `góc ${g}`;
+  return `góc ${g.replace(/([A-Za-z])(['′])?/g,(__,c,p)=>p?`${c} phẩy `:`${c} `).trim()}`;
+ });
 
  // Degrees & length units
  text=text.replace(/(\d+(?:[.,]\d+)?)\s*°/g,(_,n)=>`${n.replace(/[.,]/g,' phẩy ')} độ`);
@@ -31,23 +49,40 @@ export function formatMathForSpeech(rawText){
  // Single-digit "vạch 0" / "số 0" -> clearer Vietnamese pronunciation
  text=text.replace(/\b(vạch|số)\s+0\b/gi,(_,w)=>`${w} không`);
 
- // Geometric operators
+ // Geometric operators & separators
  text=text
   .replace(/∈/g,' thuộc ')
   .replace(/∉/g,' không thuộc ')
   .replace(/∥/g,' song song với ')
   .replace(/⊥/g,' vuông góc với ')
+  .replace(/∽/g,' đồng dạng với ')
+  .replace(/≈/g,' xấp xỉ ')
+  .replace(/∩/g,' giao với ')
   .replace(/≠/g,' khác ')
   .replace(/≤/g,' nhỏ hơn hoặc bằng ')
   .replace(/≥/g,' lớn hơn hoặc bằng ')
+  .replace(/×/g,' nhân ')
+  .replace(/\s*·\s*/g,', ')
   .replace(/=/g,' bằng ')
   .replace(/→/g,' đến ');
 
- // Two-letter geometric names: AB, CD, OM, ON, OP, PQ, Ox, Oy, Oz -> spaced letters
- text=text.replace(/\b(O[xyz]|[A-Z]{2})\b/g,m=>m.split('').join(' '));
+ // Primed points/rays: A'B'C', A'B', xx', yy', Ox', A'
+ text=text.replace(/\b([A-Za-z])['′]([A-Za-z])['′]([A-Za-z])['′]/g,'$1 phẩy $2 phẩy $3 phẩy');
+ text=text.replace(/\b([A-Za-z])['′]([A-Za-z])['′]/g,'$1 phẩy $2 phẩy');
+ text=text.replace(/\b(xx|yy|Ox|Oy|Oz)['′]/g,(_,r)=>`${r.split('').join(' ')} phẩy`);
+ text=text.replace(/\b([A-Z])['′]/g,'$1 phẩy');
 
- // Collapse whitespace
- return text.replace(/\s+/g,' ').trim();
+ // 3- and 4-letter uppercase polygon/point sequences (ABC, ABCD, MNP, MNPQ, AOB...) except acronyms
+ text=text.replace(/\b([A-Z]{3,4})\b/g,m=>UPPER_WORDS_KEEP.has(m)?m:m.split('').join(' '));
+
+ // Mixed-case 3-letter ray-angle tokens (xOy, yOx, xOP, POy, xOz, zOy)
+ text=text.replace(/\b([xyz]O[xyzA-Z]|[A-Z]O[xyz])\b/g,m=>m.split('').join(' '));
+
+ // Two-letter geometric names: AB, CD, OM, ON, OP, PQ, Ox, Oy, Oz -> spaced letters
+ text=text.replace(/\b(O[xyz]|[A-Z]{2})\b/g,m=>UPPER_WORDS_KEEP.has(m)?m:m.split('').join(' '));
+
+ // Collapse whitespace & tidy space before punctuation
+ return text.replace(/\s+([.,;:!?])/g,'$1').replace(/\s+/g,' ').trim();
 }
 
 export function numberToVietnameseWords(n){

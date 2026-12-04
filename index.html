@@ -10,7 +10,7 @@
 <div class="app" id="app">
  <header class="topbar">
   <div class="brand"><button id="menuToggle" class="iconbtn show-mobile" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Mở danh sách bài">☰</button><span class="brand-icon" aria-hidden="true">Đ</span><div><h1>Smart Hình Học <span class="light">Lớp 6–9</span></h1><p>Quan sát từng thao tác · Tự tin cầm thước, cầm compa</p></div></div>
-  <div class="head-actions"><span class="release">GIAO DIỆN HỌC TỪNG BƯỚC · V4.0</span><a class="old-link" href="/classic.html" title="Sử dụng lại đầy đủ tính năng Smart Hình Học V2.1">Bảng vẽ tự do V2.1 <span aria-hidden="true">↗</span></a></div>
+  <div class="head-actions"><span class="release">GIAO DIỆN GIÁO DỤC · V4.2</span><a class="old-link" href="/classic.html" title="Sử dụng lại đầy đủ tính năng Smart Hình Học V2.1">Bảng vẽ tự do V2.1 <span aria-hidden="true">↗</span></a></div>
  </header>
  <nav class="gradebar" id="gradeTabs" aria-label="Chọn lớp"><button type="button" data-grade="6" class="selected" aria-pressed="true">Lớp 6</button><button type="button" data-grade="7" aria-pressed="false">Lớp 7</button><button type="button" data-grade="8" aria-pressed="false">Lớp 8</button><button type="button" data-grade="9" aria-pressed="false">Lớp 9</button><span class="grade-info" id="gradeInfo">Chọn một chương để xem các bài</span></nav>
  <main class="main-layout">
@@ -83,9 +83,9 @@
      </details>
      <details class="step-menu" id="stepMenu"><summary>Danh sách các thao tác <span aria-hidden="true">▾</span></summary><ol id="stepJump"></ol></details>
      <div class="controls">
-      <div class="control-primary"><button type="button" id="prev" class="btn btn-outline">← Bước trước</button><button type="button" id="next" class="btn btn-primary">Bước tiếp theo →</button></div>
-      <div class="control-replay"><button type="button" id="replay" class="btn btn-soft btn-full">↻ Xem lại bước này</button></div>
-      <div class="control-secondary"><button type="button" id="play" class="btn btn-soft">▶ Tự động vẽ</button><button type="button" id="pause" class="btn btn-outline" disabled>⏸ Tạm dừng</button><button type="button" id="reset" class="btn btn-text">Dựng lại từ đầu</button></div>
+      <div class="control-primary"><button type="button" id="prev" class="btn btn-outline" title="Quay lại bước trước (Phím ←)">← Bước trước</button><button type="button" id="next" class="btn btn-primary" title="Thực hiện bước kế tiếp (Phím →)">Bước tiếp theo →</button></div>
+      <div class="control-replay"><button type="button" id="replay" class="btn btn-soft btn-full" title="Xem lại hoạt ảnh của bước hiện tại">↻ Xem lại bước này</button></div>
+      <div class="control-secondary"><button type="button" id="play" class="btn btn-soft" title="Tự động vẽ lần lượt từng bước (Phím Space)">▶ Tự động vẽ</button><button type="button" id="pause" class="btn btn-outline" disabled title="Tạm dừng hoạt ảnh và giọng đọc (Phím Space)">⏸ Tạm dừng</button><button type="button" id="reset" class="btn btn-text" title="Xóa các bước vừa chạy để dựng lại từ đầu">Dựng lại từ đầu</button></div>
       <label class="speedrow" for="speed"><span>Tốc độ vẽ</span><select id="speed"><option value="0.5">Rất chậm</option><option value="1" selected>Vừa</option><option value="1.8">Nhanh</option></select></label>
      </div>
     </aside>

@@ -8,9 +8,10 @@ import {
  EPS
 } from '../../core/geometry.js';
 
-const step=(title,teacher,warning,action,instrument='none',duration=1350,afterTool=null,check='')=>({
+const step=(title,teacher,warning,action,instrument='none',duration=1350,afterTool=null,check='',speechText='')=>({
  title,
  teacher,
+ speechText:speechText||undefined,
  warning,
  action,
  instrument,
@@ -95,6 +96,7 @@ export function createH703BisectorLesson(){
   id:'H7-03',
   grade:7,
   template:'v4',
+  lockGrid:true,
   status:'approved',
   reviewStatus:'Đã nghiệm thu',
   title:'Dựng tia phân giác của một góc bằng thước và compa',
@@ -128,7 +130,10 @@ export function createH703BisectorLesson(){
     'Không chấm điểm quá to.',
     {type:'point',p:O,name:'O',aux:false,dx:-26,dy:31,smoothTouch:true},
     'pencil',
-    950
+    950,
+    null,
+    '',
+    'Em dùng bút chì chấm một điểm nhỏ và đặt tên là O.'
    ),
    // Bước 02
    step(
@@ -138,7 +143,9 @@ export function createH703BisectorLesson(){
     {type:'rulerPlace',fromOrigin:[275,525],fromAngle:0.12,a:O,b:rulerOxB,length:RULER_LEN,focusPoints:[O]},
     'ruler',
     1300,
-    {kind:'ruler',a:O,b:rulerOxB}
+    {kind:'ruler',a:O,b:rulerOxB},
+    '',
+    'Em đặt cạnh thẳng của thước đi qua đúng điểm O.'
    ),
    // Bước 03
    step(
@@ -148,7 +155,9 @@ export function createH703BisectorLesson(){
     {type:'line',a:O,b:OxEnd,rulerSpan:[O,rulerOxB],aux:false},
     'ruler',
     1550,
-    {kind:'ruler',a:O,b:rulerOxB}
+    {kind:'ruler',a:O,b:rulerOxB},
+    '',
+    'Giữ thước cố định rồi kẻ tia O x từ O sang bên phải.'
    ),
    // Bước 04
    step(
@@ -158,7 +167,9 @@ export function createH703BisectorLesson(){
     {type:'point',p:X,name:'X',aux:false,dx:0,dy:51,smoothTouch:true,restingTool:{kind:'ruler',a:O,b:rulerOxB,opacity:.38}},
     'pencil',
     900,
-    {kind:'ruler',a:O,b:rulerOxB}
+    {kind:'ruler',a:O,b:rulerOxB},
+    '',
+    'Em đánh dấu điểm X trên tia O x vừa vẽ.'
    ),
    // Bước 05
    step(
@@ -168,7 +179,9 @@ export function createH703BisectorLesson(){
     {type:'rulerRotate',pivot:O,length:RULER_LEN,fromAngle:angleOx,toAngle:angleOy,focusPoints:[O]},
     'ruler',
     1450,
-    {kind:'ruler',a:O,b:rulerOyB}
+    {kind:'ruler',a:O,b:rulerOyB},
+    '',
+    'Em xoay thước quanh gốc O để chuẩn bị kẻ cạnh thứ hai của góc.'
    ),
    // Bước 06
    step(
@@ -178,7 +191,9 @@ export function createH703BisectorLesson(){
     {type:'line',a:O,b:OyEnd,rulerSpan:[O,rulerOyB],aux:false},
     'ruler',
     1550,
-    {kind:'ruler',a:O,b:rulerOyB}
+    {kind:'ruler',a:O,b:rulerOyB},
+    '',
+    'Em giữ thước rồi kẻ tia O y từ O hướng lên trên.'
    ),
    // Bước 07
    step(
@@ -188,7 +203,9 @@ export function createH703BisectorLesson(){
     {type:'point',p:Y,name:'Y',aux:false,dx:-26.5,dy:14.5,smoothTouch:true,restingTool:{kind:'ruler',a:O,b:rulerOyB,opacity:.36}},
     'pencil',
     900,
-    {kind:'ruler',a:O,b:rulerOyB}
+    {kind:'ruler',a:O,b:rulerOyB},
+    '',
+    'Em đánh dấu điểm Y trên tia O y vừa kẻ.'
    ),
    // Bước 08
    step(
@@ -198,7 +215,9 @@ export function createH703BisectorLesson(){
     {type:'rulerLift',a:O,b:rulerOyB,toOrigin:[185,545],toAngle:0},
     'ruler',
     1150,
-    null
+    null,
+    '',
+    'Em nhấc thước ra để chuẩn bị dùng com pa.'
    ),
    // Bước 09
    step(
@@ -208,7 +227,9 @@ export function createH703BisectorLesson(){
     {type:'compassPlace',from:[195,290],to:O,radius:65,fromAngle:.25,angle:arcOStart,focusPoints:[O]},
     'compass',
     1300,
-    {kind:'compass',center:O,radius:65,angle:arcOStart}
+    {kind:'compass',center:O,radius:65,angle:arcOStart},
+    '',
+    'Em đưa mũi kim com pa đặt đúng vào đỉnh O.'
    ),
    // Bước 10
    step(
@@ -218,7 +239,9 @@ export function createH703BisectorLesson(){
     {type:'compassOpen',center:O,fromRadius:65,radius:r,angle:arcOStart,badge:'Mở bán kính r = {r}',focusPoints:[O]},
     'compass',
     1250,
-    {kind:'compass',center:O,radius:r,angle:arcOStart}
+    {kind:'compass',center:O,radius:r,angle:arcOStart},
+    '',
+    'Em giữ mũi kim ở O rồi mở hai chân com pa một khoảng vừa đủ.'
    ),
    // Bước 11
    step(
@@ -228,7 +251,9 @@ export function createH703BisectorLesson(){
     {type:'arc',center:O,radius:r,start:arcOStart,end:arcOEnd,aux:true},
     'compass',
     1650,
-    {kind:'compass',center:O,radius:r,angle:arcOEnd}
+    {kind:'compass',center:O,radius:r,angle:arcOEnd},
+    '',
+    'Giữ nguyên độ mở, em quay com pa để cung tròn cắt cả hai tia O x và O y.'
    ),
    // Bước 12
    step(
@@ -238,7 +263,9 @@ export function createH703BisectorLesson(){
     {type:'point',p:M,name:'M',aux:true,dx:18,dy:51,smoothTouch:true,restingTool:{kind:'compass',center:O,radius:r,angle:arcOEnd,opacity:.24}},
     'pencil',
     950,
-    {kind:'compass',center:O,radius:r,angle:arcOEnd,opacity:.35}
+    {kind:'compass',center:O,radius:r,angle:arcOEnd,opacity:.35},
+    '',
+    'Em chấm giao điểm của cung tròn với tia O x và gọi là M.'
    ),
    // Bước 13
    step(
@@ -248,7 +275,9 @@ export function createH703BisectorLesson(){
     {type:'point',p:N,name:'N',aux:true,dx:-26,dy:8,smoothTouch:true,restingTool:{kind:'compass',center:O,radius:r,angle:arcOEnd,opacity:.22}},
     'pencil',
     950,
-    {kind:'compass',center:O,radius:r,angle:arcOEnd}
+    {kind:'compass',center:O,radius:r,angle:arcOEnd},
+    '',
+    'Em chấm giao điểm còn lại trên tia O y và gọi là N.'
    ),
    // Bước 14
    step(
@@ -258,7 +287,9 @@ export function createH703BisectorLesson(){
     {type:'compassLift',center:O,radius:r,angle:arcOEnd,liftPx:26,badge:'Giữ độ mở r = 160'},
     'compass',
     1050,
-    {kind:'compass',center:O,radius:r,angle:arcOEnd,lift:26}
+    {kind:'compass',center:O,radius:r,angle:arcOEnd,lift:26},
+    '',
+    'Em nhẹ nhàng nhấc com pa lên khỏi điểm O.'
    ),
    // Bước 15
    step(
@@ -268,7 +299,9 @@ export function createH703BisectorLesson(){
     {type:'compassPlace',from:O,to:M,radius:r,fromAngle:arcOEnd,angle:arcMStart,fromLifted:true,focusPoints:[M]},
     'compass',
     1300,
-    {kind:'compass',center:M,radius:r,angle:arcMStart}
+    {kind:'compass',center:M,radius:r,angle:arcMStart},
+    '',
+    'Bây giờ em đặt mũi kim com pa vào điểm M.'
    ),
    // Bước 16
    step(
@@ -278,7 +311,9 @@ export function createH703BisectorLesson(){
     {type:'compassOpen',center:M,fromRadius:r,radius:s,angle:arcMStart,badge:'Khẩu độ s = {r} (> MN/2 = 80)',focusPoints:[M]},
     'compass',
     1250,
-    {kind:'compass',center:M,radius:s,angle:arcMStart}
+    {kind:'compass',center:M,radius:s,angle:arcMStart},
+    '',
+    'Em chỉnh độ mở com pa lớn hơn một nửa khoảng cách M N để hai cung tiếp theo cắt nhau trong góc.'
    ),
    // Bước 17
    step(
@@ -288,7 +323,9 @@ export function createH703BisectorLesson(){
     {type:'arc',center:M,radius:s,start:arcMStart,end:arcMEnd,aux:true},
     'compass',
     1600,
-    {kind:'compass',center:M,radius:s,angle:arcMEnd}
+    {kind:'compass',center:M,radius:s,angle:arcMEnd},
+    '',
+    'Em giữ mũi kim tại M rồi quay một cung ngắn bên trong góc.'
    ),
    // Bước 18
    step(
@@ -298,7 +335,9 @@ export function createH703BisectorLesson(){
     {type:'compassLift',center:M,radius:s,angle:arcMEnd,liftPx:26,badge:'Giữ cố định s = 157'},
     'compass',
     1050,
-    {kind:'compass',center:M,radius:s,angle:arcMEnd,lift:26}
+    {kind:'compass',center:M,radius:s,angle:arcMEnd,lift:26},
+    '',
+    'Em nhấc mũi kim com pa khỏi điểm M và giữ nguyên độ mở.'
    ),
    // Bước 19
    step(
@@ -308,7 +347,9 @@ export function createH703BisectorLesson(){
     {type:'compassTransfer',from:M,to:N,radius:s,fromAngle:arcMEnd,angle:arcNStart,startLift:26,badge:'Giữ nguyên s = 157',focusPoints:[N]},
     'compass',
     1450,
-    {kind:'compass',center:N,radius:s,angle:arcNStart}
+    {kind:'compass',center:N,radius:s,angle:arcNStart},
+    '',
+    'Giữ nguyên độ mở hai chân, em chuyển mũi kim com pa sang điểm N.'
    ),
    // Bước 20
    step(
@@ -318,7 +359,9 @@ export function createH703BisectorLesson(){
     {type:'arc',center:N,radius:s,start:arcNStart,end:arcNEnd,aux:true},
     'compass',
     1600,
-    {kind:'compass',center:N,radius:s,angle:arcNEnd}
+    {kind:'compass',center:N,radius:s,angle:arcNEnd},
+    '',
+    'Em giữ kim tại N rồi quay cung thứ hai cắt cung vừa vẽ.'
    ),
    // Bước 21
    step(
@@ -328,7 +371,9 @@ export function createH703BisectorLesson(){
     {type:'point',p:P,name:'P',aux:false,dx:-16,dy:4,smoothTouch:true,restingTool:{kind:'compass',center:N,radius:s,angle:arcNEnd,opacity:.22}},
     'pencil',
     1000,
-    {kind:'compass',center:N,radius:s,angle:arcNEnd}
+    {kind:'compass',center:N,radius:s,angle:arcNEnd},
+    '',
+    'Em chấm giao điểm P của hai cung nằm ở miền trong góc x O y.'
    ),
    // Bước 22
    step(
@@ -338,7 +383,9 @@ export function createH703BisectorLesson(){
     {type:'compassRemove',from:N,to:[165,145],radius:s,angle:arcNEnd},
     'compass',
     1150,
-    null
+    null,
+    '',
+    'Em cất com pa ra khỏi vùng vẽ.'
    ),
    // Bước 23
    step(
@@ -348,7 +395,9 @@ export function createH703BisectorLesson(){
     {type:'rulerPlace',fromOrigin:[255,535],fromAngle:0.06,a:O,b:rulerOPB,length:RULER_LEN,focusPoints:[O,P]},
     'ruler',
     1400,
-    {kind:'ruler',a:O,b:rulerOPB}
+    {kind:'ruler',a:O,b:rulerOPB},
+    '',
+    'Em đặt cạnh thước thẳng đi qua đúng hai điểm O và P.'
    ),
    // Bước 24
    step(
@@ -358,7 +407,9 @@ export function createH703BisectorLesson(){
     {type:'line',a:O,b:OpEnd,rulerSpan:[O,rulerOPB],aux:false,result:true},
     'ruler',
     1750,
-    null
+    null,
+    '',
+    'Em giữ thước cố định rồi kẻ tia O P bắt đầu từ O đi qua P.'
    ),
    // Bước 25
    step(
@@ -368,7 +419,9 @@ export function createH703BisectorLesson(){
     {type:'angleMark',vertex:O,radius:58,start:angleOx,end:angleOP,tickCount:1,focusPoints:[O]},
     'pencil',
     1050,
-    null
+    null,
+    '',
+    'Em đánh dấu góc nhỏ thứ nhất x O P.'
    ),
    // Bước 26
    step(
@@ -378,7 +431,9 @@ export function createH703BisectorLesson(){
     {type:'angleMark',vertex:O,radius:58,start:angleOP,end:angleOy,tickCount:1,focusPoints:[O]},
     'pencil',
     1050,
-    null
+    null,
+    '',
+    'Em đánh dấu góc nhỏ thứ hai P O y cùng ký hiệu bằng nhau.'
    ),
    // Bước 27
    step(
@@ -388,7 +443,9 @@ export function createH703BisectorLesson(){
     {type:'protractorPlace',from:[430,305],center:O,fromRotation:-22,rotation:-14,face:1,focusPoints:[O]},
     'protractor',
     1300,
-    {kind:'protractor',center:O,rotation:-14,face:1,opacity:.94}
+    {kind:'protractor',center:O,rotation:-14,face:1,opacity:.94},
+    '',
+    'Em đặt tâm của thước đo góc trùng đúng với đỉnh O.'
    ),
    // Bước 28
    step(
@@ -398,7 +455,9 @@ export function createH703BisectorLesson(){
     {type:'protractorAlign',center:O,fromRotation:-14,rotation:0,face:1,baselineEnd:X,focusPoints:[O]},
     'protractor',
     1250,
-    {kind:'protractor',center:O,rotation:0,face:1,opacity:.94}
+    {kind:'protractor',center:O,rotation:0,face:1,opacity:.94},
+    '',
+    'Em xoay thước đo góc để vạch không độ trùng với tia O x.'
    ),
    // Bước 29
    step(
@@ -408,7 +467,9 @@ export function createH703BisectorLesson(){
     {type:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:0,toDeg:30,label:'∠xOP = 30°',focusPoints:[O]},
     'protractor',
     1300,
-    {kind:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:0,toDeg:30,label:'∠xOP = 30°'}
+    {kind:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:0,toDeg:30,label:'∠xOP = 30°'},
+    '',
+    'Em nhìn vào tia O P: góc x O P có số đo đúng bằng 30 độ.'
    ),
    // Bước 30
    step(
@@ -418,7 +479,9 @@ export function createH703BisectorLesson(){
     {type:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:30,toDeg:60,prevSector:[0,30],label:'∠POy = 30°',focusPoints:[O]},
     'protractor',
     1300,
-    {kind:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:30,toDeg:60,prevSector:[0,30],label:'∠POy = 30°'}
+    {kind:'protractorMeasure',center:O,rotation:0,face:1,fromDeg:30,toDeg:60,prevSector:[0,30],label:'∠POy = 30°'},
+    '',
+    'Em kiểm tra góc còn lại: góc P O y cũng bằng 30 độ.'
    ),
    // Bước 31
    step(
@@ -443,7 +506,8 @@ export function createH703BisectorLesson(){
     'none',
     1500,
     null,
-    '∠xOP = 30°; ∠POy = 30°; ∠xOy = 60°; OP là tia phân giác của góc xOy.'
+    '∠xOP = 30°; ∠POy = 30°; ∠xOy = 60°; OP là tia phân giác của góc xOy.',
+    'Hai góc nhỏ đều bằng 30 độ, nên tia O P chính là tia phân giác của góc x O y.'
    )
   ]
  };

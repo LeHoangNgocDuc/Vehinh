@@ -23,7 +23,7 @@ export function createH627(){
  const ok=dist(rA1,B)<1e-6&&dist(rA2,D)<1e-6;
  const checkItems=['Trục đối xứng d₁ đi qua trung điểm hai cạnh AB và CD.','Trục đối xứng d₂ đi qua trung điểm hai cạnh AD và BC.','Hình chữ nhật có đúng 2 trục đối xứng (đường chéo không phải trục đối xứng).'];
  return {
-  id:'H6-27',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-27',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Xác định và vẽ trục đối xứng của hình phẳng',
   sidebarTitle:'Xác định, vẽ trục đối xứng của hình phẳng',
   subtitle:'Đề bài mẫu: Xác định và vẽ hai trục đối xứng d₁, d₂ của hình chữ nhật ABCD',
@@ -59,7 +59,7 @@ export function createH628(){
  const ok=Math.abs((B[0]+B1[0])/2-480)<1e-6&&Math.abs((C[0]+C1[0])/2-480)<1e-6&&B[1]===B1[1]&&C[1]===C1[1];
  const checkItems=['B và B′ cách đều trục d đúng 3 ô vuông và BB′ ⊥ d.','C và C′ cách đều trục d đúng 2 ô vuông và CC′ ⊥ d.','Hai nửa trái và phải đối xứng hoàn toàn qua trục d.'];
  return {
-  id:'H6-28',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-28',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ và hoàn thiện hình đối xứng qua một đường thẳng trên lưới',
   sidebarTitle:'Vẽ/hoàn thiện hình đối xứng qua một đường thẳng trên lưới',
   subtitle:'Đề bài mẫu: Cho nửa hình ABCD bên trái trục d trên lưới ô vuông; vẽ nửa đối xứng A–B′–C′–D',
@@ -91,13 +91,13 @@ export function createH628(){
 
 export function createH629(){
  // Xác định tâm đối xứng O của hình bình hành ABCD bằng giao điểm hai đường chéo
- const A=[305,400],B=[555,400],C=[655,220],D=[405,220];
+ const A=[300,400],B=[560,400],C=[660,220],D=[400,220];
  const O=lineIntersection(A,C,B,D); // [480, 310]
  const rA=reflectPointAcrossPoint(A,O),rB=reflectPointAcrossPoint(B,O);
  const ok=dist(rA,C)<1e-6&&dist(rB,D)<1e-6&&Math.abs(dist(O,A)-dist(O,C))<1e-6&&Math.abs(dist(O,B)-dist(O,D))<1e-6;
  const checkItems=['O là giao điểm của hai đường chéo AC và BD.','OA = OC và OB = OD (O là trung điểm mỗi đường chéo).','Khi quay hình bình hành 180° quanh O, hình trùng khít với chính nó.'];
  return {
-  id:'H6-29',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-29',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Xác định tâm đối xứng của hình phẳng',
   sidebarTitle:'Xác định tâm đối xứng của hình phẳng',
   subtitle:'Đề bài mẫu: Xác định tâm đối xứng O của hình bình hành ABCD bằng giao hai đường chéo',
@@ -135,7 +135,7 @@ export function createH630(){
  const ok=dist(O,A)===dist(O,A1)&&dist(O,B)===dist(O,B1)&&dist(O,C)===dist(O,C1);
  const checkItems=['A′ đối xứng với A qua O (O là trung điểm AA′).','B′ đối xứng với B qua O (O là trung điểm BB′).','C′ đối xứng với C qua O (O là trung điểm CC′); ΔA′B′C′ đối xứng với ΔABC qua tâm O.'];
  return {
-  id:'H6-30',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-30',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ và hoàn thiện hình đối xứng qua một điểm trên lưới',
   sidebarTitle:'Vẽ/hoàn thiện hình đối xứng qua một điểm trên lưới',
   subtitle:'Đề bài mẫu: Vẽ tam giác A′B′C′ đối xứng với tam giác ABC qua tâm O trên lưới ô vuông',
@@ -175,7 +175,7 @@ export function createH631(){
  const ok=Math.abs(dOuter-200)<1e-6&&Math.abs(dInner-Math.hypot(100,100))<1e-6;
  const checkItems=['Khung ngoài là hình vuông cạnh 4 ô (4 cm) cân đối quanh tâm O.','Hình bên trong nối 4 trung điểm cạnh tạo hình vuông xoay 45° cân xứng.','Mẫu họa tiết vừa có 4 trục đối xứng vừa có tâm đối xứng O.'];
  return {
-  id:'H6-31',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',reviewStatus:'Chờ nghiệm thu',
+  id:'H6-31',grade:6,chapter:'Chương V · Tính đối xứng của hình phẳng',template:'v4',status:'testing',reviewStatus:'Chờ nghiệm thu',
   title:'Vẽ lại mẫu hình học trang trí có lưới ô vuông',
   sidebarTitle:'Vẽ lại mẫu hình học hoặc trang trí có lưới ô vuông',
   subtitle:'Đề bài mẫu: Vẽ họa tiết gạch bông hình vuông lồng nhau cân đối trên lưới ô vuông 4 × 4',

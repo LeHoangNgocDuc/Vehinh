@@ -1,10 +1,10 @@
-# SMART HÌNH HỌC V3.0 — WEB DỰNG HÌNH TOÁN 6–9
+# SMART HÌNH HỌC V4.1 — WEB DỰNG HÌNH TOÁN 6–9
 
-Trang `/` là **giao diện mới hỗ trợ học sinh trung bình – yếu**: 4 tab lớp, mục lục chương/bài, bảng vẽ SVG chiếm khoảng 65%, hướng dẫn từng thao tác và cảnh báo lỗi. Có 157 mã dạng bài trong mục lục, **4 bài đã có animation thực tế**, các bài khác đánh dấu chưa triển khai.
+Trang `/` là **giao diện học từng bước (V4.0/V4.1)** hỗ trợ học sinh trung bình – yếu: 4 tab lớp 6–9, mục lục chương/bài theo SGK *Kết nối tri thức với cuộc sống*, bảng vẽ SVG trực quan, hướng dẫn từng thao tác đơn lẻ, cảnh báo lỗi, chế độ **toàn màn hình**, **phóng to/thu nhỏ SVG**, **thuyết minh giọng đọc tiếng Việt (`vi-VN`)** và **tự động bố trí/kéo chỉnh nhãn điểm**. Trong 157 mã dạng bài của mục lục, hiện đã triển khai **102 bài có hoạt ảnh thực tế** (**33/33 bài Lớp 6**, **37/37 bài Lớp 7**, **31/31 bài Lớp 8** và bài **`H9-28` Lớp 9**), các bài còn lại đánh dấu đang biên soạn.
 
-**Giữ nguyên V2.1:** truy cập `/classic.html` để sử dụng bảng vẽ tự do và thư viện bài cũ.
+**Giữ nguyên V2.1:** truy cập `/classic.html` để sử dụng bảng vẽ tự do và thư viện 42 kỹ năng cũ.
 
-Xem tài liệu đầy đủ: [`docs/HUONG_DAN_V3.md`](docs/HUONG_DAN_V3.md).
+Xem thêm tài liệu: [`docs/HUONG_DAN_V3.md`](docs/HUONG_DAN_V3.md), [`docs/TIEN_DO_DUNG_HINH_LOP6.md`](docs/TIEN_DO_DUNG_HINH_LOP6.md), [`docs/BAO_CAO_HOAN_THIEN_TOAN_7.md`](docs/BAO_CAO_HOAN_THIEN_TOAN_7.md), [`docs/BAO_CAO_HOAN_THIEN_TOAN_8.md`](docs/BAO_CAO_HOAN_THIEN_TOAN_8.md).
 
 ---
 

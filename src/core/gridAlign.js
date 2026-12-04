@@ -11,7 +11,7 @@
 import {GRID_MINOR,isOnGrid} from './gridSnap.js';
 
 const isPt=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite);
-const SKIP_TYPES=new Set(['chartAxes','chartBar','pieSector','chartLine','paperFold']);
+const SKIP_TYPES=new Set(['chartAxes','chartBar','pieSector','chartLine','paperFold','coordGrid']);
 
 // Khóa chứa TỌA ĐỘ ĐIỂM trong action/afterTool (vector hướng u, v, along và prevSector KHÔNG nằm trong danh sách)
 const ACTION_POINT_KEYS=new Set(['A','B','a','b','at','baselineEnd','center','from','fromOrigin','guidePoint','markPoint','origin','p','pivot','to','toAt','toOrigin','vertex','pencilAt']);
@@ -78,6 +78,7 @@ export function chooseGridShift(points,{g=GRID_MINOR,step=.5}={}){
 /** Trả về bài đã tịnh tiến (đối tượng mới) kèm thông tin kiểm kê `gridAlign`. */
 export function alignLessonToGrid(lesson,{g=GRID_MINOR}={}){
  const pts=namedPoints(lesson);
+ if(lesson?.lockGrid)return {...lesson,gridAlign:{applied:false,reason:'khoa-toa-do',total:pts.length,before:0,after:0,shift:[0,0]}};
  if(lessonHasScalarLayout(lesson)||!pts.length)return {...lesson,gridAlign:{applied:false,reason:lessonHasScalarLayout(lesson)?'bieu-do/gap-giay':'khong-co-diem',total:pts.length,before:0,after:0,shift:[0,0]}};
  const {shift,before,after,total}=chooseGridShift(pts,{g});
  if(shift[0]===0&&shift[1]===0)return {...lesson,gridAlign:{applied:false,reason:'da-toi-uu',total,before,after,shift}};
