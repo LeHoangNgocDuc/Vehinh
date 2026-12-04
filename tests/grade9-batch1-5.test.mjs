@@ -11,6 +11,10 @@ import {createH909Lesson} from '../src/data/grade9/H9-09.js';
 import {createH910Lesson} from '../src/data/grade9/H9-10.js';
 import {createH911Lesson} from '../src/data/grade9/H9-11.js';
 import {createH912Lesson} from '../src/data/grade9/H9-12.js';
+import {createH913Lesson} from '../src/data/grade9/H9-13.js';
+import {createH914Lesson} from '../src/data/grade9/H9-14.js';
+import {createH915Lesson} from '../src/data/grade9/H9-15.js';
+import {createH916Lesson} from '../src/data/grade9/H9-16.js';
 import {renderGuidedScene,validateDemo} from '../src/guide/engine.js';
 import {getStepLabelLayout,verifyLabelLayout} from '../src/guide/labelPlan.js';
 import {easeInOutCubic,easeOutQuad} from '../src/core/geometry.js';
@@ -65,4 +69,16 @@ test('Toán 9 Đợt 3 (H9-09..H9-12): Cung nhỏ/lớn, góc ở tâm, hình qu
  assert.throws(()=>createH910Lesson({rCm:3,deg:0}));
  assert.throws(()=>createH911Lesson({rCm:3,deg:180}));
  assert.throws(()=>createH912Lesson({rOuterCm:2,rInnerCm:2.5}));
+});
+
+test('Toán 9 Đợt 4 (H9-13..H9-16): Vị trí tương đối đường thẳng–đường tròn và dựng tiếp tuyến tại T',()=>{
+ for(const id of ['H9-13','H9-14','H9-15','H9-16'])assertGrade9Lesson(demos[id]);
+ assert.equal(demos['H9-13'].proof.intersectionCount,0);
+ assert.equal(demos['H9-14'].proof.intersectionCount,2);
+ assert.equal(demos['H9-15'].proof.intersectionCount,1);
+ assert.equal(demos['H9-16'].proof.intersectionCount,1);
+ assert.throws(()=>createH913Lesson({rCm:3,dCm:2.5}));
+ assert.throws(()=>createH914Lesson({rCm:3,dCm:3.2}));
+ assert.throws(()=>createH915Lesson({rCm:0.5}));
+ assert.throws(()=>createH916Lesson({rCm:4.5}));
 });
