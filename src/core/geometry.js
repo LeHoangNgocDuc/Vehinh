@@ -275,3 +275,49 @@ export function project3DTo2D(p3,origin2D=[480,365],{depthRatio=0.48,depthAngleR
  const sy=origin2D[1]-Z+Y*depthRatio*Math.sin(depthAngleRad);
  return [sx,sy];
 }
+export function pointLineDistance(p,a,b){
+ return dist(p,projectToLine(p,a,b));
+}
+export function lineCircleIntersections(a,b,center,radius,tol=EPS){
+ if(!Number.isFinite(radius)||radius<=0)throw new Error('Bán kính đường tròn phải dương.');
+ const dx=b[0]-a[0],dy=b[1]-a[1],len2=dx*dx+dy*dy;
+ if(len2<EPS)throw new Error('Hai điểm xác định đường thẳng phải phân biệt.');
+ const h=projectToLine(center,a,b),d=dist(center,h);
+ if(d>radius+tol)return [];
+ if(d>=radius-tol)return [h];
+ const offset=Math.sqrt(Math.max(0,radius*radius-d*d));
+ const u=[dx/Math.sqrt(len2),dy/Math.sqrt(len2)];
+ return [[h[0]-u[0]*offset,h[1]-u[1]*offset],[h[0]+u[0]*offset,h[1]+u[1]*offset]];
+}
+export function tangentLineAtPoint(center,T,halfLen=180){
+ const uRad=unitVector(center,T);
+ const uTan=[-uRad[1],uRad[0]];
+ return {
+  p0:[T[0]-uTan[0]*halfLen,T[1]-uTan[1]*halfLen],
+  p1:[T[0]+uTan[0]*halfLen,T[1]+uTan[1]*halfLen],
+  uRad,
+  uTan
+ };
+}
+export function tangentPointsFromExternal(center,radius,P,tol=EPS){
+ const dOP=dist(center,P);
+ if(!(Number.isFinite(radius)&&radius>0))throw new Error('Bán kính đường tròn phải dương.');
+ if(dOP<=radius+tol)throw new Error('Điểm phải nằm ngoài đường tròn (OP > R) mới dựng được hai tiếp tuyến.');
+ const M=lerp(center,P,0.5),rM=dOP/2;
+ const cuts=circleIntersections(center,radius,M,rM);
+ if(cuts.length!==2)throw new Error('Không xác định được hai tiếp điểm phân biệt.');
+ cuts.sort((u,v)=>(Math.abs(u[1]-v[1])>1e-5?u[1]-v[1]:u[0]-v[0]));
+ return {M,rM,T1:cuts[0],T2:cuts[1]};
+}
+export function rotatePointAround(p,center,angleRad){
+ const dx=p[0]-center[0],dy=p[1]-center[1],c=Math.cos(angleRad),s=Math.sin(angleRad);
+ return [center[0]+dx*c-dy*s,center[1]+dx*s+dy*c];
+}
+export function sampleParabolaPoints(aCoeff,origin,unit,xMin,xMax,count=81){
+ if(!Number.isFinite(aCoeff)||Math.abs(aCoeff)<EPS)throw new Error('Hệ số a của hàm số y = ax² phải khác 0.');
+ const n=Math.max(3,Math.floor(count));
+ return Array.from({length:n},(_,i)=>{
+  const x=mix(xMin,xMax,i/(n-1));
+  return mathToSvg(origin,unit,x,aCoeff*x*x);
+ });
+}

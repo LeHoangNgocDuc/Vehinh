@@ -10,7 +10,7 @@
  */
 import {polar,lerp,clamp} from '../core/geometry.js';
 import {
- planLabels,labelKey,measureLabel,seg,arcObstacle,circleObstacle,markRect,pointObstacle,cardRect,
+ planLabels,labelKey,measureLabel,seg,curve,arcObstacle,circleObstacle,markRect,pointObstacle,cardRect,
  getLabelOverrides,LABEL_CONFIG,segRectDist
 } from '../render/labelLayout.js';
 
@@ -66,6 +66,20 @@ export function collectStepsGeometry(stepsSlice,{fontSize=DEFAULT_SCREEN_FONT_SV
     break;
    case 'arc':if(isPt(a.center))obstacles.push(arcObstacle(a.center,a.radius,a.start,a.end,aux));break;
    case 'circle':if(isPt(a.center))obstacles.push(circleObstacle(a.center,a.radius,aux));break;
+   case 'curve':if(Array.isArray(a.pts)&&a.pts.length>1)obstacles.push(curve(a.pts,aux));break;
+   case 'hatchSector':
+    if(isPt(a.center)){
+     obstacles.push(arcObstacle(a.center,a.radius,a.start,a.end,false));
+     obstacles.push(seg(a.center,polar(a.center,a.radius,a.start),false));
+     obstacles.push(seg(a.center,polar(a.center,a.radius,a.end),false));
+    }
+    break;
+   case 'hatchAnnulus':
+    if(isPt(a.center)){
+     obstacles.push(circleObstacle(a.center,a.outerRadius,false));
+     obstacles.push(circleObstacle(a.center,a.innerRadius,false));
+    }
+    break;
    case 'rightAngle':{
     const s=a.size||16,v=a.vertex;
     if(isPt(v)){

@@ -65,8 +65,8 @@ function drawAngleMark(a,u){
  const uTick=clamp((progress-.78)/.22,0,1);
  const endNow=mix(a.start,a.end,uArc);
  const pStart=polar(a.vertex,a.radius,a.start),pEnd=polar(a.vertex,a.radius,endNow);
- const sweep=endNow>=a.start?1:0;
- const sector=`<path d="M${coords(a.vertex)} L${coords(pStart)} A${a.radius} ${a.radius} 0 0 ${sweep} ${coords(pEnd)} Z" fill="#0c7866" fill-opacity="${(.09*uArc).toFixed(3)}"/>`;
+ const sweep=endNow>=a.start?1:0,large=Math.abs(endNow-a.start)>Math.PI?1:0;
+ const sector=`<path d="M${coords(a.vertex)} L${coords(pStart)} A${a.radius} ${a.radius} 0 ${large} ${sweep} ${coords(pEnd)} Z" fill="#0c7866" fill-opacity="${(.09*uArc).toFixed(3)}"/>`;
  const arc=`<path d="${arcPath(a.vertex,a.radius,a.start,a.end,uArc)}" fill="none" stroke="#0c7866" stroke-width="2.6" stroke-linecap="round"/>`;
  let ticks='';
  if(uTick>0){
@@ -284,7 +284,43 @@ function drawCoordGrid(a,u){
  return `<g data-shape="coord-grid">${grid}${ox}${oy}${ticks}${oLbl}</g>`;
 }
 
-const PERSISTENT_TYPES=new Set(['point','line','arc','circle','ticks','parallelMarks','coordGrid','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar','pieSector','chartLine','paperFold']);
+function curvePartialPoints(pts,u){
+ if(!Array.isArray(pts)||pts.length<2)return [];
+ const progress=clamp(u,0,1);
+ if(progress<=0)return [pts[0]];
+ if(progress>=1)return pts;
+ const pos=(pts.length-1)*progress,idx=Math.floor(pos),frac=pos-idx;
+ return frac>1e-6&&idx<pts.length-1?[...pts.slice(0,idx+1),lerp(pts[idx],pts[idx+1],frac)]:pts.slice(0,idx+1);
+}
+
+function drawCurve(a,u){
+ const pts=curvePartialPoints(a.pts,u);
+ if(pts.length<2)return '';
+ const d='M'+pts.map(coords).join(' L');
+ return stroke(d,{...a,color:a.color||(a.result?'#0c7866':'#1e384d'),width:a.width||(a.result?3.4:2.8)});
+}
+
+function drawHatchSector(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const curEnd=mix(a.start,a.end,progress),delta=Math.abs(curEnd-a.start);
+ if(delta<1e-4)return '';
+ const p0=polar(a.center,a.radius,a.start),p1=polar(a.center,a.radius,curEnd);
+ const large=delta>Math.PI?1:0,sweep=curEnd>=a.start?1:0;
+ const d=`M${coords(a.center)} L${coords(p0)} A${a.radius} ${a.radius} 0 ${large} ${sweep} ${coords(p1)} Z`;
+ return `<path d="${d}" fill="url(#ghatch)" stroke="${a.stroke||'#0c7866'}" stroke-width="${a.strokeWidth||2.4}" stroke-linejoin="round" data-shape="hatch-sector"/>`;
+}
+
+function drawHatchAnnulus(a,u){
+ const progress=clamp(u,0,1);
+ if(progress<=0)return '';
+ const [cx,cy]=a.center,R=a.outerRadius,r=a.innerRadius;
+ if(!(R>r&&r>0))return '';
+ const d=`M${cx.toFixed(2)} ${(cy-R).toFixed(2)} A${R} ${R} 0 1 0 ${cx.toFixed(2)} ${(cy+R).toFixed(2)} A${R} ${R} 0 1 0 ${cx.toFixed(2)} ${(cy-R).toFixed(2)} Z M${cx.toFixed(2)} ${(cy-r).toFixed(2)} A${r} ${r} 0 1 1 ${cx.toFixed(2)} ${(cy+r).toFixed(2)} A${r} ${r} 0 1 1 ${cx.toFixed(2)} ${(cy-r).toFixed(2)} Z`;
+ return `<g opacity="${progress.toFixed(3)}" data-shape="hatch-annulus"><path d="${d}" fill="url(#ghatch)" fill-rule="evenodd" stroke="${a.stroke||'#0c7866'}" stroke-width="2.4"/></g>`;
+}
+
+const PERSISTENT_TYPES=new Set(['point','line','arc','circle','curve','hatchSector','hatchAnnulus','ticks','parallelMarks','coordGrid','angleMark','rightAngle','polygonFill','protractorMark','chartAxes','chartBar','pieSector','chartLine','paperFold']);
 
 function draw(a,t){
  if(!a)return '';
@@ -301,8 +337,11 @@ function draw(a,t){
    const lbl=a.lineLabel&&u>.6?`<g opacity="${clamp((u-.6)/.4,0,1).toFixed(3)}">${textLabel([a.lineLabel.p[0]+(a.lineLabel.dx??0),a.lineLabel.p[1]+(a.lineLabel.dy??0)],a.lineLabel.text,0)}</g>`:'';
    return main+lbl;
   }
-  case 'circle':return stroke(arcPath(a.center,a.radius,-Math.PI/2,-Math.PI/2+TAU,u),a);
+  case 'circle':{const sa=a.startAngle??-Math.PI/2;return stroke(arcPath(a.center,a.radius,sa,sa+TAU,u),a);}
   case 'arc':return stroke(arcPath(a.center,a.radius,a.start,a.end,u),a);
+  case 'curve':return drawCurve(a,u);
+  case 'hatchSector':return drawHatchSector(a,u);
+  case 'hatchAnnulus':return drawHatchAnnulus(a,u);
   case 'angleMark':return drawAngleMark(a,u);
   case 'rightAngle':return drawRightAngle(a,u);
   case 'polygonFill':{
@@ -445,7 +484,9 @@ export function activeStrokeEndpoint(action,strokeProgress){
  const u=clamp(strokeProgress,0,1);
  if(action.type==='line')return lerp(action.a,action.b,u);
  if(action.type==='arc')return polar(action.center,action.radius,mix(action.start,action.end,u));
- if(action.type==='circle')return polar(action.center,action.radius,-Math.PI/2+TAU*u);
+ if(action.type==='circle'){const sa=action.startAngle??-Math.PI/2;return polar(action.center,action.radius,sa+TAU*u);}
+ if(action.type==='curve'){const pts=curvePartialPoints(action.pts,u);return pts.length?pts[pts.length-1]:null;}
+ if(action.type==='hatchSector')return polar(action.center,action.radius,mix(action.start,action.end,u));
  if(action.type==='angleMark'){
   if(u<=.78)return polar(action.vertex,action.radius,mix(action.start,action.end,u/.78));
   const mid=(action.start+action.end)/2;
@@ -520,6 +561,10 @@ export function activeCompassState(action,rawProgress,moveProgress,strokeProgres
  }
  if(action.type==='arc'){
   const ang=mix(action.start,action.end,u),pose=compassPose(action.center,action.radius,ang);
+  return {needle:action.center,pencil:pose.t,groundNeedle:action.center,radius:dist(action.center,pose.t),lift:0};
+ }
+ if(action.type==='circle'){
+  const sa=action.startAngle??-Math.PI/2,ang=sa+TAU*u,pose=compassPose(action.center,action.radius,ang);
   return {needle:action.center,pencil:pose.t,groundNeedle:action.center,radius:dist(action.center,pose.t),lift:0};
  }
  if(action.type==='compassLift'){
@@ -702,12 +747,16 @@ function toolVisual(a,raw,m,u,lesson){
  }
  if(a.type==='line'){
   const p=activeStrokeEndpoint(a,u);
-  if(a.withSetSquare)return attached('setsquare',a.a,{vector:a.along})+pencil(p,-48,.7);
+  if(a.withSetSquare)return attached('setsquare',a.setSquareAt||a.a,{vector:a.along,side:a.side||1})+pencil(p,-48,.7);
   const [ra,rb]=a.rulerSpan||[a.a,a.b];
   return ruler(ra,rb)+pencil(p,-48,.72);
  }
- if(a.type==='circle')return compass(a.center,a.radius,-Math.PI/2+TAU*u);
+ if(a.type==='circle'){const sa=a.startAngle??-Math.PI/2;return compass(a.center,a.radius,sa+TAU*u);}
  if(a.type==='arc')return compass(a.center,a.radius,mix(a.start,a.end,u));
+ if(a.type==='curve'||a.type==='hatchSector'){
+  const p=activeStrokeEndpoint(a,u);
+  return p?resting+pencil(p,-45,.72,'g'):resting;
+ }
  if(a.type==='angleMark'){
   const p=activeStrokeEndpoint(a,u);
   return resting+pencil(p,-45,.72,'g');
@@ -802,7 +851,7 @@ function renderGuidedSceneInner(lesson,state,{grid,showAux,showTools}){
 
  if(current){
   const a=current.action;
-  const isStroke=a&&['line','arc','circle','angleMark','rightAngle','parallelMarks','chartBar','pieSector','chartLine'].includes(a.type);
+  const isStroke=a&&['line','arc','circle','curve','hatchSector','angleMark','rightAngle','parallelMarks','chartBar','pieSector','chartLine'].includes(a.type);
   const u=isStroke?strokeProgress:raw;
   if(a&&PERSISTENT_TYPES.has(a.type)){
    const body=draw(a,u);
