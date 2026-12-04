@@ -39,7 +39,7 @@ export function createH908Lesson({rCm=3.3,dCm=1.8}={}){
  ];
 
  return {
-  id:'H9-08',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-08',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ các dây cung có khoảng cách tới tâm cho trước hoặc bằng nhau',sidebarTitle:'Dây cung cách đều tâm',
   subtitle:`Dựng khoảng cách OH = OK = ${fmtCm(dCm)} cm trong (O; ${fmtCm(rCm)} cm) rồi kẻ hai dây vuông góc AB và CD`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Hãy dựng hai dây cung AB và CD sao cho khoảng cách từ tâm O đến mỗi dây cùng bằng ${fmtCm(dCm)} cm; kiểm chứng AB = CD.`,

@@ -24,7 +24,7 @@ export function createH913Lesson({rCm=2.5,dCm=3.6}={}){
  ];
 
  return {
-  id:'H9-13',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-13',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường thẳng không cắt đường tròn',sidebarTitle:'Đường thẳng không cắt đường tròn',
   subtitle:`Dựng khoảng cách OH = ${fmtCm(dCm)} cm > R = ${fmtCm(rCm)} cm và đường thẳng đi qua H vuông góc OH`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Dựng đường thẳng a cách tâm O một khoảng d = ${fmtCm(dCm)} cm > R và kiểm chứng đường thẳng a không có điểm chung với đường tròn.`,

@@ -20,7 +20,7 @@ export function createH927Lesson({rCm=3.2,cDeg=-55}={}){
  ];
 
  return {
-  id:'H9-27',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-27',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ góc nội tiếp chắn nửa đường tròn',sidebarTitle:'Góc chắn nửa đường tròn',
   subtitle:`Kẻ đường kính AB của (O; ${fmtCm(rCm)} cm), lấy C ∈ (O) bất kì rồi kiểm chứng bằng ê-ke và tính toán ∠ACB = 90°`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm) và đường kính AB. Lấy một điểm C trên đường tròn (khác A và B), nối CA, CB và chứng tỏ ∠ACB = 90°.`,

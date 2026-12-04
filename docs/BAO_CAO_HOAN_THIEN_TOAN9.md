@@ -8,7 +8,7 @@ Dự án **Smart Hình Học** đã hoàn thiện toàn bộ thư viện **43/43
 - **Chương VI – Hàm số `y = ax²` (`a ≠ 0`):** `H9-41` → `H9-43` (3 bài).
 - **Chương IX – Đường tròn ngoại tiếp và đường tròn nội tiếp:** `H9-25` → `H9-40` (16 bài).
 
-Toàn bộ 43 bài đặt `status: 'testing'` và `reviewStatus: 'Chờ nghiệm thu'` để giáo viên nghiệm thu. Không xây dựng giao diện mới, không tạo engine riêng cho Lớp 9, không xóa hay sửa sai bất kỳ bài nào đã nghiệm thu ở Khối 6 (`33`), Khối 7 (`37`), Khối 8 (`31`), và giữ nguyên chưa kích hoạt `W-11`, `W-12`.
+Toàn bộ **43/43 bài** đã được giáo viên nghiệm thu và triển khai chính thức (`status: 'approved'`, `reviewStatus: 'Đã nghiệm thu'`). Không xây dựng giao diện mới, không tạo engine riêng cho Lớp 9, không xóa hay sửa sai bất kỳ bài nào đã nghiệm thu ở Khối 6 (`33`), Khối 7 (`37`), Khối 8 (`31`), và giữ nguyên chưa kích hoạt `W-11`, `W-12`.
 
 ---
 

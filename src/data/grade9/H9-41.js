@@ -50,7 +50,7 @@ function buildH941Variant({mode='pos',includeVariants=false}={}){
  ];
 
  const lesson={
-  id:'H9-41',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-41',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ hệ trục và chấm các điểm thuộc đồ thị y = ax² · ${labelTag}`,sidebarTitle:'Hệ trục & điểm y = ax²',
   subtitle:'Lập hệ trục tọa độ Oxy, gióng tọa độ và chấm chính xác 7 điểm từ bảng giá trị x ∈ {−3..3}',
   problem:'Cho hàm số y = ax² (a ≠ 0). Hãy dựng hệ trục tọa độ Oxy, chấm các điểm thuộc đồ thị từ bảng giá trị cho hai trường hợp a = 0,5 và a = −0,5.',

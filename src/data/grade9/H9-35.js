@@ -25,7 +25,7 @@ export function createH935Lesson({n=5,rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-35',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-35',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đa giác đều nội tiếp đường tròn bằng chia đều góc ở tâm',sidebarTitle:'Đa giác đều chia góc ở tâm',
   subtitle:`Thực hành chia góc ở tâm 360°/${n} = ${fmtCm(Number(stepDeg.toFixed(1)))}° bằng thước đo góc quanh tâm O của (O; ${fmtCm(rCm)} cm)`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Bằng cách chia góc ở tâm thành ${n} phần bằng nhau (mỗi góc ${fmtCm(Number(stepDeg.toFixed(1)))}°), hãy vẽ đa giác đều ${n} cạnh nội tiếp đường tròn (O).`,

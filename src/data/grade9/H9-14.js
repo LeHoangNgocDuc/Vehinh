@@ -26,7 +26,7 @@ export function createH914Lesson({rCm=3.1,dCm=1.6}={}){
  ];
 
  return {
-  id:'H9-14',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-14',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường thẳng cắt đường tròn tại hai điểm',sidebarTitle:'Đường thẳng cắt đường tròn',
   subtitle:`Dựng OH = ${fmtCm(dCm)} cm < R = ${fmtCm(rCm)} cm rồi kẻ cát tuyến vuông góc OH cắt (O; R) tại hai điểm A, B`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Dựng đường thẳng a cách tâm O một khoảng d = ${fmtCm(dCm)} cm < R, xác định hai giao điểm A, B và kiểm tra H là trung điểm của AB.`,

@@ -39,7 +39,7 @@ export function createH931Lesson(){
  ];
 
  return {
-  id:'H9-31',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-31',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Xác định tâm nội tiếp từ các đường phân giác của tam giác',sidebarTitle:'Tâm nội tiếp & 3 phân giác',
   subtitle:'Dựng đủ ba đường phân giác góc A, góc B, góc C bằng compa rồi chứng minh đồng quy tại I cách đều 3 cạnh',
   problem:'Cho tam giác ABC. Dựng ba đường phân giác của các góc A, B, C bằng thước thẳng và compa; chứng minh ba đường đồng quy tại tâm nội tiếp I.',

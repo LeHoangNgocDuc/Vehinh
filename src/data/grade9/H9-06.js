@@ -20,7 +20,7 @@ export function createH906Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-06',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-06',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ và phân biệt bán kính, đường kính, dây cung',sidebarTitle:'Bán kính, đường kính, dây cung',
   subtitle:`Trên đường tròn (O; ${fmtCm(rCm)} cm), vẽ đường kính AB, bán kính OC và dây cung DE`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm). Vẽ một đường kính AB, một bán kính OC và một dây cung DE không đi qua tâm O; so sánh độ dài dây DE và đường kính AB.`,

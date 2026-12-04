@@ -21,7 +21,7 @@ export function createH926Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-26',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-26',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ các góc nội tiếp cùng chắn một cung',sidebarTitle:'Góc nội tiếp cùng chắn 1 cung',
   subtitle:`Lấy hai đỉnh C, D khác nhau trên cung lớn AB của (O; ${fmtCm(rCm)} cm), nối CA, CB và DA, DB để kiểm chứng ∠ACB = ∠ADB`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm) và cung nhỏ AB có số đo 100°. Lấy hai điểm phân biệt C, D cùng nằm trên cung lớn AB. Vẽ ∠ACB, ∠ADB và kiểm chứng ∠ACB = ∠ADB.`,

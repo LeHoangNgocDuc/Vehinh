@@ -55,7 +55,7 @@ export function createH905Lesson(){
  ];
 
  return {
-  id:'H9-05',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-05',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Xác định tâm đường tròn bằng đường trung trực của hai dây',sidebarTitle:'Tìm tâm từ hai dây cung',
   subtitle:'Lấy ba điểm A, B, C trên đường tròn, dựng trung trực dây AB và BC bằng compa rồi tìm giao điểm O',
   problem:'Cho một đường tròn nhưng chưa đánh dấu tâm. Hãy xác định tâm O của đường tròn đó bằng thước thẳng và compa.',

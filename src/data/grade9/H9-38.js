@@ -34,7 +34,7 @@ export function createH938Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-38',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-38',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ lục giác đều nội tiếp đường tròn',sidebarTitle:'Lục giác đều nội tiếp',
   subtitle:`Quay đường tròn (O; ${fmtCm(rCm)} cm), giữ nguyên khẩu độ R bước liên tiếp 6 cung chia vòng tròn tại A, B, C, D, E, F rồi nối`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm). Bằng compa (giữ nguyên khẩu độ bằng bán kính R) và thước thẳng, hãy dựng lục giác đều ABCDEF nội tiếp đường tròn (O).`,

@@ -17,7 +17,7 @@ export function createH912Lesson({rOuterCm=3.4,rInnerCm=1.8}={}){
  ];
 
  return {
-  id:'H9-12',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-12',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình vành khuyên theo hai bán kính',sidebarTitle:'Vẽ hình vành khuyên',
   subtitle:`Giữ cố định mũi kim compa tại tâm O, vẽ hai đường tròn đồng tâm (O; ${fmtCm(rOuterCm)} cm) và (O; ${fmtCm(rInnerCm)} cm) rồi tô phần vành khuyên`,
   problem:`Vẽ hình vành khuyên giới hạn bởi hai đường tròn đồng tâm O có bán kính R = ${fmtCm(rOuterCm)} cm và r = ${fmtCm(rInnerCm)} cm. Tính diện tích hình vành khuyên đó.`,

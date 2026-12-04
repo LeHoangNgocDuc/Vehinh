@@ -54,7 +54,7 @@ export function createH929Lesson(){
  ];
 
  return {
-  id:'H9-29',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-29',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Xác định tâm ngoại tiếp từ các đường trung trực của tam giác',sidebarTitle:'Tâm ngoại tiếp & 3 trung trực',
   subtitle:'Dựng đủ ba đường trung trực của ΔABC bằng compa – thước thẳng, chứng minh đồng quy tại tâm O cách đều A, B, C',
   problem:'Cho tam giác ABC. Hãy dựng ba đường trung trực của các cạnh AB, AC, BC bằng thước thẳng và compa; chứng minh ba đường đồng quy tại tâm ngoại tiếp O.',

@@ -42,7 +42,7 @@ export function createH930Lesson(){
  ];
 
  return {
-  id:'H9-30',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-30',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường tròn nội tiếp một tam giác',sidebarTitle:'Đường tròn nội tiếp tam giác',
   subtitle:`Dựng hai tia phân giác ∠A, ∠B cắt nhau tại I, hạ ID ⊥ AB bằng ê-ke rồi quay (I; ID) tiếp xúc cả 3 cạnh ΔABC`,
   problem:'Cho tam giác ABC. Hãy dùng thước thẳng, compa và ê-ke để dựng đường tròn nội tiếp tam giác ABC.',

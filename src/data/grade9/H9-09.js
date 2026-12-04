@@ -22,7 +22,7 @@ export function createH909Lesson({rCm=3.2,minorDeg=110}={}){
  ];
 
  return {
-  id:'H9-09',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-09',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ cung nhỏ, cung lớn giữa hai điểm trên đường tròn',sidebarTitle:'Cung nhỏ và cung lớn',
   subtitle:`Lấy hai điểm A, B trên (O; ${fmtCm(rCm)} cm) chia đường tròn thành cung nhỏ AmB (${minorDeg}°) và cung lớn AnB (${360-minorDeg}°)`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm) và hai điểm A, B nằm trên đường tròn sao cho ∠AOB = ${minorDeg}°. Xác định và phân biệt cung nhỏ AmB với cung lớn AnB.`,

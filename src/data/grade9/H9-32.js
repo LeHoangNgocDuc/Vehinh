@@ -25,7 +25,7 @@ export function createH932Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-32',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-32',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tứ giác nội tiếp đường tròn',sidebarTitle:'Tứ giác nội tiếp đường tròn',
   subtitle:`Lấy 4 điểm A, B, C, D liên tiếp trên (O; ${fmtCm(rCm)} cm), nối tứ giác ABCD và kiểm chứng tổng hai góc đối bằng 180°`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm). Lấy bốn điểm A, B, C, D phân biệt theo thứ tự trên đường tròn, nối thành tứ giác ABCD và kiểm chứng tổng các cặp góc đối.`,

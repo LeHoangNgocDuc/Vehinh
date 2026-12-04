@@ -19,7 +19,7 @@ export function createH922Lesson({rCm=3.2,r2Cm=1.9}={}){
  ];
 
  return {
-  id:'H9-22',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-22',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai đường tròn tiếp xúc trong',sidebarTitle:'Hai đường tròn tiếp xúc trong',
   subtitle:`Đặt khoảng cách hai tâm OO' = R − r = ${fmtCm(Number((rCm-r2Cm).toFixed(2)))} cm, quay (O; R) và (O'; r) chạm nhau tại tiếp điểm T`,
   problem:`Cho R = ${fmtCm(rCm)} cm > r = ${fmtCm(r2Cm)} cm. Vẽ hai đường tròn (O; R) và (O'; r) tiếp xúc trong nhau; xác định tiếp điểm T và vẽ tiếp tuyến chung tại T.`,

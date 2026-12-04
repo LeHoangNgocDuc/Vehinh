@@ -35,7 +35,7 @@ export function createH934Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-34',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-34',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình thang cân nội tiếp đường tròn',sidebarTitle:'Hình thang cân nội tiếp',
   subtitle:`Kẻ hai dây cung song song AB // DC trong (O; ${fmtCm(rCm)} cm) để tạo hình thang cân ABCD nội tiếp với AD = BC`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Hãy dựng hai dây cung song song AB và DC không qua tâm (khác độ dài) để nối thành hình thang cân nội tiếp ABCD; kiểm chứng AD = BC và ∠A + ∠C = 180°.`,

@@ -31,7 +31,7 @@ export function createH903Lesson({distCm=7,elevDeg=32}={}){
   `Hệ thức lượng thực tế: BC = AB · tan(${elevDeg}°) ≈ ${hCm.toFixed(2)} cm (không ước lượng bằng mắt).`
  ];
  return {
-  id:'H9-03',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-03',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình xác định chiều cao và khoảng cách bằng góc nâng',sidebarTitle:'Đo chiều cao và khoảng cách',
   subtitle:`Vẽ mặt đất nằm ngang AB = ${fmtCm(distCm)} cm, dựng góc nâng ${elevDeg}° bằng thước đo góc và đường đứng chiều cao BC`,
   problem:`Mô hình hóa bài toán đo chiều cao của một tháp: người quan sát đứng tại A cách chân tháp B một khoảng nằm ngang biểu diễn bằng ${fmtCm(distCm)} cm, đo được góc nâng nhìn tới đỉnh C là ${elevDeg}°. Hãy dựng hình và tính chiều cao BC theo tỉ số lượng giác.`,

@@ -24,7 +24,7 @@ export function createH901Lesson(){
   'Với góc B: cạnh đối là AC, cạnh kề là AB. Với góc C: cạnh đối là AB, cạnh kề là AC.'
  ];
  return {
-  id:'H9-01',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-01',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác vuông và xác định cạnh đối, cạnh kề, cạnh huyền',sidebarTitle:'Cạnh đối, cạnh kề, cạnh huyền',
   subtitle:'Vẽ tam giác ABC vuông tại A (AB = 8 cm, AC = 5 cm), phân biệt cạnh huyền BC và cặp cạnh đối – kề theo từng góc nhọn',
   problem:'Vẽ tam giác ABC vuông tại A (AB = 8 cm, AC = 5 cm). Xác định cạnh huyền, cạnh đối và cạnh kề đối với góc B và đối với góc C.',

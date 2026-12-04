@@ -19,7 +19,7 @@ export function createH910Lesson({rCm=3.2,deg=70}={}){
  ];
 
  return {
-  id:'H9-10',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-10',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ góc ở tâm chắn một cung có số đo cho trước',sidebarTitle:'Vẽ góc ở tâm theo số đo',
   subtitle:`Dựng đường tròn (O; ${fmtCm(rCm)} cm) và đặt thước đo góc tại tâm O để vẽ ∠AOB = ${deg}° chắn cung AB`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm). Dùng thước đo góc và thước thẳng vẽ góc ở tâm ∠AOB = ${deg}°, xác định cung bị chắn AB.`,

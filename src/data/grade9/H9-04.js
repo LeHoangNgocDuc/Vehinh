@@ -21,7 +21,7 @@ export function createH904Lesson({rCm=3.2}={}){
   `Mọi điểm A trên đường tròn đều thỏa mãn OA = R = ${fmtCm(rCm)} cm.`
  ];
  return {
-  id:'H9-04',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-04',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường tròn biết tâm và bán kính bằng compa',sidebarTitle:'Vẽ đường tròn tâm O, bán kính R',
   subtitle:`Đặt mũi kim cố định tại O, mở khẩu độ R = ${fmtCm(rCm)} cm và quay compa đủ 360°`,
   problem:`Cho điểm O cố định. Hãy dùng compa vẽ đường tròn (O; ${fmtCm(rCm)} cm), lấy điểm A thuộc đường tròn và kẻ bán kính OA.`,

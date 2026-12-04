@@ -31,7 +31,7 @@ export function createH907Lesson({rCm=3.2,ohCm=1.6}={}){
  ];
 
  return {
-  id:'H9-07',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-07',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ dây cung vuông góc với một đường kính và trung điểm dây',sidebarTitle:'Đường kính vuông góc dây',
   subtitle:`Dùng ê-ke dựng dây CD ⊥ AB tại H trên (O; ${fmtCm(rCm)} cm) và kiểm chứng HC = HD`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm) và đường kính AB. Lấy điểm H trên đoạn OB sao cho OH = ${fmtCm(ohCm)} cm, dựng dây CD vuông góc với AB tại H. Chứng minh và kiểm tra HC = HD.`,

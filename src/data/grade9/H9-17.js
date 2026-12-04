@@ -68,7 +68,7 @@ export function createH917Lesson({O=[320,290],rCm=2.4,P=[680,290]}={}){
  ];
 
  return {
-  id:'H9-17',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-17',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng tiếp tuyến từ điểm nằm ngoài đường tròn',sidebarTitle:'Tiếp tuyến từ điểm ngoài P',
   subtitle:`Dựng trung điểm M của OP bằng compa, quay đường tròn (M; MO) cắt (O; R) tại T₁, T₂ rồi nối hai tiếp tuyến PT₁, PT₂`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm) và điểm P nằm ngoài đường tròn. Hãy dùng thước thẳng và compa dựng hai tiếp tuyến đi qua P tới đường tròn (O).`,

@@ -27,7 +27,7 @@ export function createH915Lesson({rCm=2.8}={}){
  ];
 
  return {
-  id:'H9-15',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-15',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ đường thẳng tiếp xúc đường tròn tại một điểm',sidebarTitle:'Đường thẳng tiếp xúc đường tròn',
   subtitle:`Trên (O; ${fmtCm(rCm)} cm), lấy điểm H ở đỉnh trên (OH = R) và dùng ê-ke vẽ tiếp tuyến đi qua H vuông góc OH`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Lấy điểm H trên đường tròn và dựng đường thẳng tiếp xúc với đường tròn tại đúng điểm H (d = R).`,

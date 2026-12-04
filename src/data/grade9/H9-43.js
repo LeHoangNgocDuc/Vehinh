@@ -27,7 +27,7 @@ export function createH943Lesson({aCoeff=0.5}={}){
  ];
 
  return {
-  id:'H9-43',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-43',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng các cặp điểm đối xứng qua trục tung của đồ thị parabol',sidebarTitle:'Đối xứng trục của parabol',
   subtitle:'Dựng nhánh phải parabol rồi lấy đối xứng qua trục tung Oy bằng thước & compa cho cặp điểm A–A\' và B–B\'',
   problem:`Cho parabol (P): y = ${aCoeff}x². Hãy dựng hai cặp điểm đối xứng A(−3; ${aCoeff*9}) ↔ A'(3; ${aCoeff*9}) và B(−2; ${aCoeff*4}) ↔ B'(2; ${aCoeff*4}) qua trục tung Oy và kiểm chứng Oy là trung trực của AA', BB'.`,

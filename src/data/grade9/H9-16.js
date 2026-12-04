@@ -37,7 +37,7 @@ export function createH916Lesson({rCm=2.9,angleDeg=-35}={}){
  ];
 
  return {
-  id:'H9-16',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-16',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Dựng tiếp tuyến tại một điểm thuộc đường tròn bằng vuông góc với bán kính',sidebarTitle:'Dựng tiếp tuyến tại điểm T',
   subtitle:`Kẻ bán kính OT trong (O; ${fmtCm(rCm)} cm), trượt ê-ke dọc theo OT đến T rồi kẻ đường thẳng vuông góc với OT`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm) và một điểm T nằm trên đường tròn. Hãy dựng tiếp tuyến của đường tròn (O) tại điểm T bằng thước thẳng và ê-ke.`,

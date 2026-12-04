@@ -41,7 +41,7 @@ function buildH942Variant({mode='pos',includeVariants=false}={}){
  ];
 
  const lesson={
-  id:'H9-42',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-42',grade:9,chapter:CH6,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ đường parabol y = ax² đi qua các điểm từ bảng giá trị · ${labelTag}`,sidebarTitle:'Vẽ đồ thị parabol y = ax²',
   subtitle:'Chấm các điểm bảng giá trị và nối cong trơn mượt qua đỉnh O(0; 0) cho cả trường hợp a > 0 và a < 0',
   problem:'Vẽ đồ thị của hàm số y = 0,5x² và y = −0,5x² trên hệ trục tọa độ Oxy.',

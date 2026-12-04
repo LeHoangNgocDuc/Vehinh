@@ -60,7 +60,7 @@ function buildH933Variant({mode='rectangle',includeVariants=false}={}){
  ];
 
  const lesson={
-  id:'H9-33',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-33',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ hình chữ nhật, hình vuông nội tiếp đường tròn · ${labelTag}`,sidebarTitle:'Hình chữ nhật, vuông nội tiếp',
   subtitle:'Kẻ hai đường kính cắt nhau tại tâm O (lệch góc với hình chữ nhật, vuông góc với hình vuông) và nối 4 đầu mút',
   problem:'Cho đường tròn (O; R). Hãy vẽ hình chữ nhật nội tiếp (từ hai đường kính bất kì) và hình vuông nội tiếp (từ hai đường kính vuông góc).',

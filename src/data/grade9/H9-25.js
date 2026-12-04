@@ -24,7 +24,7 @@ export function createH925Lesson({rCm=3.2,centralDeg=110}={}){
  ];
 
  return {
-  id:'H9-25',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-25',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ góc nội tiếp chắn một cung đường tròn',sidebarTitle:'Vẽ góc nội tiếp',
   subtitle:`Trên (O; ${fmtCm(rCm)} cm), lấy cung nhỏ AB (${centralDeg}°) và đỉnh C thuộc cung lớn, nối CA, CB và đối chiếu ∠ACB = 1/2 ∠AOB`,
   problem:`Vẽ đường tròn (O; ${fmtCm(rCm)} cm), lấy hai điểm A, B trên đường tròn tạo góc ở tâm ∠AOB = ${centralDeg}° và lấy điểm C trên cung lớn AB. Vẽ góc nội tiếp ∠ACB chắn cung nhỏ AB và kiểm chứng ∠ACB = 1/2 ∠AOB.`,

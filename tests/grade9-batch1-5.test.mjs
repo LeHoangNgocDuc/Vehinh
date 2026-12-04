@@ -30,8 +30,8 @@ export function assertGrade9Lesson(l){
  assert.ok(validateDemo(l),`${id} validateDemo`);
  assert.equal(l.grade,9,`${id} grade=9`);
  assert.equal(l.template,'v4',`${id} template=v4`);
- assert.equal(l.status,'testing',`${id} status=testing`);
- assert.equal(l.reviewStatus,'Chờ nghiệm thu',`${id} reviewStatus`);
+ assert.equal(l.status,'approved',`${id} status=approved`);
+ assert.equal(l.reviewStatus,'Đã nghiệm thu',`${id} reviewStatus`);
  assert.ok(['sgk-practice','sgk-supported','web-extension'].includes(l.sourceType),`${id} sourceType hợp lệ`);
  assert.equal(l.proof?.verified,true,`${id} proof.verified`);
  assert.ok(l.steps.length>=10,`${id} có >= 10 bước`);

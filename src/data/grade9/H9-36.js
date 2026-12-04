@@ -35,7 +35,7 @@ export function createH936Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-36',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-36',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ tam giác đều nội tiếp đường tròn',sidebarTitle:'Tam giác đều nội tiếp',
   subtitle:`Giữ nguyên bán kính R = ${fmtCm(rCm)} cm chia đường tròn thành 6 cung bằng compa rồi nối 3 đỉnh cách đều A, B, C`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Bằng thước thẳng và compa (không dùng thước đo góc), hãy dựng tam giác đều ABC nội tiếp đường tròn (O).`,

@@ -20,7 +20,7 @@ export function createH923Lesson({rCm=3.2,r2Cm=1.8}={}){
  ];
 
  return {
-  id:'H9-23',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-23',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai đường tròn đồng tâm',sidebarTitle:'Hai đường tròn đồng tâm',
   subtitle:`Giữ cố định mũi kim compa tại cùng một tâm O, lần lượt quay (O; ${fmtCm(rCm)} cm) và (O; ${fmtCm(r2Cm)} cm)`,
   problem:`Vẽ hai đường tròn đồng tâm O có bán kính R = ${fmtCm(rCm)} cm và r = ${fmtCm(r2Cm)} cm. So sánh vị trí tương đối và khoảng cách tâm d.`,

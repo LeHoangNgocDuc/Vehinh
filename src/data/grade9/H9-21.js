@@ -32,7 +32,7 @@ export function createH921Lesson({rCm=2.8,r2Cm=2.2,dCm=3.8}={}){
  ];
 
  return {
-  id:'H9-21',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-21',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai đường tròn cắt nhau tại hai điểm',sidebarTitle:'Hai đường tròn cắt nhau',
   subtitle:`Đặt OO' = ${fmtCm(dCm)} cm thỏa |R − r| < OO' < R + r, quay (O; ${fmtCm(rCm)} cm) và (O'; ${fmtCm(r2Cm)} cm) cắt nhau tại A, B`,
   problem:`Cho R = ${fmtCm(rCm)} cm, r = ${fmtCm(r2Cm)} cm và OO' = ${fmtCm(dCm)} cm. Vẽ hai đường tròn (O; R) và (O'; r) cắt nhau tại A, B; kiểm chứng OO' ⊥ AB tại trung điểm H.`,

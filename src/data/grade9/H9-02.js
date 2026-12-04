@@ -106,7 +106,7 @@ function buildH902Variant({mode='hypotenuse',includeVariants=false}={}){
  }
 
  const lesson={
-  id:'H9-02',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-02',grade:9,chapter:CH4,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Dựng tam giác vuông biết một cạnh và một góc nhọn · ${titleTag}`,sidebarTitle:'Dựng tam giác vuông (cạnh & góc)',
   subtitle:`Dựng ΔABC vuông tại A biết ${givenText}`,
   problem:`Dựng tam giác ABC vuông tại A biết ${givenText}.`,

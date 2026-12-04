@@ -47,7 +47,7 @@ export function createH918Lesson({O=[330,295],rCm=2.4,P=[670,225]}={}){
  ];
 
  return {
-  id:'H9-18',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-18',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai tiếp tuyến của đường tròn cắt nhau tại một điểm',sidebarTitle:'Hai tiếp tuyến cắt nhau tại P',
   subtitle:`Dựng hai tiếp tuyến PT₁, PT₂ cắt nhau tại P và kiểm chứng PT₁ = PT₂, tính chất phân giác và OP ⊥ T₁T₂`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm) và hai tiếp tuyến qua tiếp điểm T₁, T₂ cắt nhau tại điểm P ngoài đường tròn. Kiểm chứng các tính chất của hai tiếp tuyến cắt nhau.`,

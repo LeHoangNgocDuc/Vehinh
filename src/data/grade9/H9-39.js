@@ -40,7 +40,7 @@ function buildH939Variant({shape='pentagon',includeVariants=false}={}){
  ];
 
  const lesson={
-  id:'H9-39',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-39',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Biểu diễn ngũ giác đều, bát giác đều nội tiếp · ${labelTag}`,sidebarTitle:'Ngũ giác, bát giác đều nội tiếp',
   subtitle:`Biểu diễn đa giác đều ${n} cạnh trên (O; ${fmtCm(rCm)} cm) bằng chia đều góc ở tâm ${stepDeg}°`,
   problem:'Cho đường tròn (O; R). Hãy biểu diễn ngũ giác đều (n = 5, góc 72°) và bát giác đều (n = 8, góc 45°) nội tiếp đường tròn (O).',

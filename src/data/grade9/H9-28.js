@@ -77,7 +77,7 @@ function buildH928Variant({mode='acute',includeVariants=false}={}){
  ];
 
  const lesson={
-  id:'H9-28',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-28',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:`Vẽ đường tròn ngoại tiếp một tam giác · ${labelTag}`,sidebarTitle:'Đường tròn ngoại tiếp tam giác',
   subtitle:'Dựng hai đường trung trực cạnh AB, AC bằng compa tìm tâm O và quay đường tròn (O; OA) qua A, B, C',
   problem:'Cho tam giác ABC. Hãy dùng thước thẳng và compa dựng đường tròn ngoại tiếp tam giác ABC (gồm trường hợp tam giác nhọn và tam giác tù).',

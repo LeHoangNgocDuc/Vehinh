@@ -20,7 +20,7 @@ export function createH911Lesson({rCm=3.2,deg=75}={}){
  ];
 
  return {
-  id:'H9-11',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-11',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình quạt tròn theo góc ở tâm và bán kính',sidebarTitle:'Vẽ hình quạt tròn',
   subtitle:`Dựng hình quạt tròn bán kính R = ${fmtCm(rCm)} cm, góc ở tâm n = ${deg}° và tô gạch phần quạt OAB`,
   problem:`Vẽ hình quạt tròn thuộc đường tròn (O; ${fmtCm(rCm)} cm) ứng với góc ở tâm ∠AOB = ${deg}°. Tính độ dài cung AB và diện tích hình quạt tròn OAB.`,

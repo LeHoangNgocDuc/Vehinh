@@ -21,7 +21,7 @@ export function createH919Lesson({rCm=2.2,r2Cm=1.8,dCm=6.2}={}){
  ];
 
  return {
-  id:'H9-19',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-19',grade:9,chapter:CH5,template:'v4',sourceType:'sgk-practice',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hai đường tròn rời nhau ở ngoài',sidebarTitle:'Hai đường tròn ở ngoài nhau',
   subtitle:`Dựng hai tâm O, O' cách nhau d = ${fmtCm(dCm)} cm > R + r = ${fmtCm(rCm+r2Cm)} cm và quay hai đường tròn (O; R), (O'; r)`,
   problem:`Cho trước R = ${fmtCm(rCm)} cm, r = ${fmtCm(r2Cm)} cm và khoảng cách hai tâm OO' = ${fmtCm(dCm)} cm. Vẽ hai đường tròn (O; R) và (O'; r), kiểm chứng hai đường tròn ở ngoài nhau.`,

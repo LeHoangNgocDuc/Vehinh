@@ -22,7 +22,7 @@ export function createH937Lesson({rCm=3.2}={}){
  ];
 
  return {
-  id:'H9-37',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-37',grade:9,chapter:CH9,template:'v4',sourceType:'sgk-supported',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ hình vuông nội tiếp đường tròn',sidebarTitle:'Hình vuông nội tiếp đường tròn',
   subtitle:`Vẽ (O; ${fmtCm(rCm)} cm), kẻ hai đường kính vuông góc AC ⊥ BD bằng ê-ke rồi nối bốn đỉnh A, B, C, D`,
   problem:`Cho đường tròn (O; ${fmtCm(rCm)} cm). Hãy dựng hình vuông ABCD nội tiếp đường tròn (O) bằng hai đường kính vuông góc.`,

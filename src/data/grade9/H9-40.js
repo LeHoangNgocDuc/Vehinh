@@ -31,7 +31,7 @@ export function createH940Lesson({rCm=3.1,rotateDeg=36}={}){
  ];
 
  return {
-  id:'H9-40',grade:9,chapter:CH9,template:'v4',sourceType:'web-extension',status:'testing',reviewStatus:'Chờ nghiệm thu',
+  id:'H9-40',grade:9,chapter:CH9,template:'v4',sourceType:'web-extension',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Quay các đỉnh đa giác đều quanh tâm theo một góc cho trước',sidebarTitle:'Phép quay đa giác đều',
   subtitle:`Quay bốn đỉnh hình vuông ABCD quanh tâm O theo chiều kim đồng hồ góc ${rotateDeg}° thu được hình vuông A'B'C'D'`,
   problem:`Cho hình vuông ABCD nội tiếp (O; ${fmtCm(rCm)} cm). Thực hiện phép quay quanh tâm O góc ${rotateDeg}° theo chiều kim đồng hồ biến A, B, C, D thành A', B', C', D'; kiểm chứng A'B'C'D' vẫn là đa giác đều nội tiếp (O).`,
