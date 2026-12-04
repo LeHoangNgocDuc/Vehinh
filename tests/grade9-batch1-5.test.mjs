@@ -15,6 +15,10 @@ import {createH913Lesson} from '../src/data/grade9/H9-13.js';
 import {createH914Lesson} from '../src/data/grade9/H9-14.js';
 import {createH915Lesson} from '../src/data/grade9/H9-15.js';
 import {createH916Lesson} from '../src/data/grade9/H9-16.js';
+import {createH917Lesson} from '../src/data/grade9/H9-17.js';
+import {createH918Lesson} from '../src/data/grade9/H9-18.js';
+import {createH919Lesson} from '../src/data/grade9/H9-19.js';
+import {createH920Lesson} from '../src/data/grade9/H9-20.js';
 import {renderGuidedScene,validateDemo} from '../src/guide/engine.js';
 import {getStepLabelLayout,verifyLabelLayout} from '../src/guide/labelPlan.js';
 import {easeInOutCubic,easeOutQuad} from '../src/core/geometry.js';
@@ -81,4 +85,28 @@ test('Toán 9 Đợt 4 (H9-13..H9-16): Vị trí tương đối đường thẳn
  assert.throws(()=>createH914Lesson({rCm:3,dCm:3.2}));
  assert.throws(()=>createH915Lesson({rCm:0.5}));
  assert.throws(()=>createH916Lesson({rCm:4.5}));
+});
+
+test('Toán 9 Đợt 5 (H9-17..H9-20): Bài trọng tâm H9-17 hai tiếp tuyến từ P và vị trí hai đường tròn',()=>{
+ for(const id of ['H9-17','H9-18','H9-19','H9-20'])assertGrade9Lesson(demos[id]);
+ const h17=demos['H9-17'];
+ assert.equal(h17.proof.opGtR,true);
+ assert.equal(h17.proof.omEqMp,true);
+ assert.equal(h17.proof.mtEqualMo,true);
+ assert.equal(h17.proof.otEqualR,true);
+ assert.equal(h17.proof.perp1,true);
+ assert.equal(h17.proof.perp2,true);
+ assert.equal(h17.proof.tangentsEqual,true);
+ assert.equal(h17.proof.anglePEqual,true);
+ assert.equal(h17.proof.angleOEqual,true);
+ // Bảo đảm trung điểm M chưa xuất hiện trước khi kẻ trung trực EF
+ const efIdx=h17.steps.findIndex(s=>s.action?.type==='line'&&/(E,\s*F|EF)/.test(s.title));
+ const mIdx=h17.steps.findIndex(s=>s.action?.type==='point'&&s.action?.name==='M');
+ assert.ok(efIdx>0&&mIdx>efIdx,'H9-17 phải kẻ đường trung trực EF xong mới chấm trung điểm M');
+ // Chặn điểm P nằm trong hoặc trên đường tròn
+ assert.throws(()=>createH917Lesson({O:[320,290],rCm:2.4,P:[380,290]}));
+ assert.throws(()=>createH917Lesson({O:[320,290],rCm:2.4,P:[440,290]}));
+ assert.throws(()=>createH918Lesson({O:[330,295],rCm:2.4,P:[350,295]}));
+ assert.throws(()=>createH919Lesson({rCm:2.2,r2Cm:1.8,dCm:3.5}));
+ assert.throws(()=>createH920Lesson({rCm:4.5,r2Cm:3.0}));
 });
