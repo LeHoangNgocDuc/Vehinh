@@ -9,6 +9,8 @@ import {createH924Lesson} from '../src/data/grade9/H9-24.js';
 import {createH925Lesson} from '../src/data/grade9/H9-25.js';
 import {createH927Lesson} from '../src/data/grade9/H9-27.js';
 import {createH928Lesson} from '../src/data/grade9/H9-28.js';
+import {createH932Lesson} from '../src/data/grade9/H9-32.js';
+import {createH933Lesson} from '../src/data/grade9/H9-33.js';
 
 test('Toán 9 Đợt 6 (H9-21..H9-24): Vị trí tương đối hai đường tròn (cắt nhau, tiếp xúc trong, đồng tâm, đựng nhau)',()=>{
  for(const id of ['H9-21','H9-22','H9-23','H9-24'])assertGrade9Lesson(demos[id]);
@@ -30,4 +32,14 @@ test('Toán 9 Đợt 7 (H9-25..H9-28): Góc nội tiếp và nâng cấp V4.1 đ
  assert.throws(()=>createH925Lesson({rCm:3,centralDeg:180}));
  assert.throws(()=>createH927Lesson({rCm:3,cDeg:10}));
  assert.throws(()=>createH928Lesson({mode:'invalid'}));
+});
+
+test('Toán 9 Đợt 8 (H9-29..H9-33): Đồng quy trung trực/phân giác, đường tròn nội tiếp và tứ giác nội tiếp',()=>{
+ for(const id of ['H9-29','H9-30','H9-31','H9-32','H9-33'])assertGrade9Lesson(demos[id]);
+ assert.equal(demos['H9-29'].proof.concurrent,true);
+ assert.equal(demos['H9-31'].proof.concurrent,true);
+ assert.equal(demos['H9-33'].variants.length,2);
+ for(const v of demos['H9-33'].variants)assertGrade9Lesson(v.lesson);
+ assert.throws(()=>createH932Lesson({rCm:0.8}));
+ assert.throws(()=>createH933Lesson({mode:'invalid'}));
 });
