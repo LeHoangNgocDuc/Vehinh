@@ -18,6 +18,10 @@ import {createH917Lesson} from './H9-17.js';
 import {createH918Lesson} from './H9-18.js';
 import {createH919Lesson} from './H9-19.js';
 import {createH920Lesson} from './H9-20.js';
+import {createH921Lesson} from './H9-21.js';
+import {createH922Lesson} from './H9-22.js';
+import {createH923Lesson} from './H9-23.js';
+import {createH924Lesson} from './H9-24.js';
 
 export function createGrade9Lessons(){
  return [
@@ -40,6 +44,10 @@ export function createGrade9Lessons(){
   createH917Lesson(),
   createH918Lesson(),
   createH919Lesson(),
-  createH920Lesson()
+  createH920Lesson(),
+  createH921Lesson(),
+  createH922Lesson(),
+  createH923Lesson(),
+  createH924Lesson()
  ];
 }
