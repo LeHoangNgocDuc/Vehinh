@@ -7,6 +7,10 @@ import {createH904Lesson} from '../src/data/grade9/H9-04.js';
 import {createH906Lesson} from '../src/data/grade9/H9-06.js';
 import {createH907Lesson} from '../src/data/grade9/H9-07.js';
 import {createH908Lesson} from '../src/data/grade9/H9-08.js';
+import {createH909Lesson} from '../src/data/grade9/H9-09.js';
+import {createH910Lesson} from '../src/data/grade9/H9-10.js';
+import {createH911Lesson} from '../src/data/grade9/H9-11.js';
+import {createH912Lesson} from '../src/data/grade9/H9-12.js';
 import {renderGuidedScene,validateDemo} from '../src/guide/engine.js';
 import {getStepLabelLayout,verifyLabelLayout} from '../src/guide/labelPlan.js';
 import {easeInOutCubic,easeOutQuad} from '../src/core/geometry.js';
@@ -53,4 +57,12 @@ test('Toán 9 Đợt 2 (H9-05..H9-08): Tâm đường tròn từ hai dây, đư�
  assert.throws(()=>createH907Lesson({rCm:3,ohCm:3.2}));
  assert.throws(()=>createH908Lesson({rCm:3,dCm:3}));
  assert.throws(()=>createH908Lesson({rCm:3,dCm:-0.5}));
+});
+
+test('Toán 9 Đợt 3 (H9-09..H9-12): Cung nhỏ/lớn, góc ở tâm, hình quạt tròn và hình vành khuyên',()=>{
+ for(const id of ['H9-09','H9-10','H9-11','H9-12'])assertGrade9Lesson(demos[id]);
+ assert.throws(()=>createH909Lesson({rCm:3,minorDeg:180}));
+ assert.throws(()=>createH910Lesson({rCm:3,deg:0}));
+ assert.throws(()=>createH911Lesson({rCm:3,deg:180}));
+ assert.throws(()=>createH912Lesson({rOuterCm:2,rInnerCm:2.5}));
 });
