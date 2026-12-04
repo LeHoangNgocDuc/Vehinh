@@ -13,6 +13,7 @@ import {alignLessonWithVariants} from '../core/gridAlign.js';
 import {createGrade6Lessons} from './grade6/index.js';
 import {createGrade7Lessons} from './grade7/index.js';
 import {createGrade8Lessons} from './grade8/index.js';
+import {createGrade9Lessons} from './grade9/index.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='',speechText='')=>({
  title,
@@ -132,6 +133,7 @@ const rawLessons=[
  ...createGrade6Lessons(),
  ...createGrade7Lessons(),
  ...createGrade8Lessons(),
+ ...createGrade9Lessons(),
  createH928CircumcircleLesson()
 ];
 

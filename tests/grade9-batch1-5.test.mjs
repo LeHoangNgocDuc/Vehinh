@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {demos} from '../src/data/demos.js';
+import {createH902Lesson} from '../src/data/grade9/H9-02.js';
+import {createH903Lesson} from '../src/data/grade9/H9-03.js';
+import {createH904Lesson} from '../src/data/grade9/H9-04.js';
+import {renderGuidedScene,validateDemo} from '../src/guide/engine.js';
+import {getStepLabelLayout,verifyLabelLayout} from '../src/guide/labelPlan.js';
+import {easeInOutCubic,easeOutQuad} from '../src/core/geometry.js';
+import {resolveStepSpeech} from '../src/guide/voice-guide.js';
+
+export function assertGrade9Lesson(l){
+ assert.ok(l,`Thiếu bài`);
+ const id=l.id;
+ assert.ok(validateDemo(l),`${id} validateDemo`);
+ assert.equal(l.grade,9,`${id} grade=9`);
+ assert.equal(l.template,'v4',`${id} template=v4`);
+ assert.equal(l.status,'testing',`${id} status=testing`);
+ assert.equal(l.reviewStatus,'Chờ nghiệm thu',`${id} reviewStatus`);
+ assert.ok(['sgk-practice','sgk-supported','web-extension'].includes(l.sourceType),`${id} sourceType hợp lệ`);
+ assert.equal(l.proof?.verified,true,`${id} proof.verified`);
+ assert.ok(l.steps.length>=10,`${id} có >= 10 bước`);
+ for(let i=0;i<l.steps.length;i++){
+  assert.ok(resolveStepSpeech(l.steps[i]).length>=10,`${id} bước ${i+1} thiếu voice speech`);
+  const svg=renderGuidedScene(l,{cursor:i,busy:true,progress:.5,movementProgress:easeInOutCubic(.5),strokeProgress:easeOutQuad(.5)},{grid:'notebook',showAux:true,showTools:true});
+  assert.doesNotMatch(svg,/\b(?:NaN|undefined|Infinity)\b/,`${id} bước ${i+1} lỗi NaN/undefined`);
+ }
+ const done=renderGuidedScene(l,{cursor:l.steps.length,busy:false,progress:0},{grid:'notebook',showAux:false,showTools:false});
+ assert.match(done,/Đã hoàn thành bài dựng/,`${id} finishSummary`);
+ const layout=getStepLabelLayout(l,l.steps.length,{showAux:false});
+ const lv=verifyLabelLayout(layout);
+ assert.equal(lv.length,0,`${id} vi phạm nhãn: ${JSON.stringify(lv)}`);
+}
+
+test('Toán 9 Đợt 1 (H9-01..H9-04): Tam giác vuông lượng giác và vẽ đường tròn tâm O',()=>{
+ for(const id of ['H9-01','H9-02','H9-03','H9-04'])assertGrade9Lesson(demos[id]);
+ // Kiểm tra đủ 3 biến thể của H9-02
+ assert.equal(demos['H9-02'].variants.length,3);
+ for(const v of demos['H9-02'].variants)assertGrade9Lesson(v.lesson);
+ assert.throws(()=>createH902Lesson({mode:'invalid'}));
+ assert.throws(()=>createH903Lesson({distCm:0,elevDeg:30}));
+ assert.throws(()=>createH903Lesson({distCm:6,elevDeg:85}));
+ assert.throws(()=>createH904Lesson({rCm:0}));
+ assert.throws(()=>createH904Lesson({rCm:5}));
+});
