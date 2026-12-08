@@ -137,7 +137,7 @@ function syncVoiceUI(vs=voice.state){
    if(!vs.voices.length){
     const opt=document.createElement('option');
     opt.value='';
-    opt.textContent=vs.voicesLoaded?'Chưa phát hiện giọng vi-VN':'Tự động chọn giọng vi-VN';
+    opt.textContent=vs.voicesLoaded?'Chưa phát hiện giọng vi-VN':vs.rawVoiceCount===0?'Giọng tiếng Việt của thiết bị (vi-VN)':'Tự động chọn giọng vi-VN';
     voiceSel.append(opt);
    }else{
     for(const v of vs.voices){
@@ -281,9 +281,13 @@ function render(state=player.state){
  const isV4=lesson?.template==='v4';
  $('app').dataset.lesson=selected;
  $('app').dataset.template=isV4?'v4':'v3';
- $('lessonCode').textContent=selected;
+ const lessonCode=selected;
+ $('lessonCode').textContent=lessonCode;
  $('lessonTitle').textContent=lesson?.title||item.title;
  $('lessonSubtitle').textContent=lesson?.subtitle||'Đang xây dựng kịch bản và hoạt ảnh hướng dẫn';
+ if(typeof document!=='undefined'){
+  document.title=`${lessonCode} · ${lesson?.title||item.title} — Web vẽ hình của Trung tâm An Phúc`;
+ }
  $('sourceLabel').textContent=lesson?.source||`Mục lục KNTT · ${item.chapter.title}`;
  $('sourceNote').textContent=lesson?.sourceNote||'Mới phân loại theo dạng; chưa có quy trình dựng đã kiểm chứng.';
 
@@ -426,7 +430,7 @@ function buildExportSvgDocument(){
  const fontScale=fontScaleOf($('fontSizeSelect')?.value||'normal');
  const body=renderGuidedScene(lesson,player.state,{grid,showAux,showTools:false,zoomScale:1,fontScale});
  const style='<style>.point-name,.geo-label{font:italic bold 20.5px Georgia,serif;stroke-linejoin:round}</style>';
- return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">${style}${body}<text x="938" y="636" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" fill="#679b91">SMART HÌNH HỌC · Đ</text></svg>`;
+ return `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">${style}${body}<text x="938" y="636" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" fill="#679b91">Web vẽ hình của Trung tâm An Phúc · Smart Hình Học</text></svg>`;
 }
 
 function exportSvg(){
@@ -471,6 +475,12 @@ function exportPng(){
 $('gradeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(b)switchGrade(Number(b.dataset.grade));});
 $('lessonSearch').addEventListener('input',e=>{search=e.target.value.trim();renderCatalog();});
 $('menuToggle').addEventListener('click',()=>setDrawer(!$('app').classList.contains('menu-open')));
+if($('sidebarToggle')){
+ $('sidebarToggle').addEventListener('click',()=>{
+  const collapsed=$('app').classList.toggle('sidebar-collapsed');
+  $('sidebarToggle').setAttribute('aria-expanded',String(!collapsed));
+ });
+}
 $('menuClose').addEventListener('click',()=>setDrawer(false));
 $('backdrop').addEventListener('click',()=>setDrawer(false));
 
@@ -571,10 +581,13 @@ if($('voiceToggle')){
    if(!voice.hasVietnameseVoice){
     voice.refreshVoices();
    }
-   if(voice.hasVietnameseVoice){
+   if(voice.canAttemptSpeak){
     const st=currentDisplayedStep();
     const token=player.generation;
-    if(st)voice.speakStep(st,{onEnd:()=>player.notifyAudioDone(token)});
+    if(st){
+     const res=voice.speakStep(st,{onEnd:()=>player.notifyAudioDone(token)});
+     if(!res.spoken&&voice.missingVoiceMessage)note(voice.missingVoiceMessage);
+    }
    }else if(voice.missingVoiceMessage){
     note(voice.missingVoiceMessage);
    }
@@ -586,6 +599,7 @@ if($('voiceToggle')){
 if($('speakStep')){
  $('speakStep').onclick=()=>{
   voice.userActivated=true;
+  if(!voice.hasVietnameseVoice)voice.refreshVoices();
   const st=currentDisplayedStep();
   if(!st)return;
   const res=voice.speakStep(st,{force:true});

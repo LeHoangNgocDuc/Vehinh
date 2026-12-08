@@ -11,6 +11,7 @@ import {
  angleBetweenRaysDeg,
  selectBisectorIntersection
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const sub2=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 
@@ -145,8 +146,8 @@ export function createH814MidsegmentLesson(){
   id:'H8-14',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Thực hành',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Lấy trung điểm hai cạnh tam giác và vẽ đường trung bình',sidebarTitle:'Đường trung bình của tam giác',
   subtitle:'Xác định trung điểm M của AB, trung điểm N của AC rồi nối đường trung bình MN',
-  problem:'Cho tam giác ABC. Xác định trung điểm M của cạnh AB, trung điểm N của cạnh AC, vẽ đường trung bình MN và kiểm tra quan hệ với cạnh BC.',
-  parameters:{bcCm:Number(bcCm.toFixed(2)),mnCm:Number(mnCm.toFixed(2))},tools:['Thước thẳng','Bút chì'],source:SRC_B16,sourceNote:NOTE,
+  problem:'Cho tam giác ABC. Dùng compa dựng trung điểm M của cạnh AB, trung điểm N của cạnh AC, vẽ đường trung bình MN và kiểm tra quan hệ với cạnh BC.',
+  parameters:{bcCm:Number(bcCm.toFixed(2)),mnCm:Number(mnCm.toFixed(2))},tools:['Thước thẳng','Compa','Bút chì'],source:SRC_B16,sourceNote:NOTE,
   check:checkItems.join(' '),checkItems,geometry:{A,B,C,M,N},proof,validation:proof,measure:{mn:mnCm,bc:bcCm,ratio:mnCm/bcCm},
   steps:[
    step('Chấm đỉnh A, B, C của tam giác','Em chấm đỉnh A phía trên và hai đỉnh B, C phía dưới.','Ba đỉnh không thẳng hàng.',{type:'point',p:A,name:'A',dx:0,dy:-16,smoothTouch:true},'pencil',750,null,'','Em chấm đỉnh A ở phía trên.'),
@@ -154,10 +155,10 @@ export function createH814MidsegmentLesson(){
    step('Chấm đỉnh C','Chấm đỉnh C bên phải.','Hoàn tất ba đỉnh.',{type:'point',p:C,name:'C',dx:20,dy:16,smoothTouch:true},'pencil',700,null,'','Em chấm đỉnh C.'),
    step('Kẻ ba cạnh AB, BC, CA','Dùng thước thẳng nối lần lượt AB, BC và CA.','Nét vẽ gọn đúng qua các đỉnh.',{type:'line',a:A,b:B,rulerSpan:[A,B]},'ruler',950,null,'','Em nối cạnh A B.'),
    step('Nối cạnh đáy BC','Đặt thước nối B với C.','Giữ thước thẳng qua B và C.',{type:'line',a:B,b:C,rulerSpan:[B,C]},'ruler',950,null,'','Em nối cạnh đáy B C.'),
-   step('Nối cạnh CA','Đặt thước nối C về A hoàn thành tam giác ABC.','Chuẩn bị đo tìm trung điểm hai cạnh.',{type:'line',a:C,b:A,rulerSpan:[C,A]},'ruler',950,null,'','Em nối cạnh C A.'),
-   step('Đo cạnh AB và chấm trung điểm M','Đặt thước dọc theo cạnh AB, chia đôi độ dài AB và chấm trung điểm M.','Phải đo chính xác để AM = MB, không ước lượng bằng mắt.',{type:'point',p:M,name:'M',dx:-22,dy:-4,smoothTouch:true,focusPoints:[M]},'ruler',1150,{kind:'ruler',a:A,b:B,badge:'AM = MB = AB/2'},'','Em đặt thước đo cạnh A B và chấm trung điểm M.'),
+   step('Nối cạnh CA','Đặt thước nối C về A hoàn thành tam giác ABC.','Chuẩn bị dùng compa dựng trung điểm hai cạnh.',{type:'line',a:C,b:A,rulerSpan:[C,A]},'ruler',950,null,'','Em nối cạnh C A.'),
+   ...constructMidpointWithCompass({A,B,nameA:'A',nameB:'B',midName:'M',pName:'P1',qName:'Q1',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đánh dấu AM = MB','Gạch một vạch bằng nhau trên hai đoạn AM và MB.','Ký hiệu rõ M là trung điểm AB.',{type:'ticks',pairs:[{a:A,b:M,count:1},{a:M,b:B,count:1}],count:1,focusPoints:[M]},'pencil',950,null,'','Em đánh dấu A M bằng M B.'),
-   step('Đo cạnh AC và chấm trung điểm N','Đặt thước dọc theo cạnh AC, chia đôi độ dài AC và chấm trung điểm N.','AN và NC phải bằng nhau.',{type:'point',p:N,name:'N',dx:22,dy:-4,smoothTouch:true,focusPoints:[N]},'ruler',1150,{kind:'ruler',a:A,b:C,badge:'AN = NC = AC/2'},'','Em đặt thước đo cạnh A C và chấm trung điểm N.'),
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'N',pName:'P2',qName:'Q2',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đánh dấu AN = NC','Gạch hai vạch bằng nhau trên hai đoạn AN và NC.','Dùng 2 vạch để phân biệt với cặp AM = MB.',{type:'ticks',pairs:[{a:A,b:N,count:2},{a:N,b:C,count:2}],count:2,focusPoints:[N]},'pencil',950,null,'','Em đánh dấu A N bằng N C bằng ký hiệu hai gạch.'),
    step('Đặt thước qua M, N và nối đường trung bình MN','Đặt mép thước đi qua hai trung điểm M và N rồi kẻ đoạn thẳng MN.','Đoạn thẳng nối trung điểm hai cạnh của tam giác là đường trung bình.',{type:'line',a:M,b:N,rulerSpan:[M,N],result:true,focusPoints:[M,N]},'ruler',1250,null,'','Em đặt thước qua hai trung điểm M, N và kẻ đường trung bình M N.'),
    step('Đánh dấu MN ∥ BC','Vẽ ký hiệu mũi tên song song trên đường trung bình MN và cạnh đáy BC.','Đường trung bình luôn song song với cạnh thứ ba.',{type:'parallelMarks',pairs:[{a:M,b:N,count:1},{a:B,b:C,count:1}],count:1,focusPoints:[M,N]},'pencil',1050,null,'','Em đánh dấu M N song song với B C.'),
@@ -183,8 +184,8 @@ export function createH815ThreeMidsegmentsLesson(){
   id:'H8-15',grade:8,chapter:CH4,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường trung bình của một tam giác',sidebarTitle:'Ba đường trung bình tam giác',
   subtitle:'Xác định ba trung điểm M, N, P rồi lần lượt nối ba đường trung bình MN, NP, PM',
-  problem:'Cho tam giác ABC. Xác định trung điểm M, N, P của ba cạnh AB, AC, BC và vẽ đầy đủ ba đường trung bình của tam giác.',
-  parameters:{},tools:['Thước thẳng','Bút chì'],source:SRC_B16,sourceNote:NOTE,
+  problem:'Cho tam giác ABC. Dùng compa dựng trung điểm M, N, P của ba cạnh AB, AC, BC và vẽ đầy đủ ba đường trung bình của tam giác.',
+  parameters:{},tools:['Thước thẳng','Compa','Bút chì'],source:SRC_B16,sourceNote:NOTE,
   check:checkItems.join(' '),checkItems,geometry:{A,B,C,M,N,P},proof,validation:proof,measure:{ratios:[dist(M,N)/dist(B,C),dist(N,P)/dist(A,B),dist(P,M)/dist(C,A)]},
   steps:[
    step('Chấm ba đỉnh A, B, C','Em chấm ba đỉnh A, B, C của tam giác trên bảng vẽ.','Đặt tam giác rộng rãi để ba đường trung bình bên trong hiện rõ.',{type:'point',p:A,name:'A',dx:0,dy:-16,smoothTouch:true},'pencil',750,null,'','Em chấm đỉnh A ở phía trên.'),
@@ -192,10 +193,10 @@ export function createH815ThreeMidsegmentsLesson(){
    step('Chấm đỉnh C','Chấm đỉnh C bên phải.','Hoàn tất ba đỉnh tam giác ABC.',{type:'point',p:C,name:'C',dx:20,dy:16,smoothTouch:true},'pencil',680,null,'','Em chấm đỉnh C.'),
    step('Kẻ cạnh AB','Dùng thước nối đỉnh A với đỉnh B.','Giữ nét thẳng qua A, B.',{type:'line',a:A,b:B,rulerSpan:[A,B]},'ruler',950,null,'','Em nối cạnh A B.'),
    step('Kẻ cạnh BC','Dùng thước nối B với C.','Tiếp tục nối CA.',{type:'line',a:B,b:C,rulerSpan:[B,C]},'ruler',950,null,'','Em nối cạnh B C.'),
-   step('Kẻ cạnh CA','Dùng thước nối C về A hoàn thành tam giác ABC.','Chuẩn bị đo trung điểm cả ba cạnh.',{type:'line',a:C,b:A,rulerSpan:[C,A]},'ruler',950,null,'','Em nối cạnh C A.'),
-   step('Đo và chấm trung điểm M của cạnh AB','Đặt thước dọc cạnh AB, chia đôi độ dài và chấm trung điểm M.','AM = MB.',{type:'point',p:M,name:'M',dx:-22,dy:-4,smoothTouch:true,focusPoints:[M]},'ruler',1050,{kind:'ruler',a:A,b:B,badge:'M trung điểm AB'},'','Em đo cạnh A B và chấm trung điểm M.'),
-   step('Đo và chấm trung điểm N của cạnh AC','Đặt thước dọc cạnh AC, chia đôi độ dài và chấm trung điểm N.','AN = NC.',{type:'point',p:N,name:'N',dx:22,dy:-4,smoothTouch:true,focusPoints:[N]},'ruler',1050,{kind:'ruler',a:A,b:C,badge:'N trung điểm AC'},'','Em đo cạnh A C và chấm trung điểm N.'),
-   step('Đo và chấm trung điểm P của cạnh BC','Đặt thước dọc cạnh BC, chia đôi độ dài và chấm trung điểm P.','BP = PC.',{type:'point',p:P,name:'P',dx:0,dy:26,smoothTouch:true,focusPoints:[P]},'ruler',1050,{kind:'ruler',a:B,b:C,badge:'P trung điểm BC'},'','Em đo cạnh B C và chấm trung điểm P.'),
+   step('Kẻ cạnh CA','Dùng thước nối C về A hoàn thành tam giác ABC.','Chuẩn bị dùng compa dựng trung điểm cả ba cạnh.',{type:'line',a:C,b:A,rulerSpan:[C,A]},'ruler',950,null,'','Em nối cạnh C A.'),
+   ...constructMidpointWithCompass({A,B,nameA:'A',nameB:'B',midName:'M',pName:'U1',qName:'V1',radiusFactor:0.58,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'N',pName:'U2',qName:'V2',radiusFactor:0.58,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'P',pName:'U3',qName:'V3',radiusFactor:0.58,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đánh dấu các cặp đoạn bằng nhau trên ba cạnh','Đánh dấu AM = MB (1 gạch), AN = NC (2 gạch), BP = PC (3 gạch).','Phân biệt rõ ba cặp trung điểm trên ba cạnh khác nhau.',{type:'ticks',pairs:[{a:A,b:M,count:1},{a:M,b:B,count:1},{a:A,b:N,count:2},{a:N,b:C,count:2},{a:B,b:P,count:3},{a:P,b:C,count:3}],count:1},'pencil',1250,null,'','Em đánh dấu trung điểm trên cả ba cạnh của tam giác.'),
    step('Kẻ đường trung bình thứ nhất MN','Đặt thước qua M và N rồi nối đoạn thẳng MN.','MN ∥ BC và MN = BC / 2.',{type:'line',a:M,b:N,rulerSpan:[M,N],result:true,focusPoints:[M,N]},'ruler',1150,null,'','Em đặt thước nối đường trung bình thứ nhất M N.'),
    step('Kẻ đường trung bình thứ hai NP','Đặt thước qua N và P rồi nối đoạn thẳng NP.','NP ∥ AB và NP = AB / 2.',{type:'line',a:N,b:P,rulerSpan:[N,P],result:true,focusPoints:[N,P]},'ruler',1150,null,'','Em đặt thước nối đường trung bình thứ hai N P.'),

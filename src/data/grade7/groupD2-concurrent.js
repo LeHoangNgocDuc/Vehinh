@@ -17,6 +17,7 @@ import {
  triangleCircumcenter,
  triangleOrthocenter
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='',speechText='')=>({
  title,
@@ -45,9 +46,9 @@ export function createH727MedianLesson(){
  return {
   id:'H7-27',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ một đường trung tuyến của tam giác',sidebarTitle:'Vẽ đường trung tuyến',
-  subtitle:'Xác định trung điểm M của cạnh đối diện BC rồi dùng thước nối đỉnh A với M',
-  problem:'Cho tam giác ABC. Hãy xác định trung điểm M của cạnh BC và dựng đường trung tuyến AM.',
-  tools:['Thước thẳng','Bút chì'],source:SRC_B34,sourceNote:NOTE,check:checkItems.join(' '),checkItems,
+  subtitle:'Dựng trung điểm M của cạnh đối diện BC bằng compa rồi dùng thước nối đỉnh A với M',
+  problem:'Cho tam giác ABC. Hãy dùng compa dựng trung điểm M của cạnh BC và dùng thước thẳng dựng đường trung tuyến AM.',
+  tools:['Thước thẳng','Compa','Bút chì'],source:SRC_B34,sourceNote:NOTE,check:checkItems.join(' '),checkItems,
   geometry:{A,B,C,M},proof,measure:{bm:bm/SVG_UNITS_PER_CM,mc:mc/SVG_UNITS_PER_CM},
   steps:[
    step('Vẽ tam giác ABC','Em dựng ba đỉnh A, B, C và kẻ cạnh đáy BC.','Xác định rõ cạnh đối diện với đỉnh A là cạnh BC.',{type:'line',a:B,b:C,rulerSpan:[B,C]},'ruler',1050,null,'','Em kẻ cạnh đáy B C của tam giác A B C.'),
@@ -55,10 +56,8 @@ export function createH727MedianLesson(){
    step('Hoàn thiện cạnh AC','Em nối A với C khép kín tam giác ABC.','Chuẩn bị đo cạnh BC tìm trung điểm M.',{type:'line',a:A,b:C,rulerSpan:[A,C]},'ruler',1000,null,'','Em nối cạnh A C khép kín tam giác A B C.'),
    step('Đặt tên các đỉnh A, B, C','Em ghi rõ tên ba đỉnh A, B, C.','Đỉnh xuất phát đường trung tuyến là A.',{type:'point',p:A,name:'A',dx:0,dy:-16},'pencil',600,null,'','Ghi tên đỉnh A.'),
    step('Đặt tên đỉnh B và C','Ghi tên hai đầu mút B, C của cạnh đáy.','Trung điểm M nằm chính giữa B và C.',{type:'point',p:B,name:'B',dx:-20,dy:14},'pencil',550,null,'','Ghi tên đỉnh B.'),
-   step('Đặt tên đỉnh C','Ghi tên đỉnh C.','Đặt thước dọc cạnh BC để đo nửa độ dài.',{type:'point',p:C,name:'C',dx:20,dy:14},'pencil',550,null,'','Ghi tên đỉnh C.'),
-   step('Đo cạnh BC để tìm trung điểm M',`Đặt vạch 0 tại B dọc cạnh BC: BC dài ${(dist(B,C)/SVG_UNITS_PER_CM).toFixed(1)} cm nên nửa độ dài là ${(bm/SVG_UNITS_PER_CM).toFixed(1)} cm.`,'Không ước lượng trung điểm bằng mắt thường.',{type:'rulerMarkFocus',a:B,b:C,sweepFromCm:0,sweepToCm:bm/SVG_UNITS_PER_CM,marks:[{cm:0,label:'0'},{cm:bm/SVG_UNITS_PER_CM,label:`${(bm/SVG_UNITS_PER_CM).toFixed(1)} cm`}],guidePoint:M,badge:'Trung điểm M',focusPoints:[M]},'ruler',1350,{kind:'ruler',a:B,b:C},'','Em đặt vạch không tại B để đo tìm trung điểm M của cạnh B C.'),
-   step('Chấm trung điểm M của BC','Em chấm điểm M đúng tại vạch chia đôi đoạn BC.','M phải nằm ngay trên cạnh BC.',{type:'point',p:M,name:'M',dx:0,dy:26,smoothTouch:true,focusPoints:[M]},'pencil',950,null,'','Em chấm trung điểm M của cạnh B C.'),
-   step('Đánh dấu BM = MC','Em gạch hai ký hiệu bằng nhau lên hai đoạn BM và MC.','Khẳng định M là trung điểm cạnh BC.',{type:'ticks',pairs:[{a:B,b:M,count:1},{a:M,b:C,count:1}],count:1,focusPoints:[M]},'pencil',1100,null,'','Em đánh dấu hai đoạn B M và M C bằng nhau.'),
+   step('Đặt tên đỉnh C','Ghi tên đỉnh C.','Dùng compa và thước thẳng dựng trung điểm M của cạnh BC.',{type:'point',p:C,name:'C',dx:20,dy:14},'pencil',550,null,'','Ghi tên đỉnh C.'),
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'M',pName:'P',qName:'Q',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:true,tickCount:1,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đặt thước qua A và M rồi kẻ trung tuyến AM','Em đặt mép thước đi qua đỉnh A và trung điểm M, sau đó kẻ đoạn thẳng AM.','Đường trung tuyến đi qua đỉnh và trung điểm cạnh đối diện, không nhầm với đường cao.',{type:'line',a:A,b:M,rulerSpan:[A,M],result:true,focusPoints:[A,M]},'ruler',1400,null,'','Em đặt thước đi qua A và M rồi kẻ đường trung tuyến A M.'),
    step('Kiểm tra và kết luận','Đoạn thẳng AM nối đỉnh A với trung điểm M của cạnh BC (BM = MC) là đường trung tuyến của tam giác ABC.','Mỗi tam giác có ba đường trung tuyến ứng với ba đỉnh.',{type:'finishSummary',vertex:M,highlightSegments:[{a:A,b:M}],conclusion:'AM là đường trung tuyến của ΔABC (BM = MC)',items:['M thuộc BC','BM = MC','AM nối đỉnh A với M']},'none',1300,null,'Đạt nếu BM = MC và AM nối A với M.','Đoạn thẳng A M nối đỉnh A với trung điểm M của cạnh B C là đường trung tuyến của tam giác A B C.')
   ]
@@ -79,9 +78,9 @@ export function createH728CentroidLesson(){
  return {
   id:'H7-28',grade:7,chapter:CH9,template:'v4',sourceType:'SGK – Kiến thức',status:'approved',reviewStatus:'Đã nghiệm thu',
   title:'Vẽ ba đường trung tuyến và xác định trọng tâm',sidebarTitle:'Ba đường trung tuyến và trọng tâm',
-  subtitle:'Lần lượt lấy ba trung điểm M, N, P, kẻ AM, BN, CP và kiểm chứng tỉ số AG : GM = 2 : 1',
-  problem:'Cho tam giác ABC. Hãy dựng ba đường trung tuyến AM, BN, CP, xác định trọng tâm G và kiểm tra tỉ số AG : GM.',
-  tools:['Thước thẳng','Bút chì'],source:SRC_B34,sourceNote:NOTE,check:checkItems.join(' '),checkItems,
+  subtitle:'Lần lượt dựng ba trung điểm M, N, P bằng compa, kẻ AM, BN, CP và kiểm chứng tỉ số AG : GM = 2 : 1',
+  problem:'Cho tam giác ABC. Hãy dùng compa dựng ba trung điểm M, N, P, dựng ba đường trung tuyến AM, BN, CP, xác định trọng tâm G và kiểm tra tỉ số AG : GM.',
+  tools:['Thước thẳng','Compa','Bút chì'],source:SRC_B34,sourceNote:NOTE,check:checkItems.join(' '),checkItems,
   geometry:{A,B,C,M,N,P,G},proof,measure:{rA,rB,rC},
   steps:[
    step('Dựng tam giác ABC','Em dựng tam giác ABC với ba đỉnh A, B, C.','Chuẩn bị tìm trung điểm từng cạnh.',{type:'line',a:B,b:C,rulerSpan:[B,C]},'ruler',900,null,'','Em dựng tam giác A B C.'),
@@ -89,13 +88,13 @@ export function createH728CentroidLesson(){
    step('Khép kín tam giác ABC','Kẻ cạnh AC khép kín tam giác.','Bắt đầu lấy lần lượt ba trung điểm M, N, P.',{type:'line',a:A,b:C,rulerSpan:[A,C]},'ruler',850,null,'','Kẻ cạnh A C.'),
    step('Ghi tên ba đỉnh A, B, C','Ghi tên A, B, C ở ba đỉnh tam giác.','Chấm nhỏ rõ ràng.',{type:'point',p:A,name:'A',dx:0,dy:-16},'pencil',550,null,'','Em ghi tên đỉnh A của tam giác.'),
    step('Ghi tên B và C','Ghi tên đỉnh B và C ở đáy.','Sẵn sàng xác định trung điểm M của BC.',{type:'point',p:B,name:'B',dx:-20,dy:14},'pencil',500,null,'','Em ghi tên đỉnh B ở góc dưới bên trái.'),
-   step('Ghi tên đỉnh C','Ghi tên đỉnh C.','Đo tìm trung điểm M của BC.',{type:'point',p:C,name:'C',dx:20,dy:14},'pencil',500,null,'','Em ghi tên đỉnh C ở góc dưới bên phải.'),
-   step('Xác định trung điểm M của BC','Em đo chia đôi cạnh BC để chấm trung điểm M.','BM = MC.',{type:'point',p:M,name:'M',dx:0,dy:26,smoothTouch:true,focusPoints:[M]},'pencil',900,null,'','Em xác định trung điểm M của cạnh B C.'),
+   step('Ghi tên đỉnh C','Ghi tên đỉnh C.','Dùng compa dựng trung điểm M của BC.',{type:'point',p:C,name:'C',dx:20,dy:14},'pencil',500,null,'','Em ghi tên đỉnh C ở góc dưới bên phải.'),
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'M',pName:'U1',qName:'V1',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Kẻ đường trung tuyến thứ nhất AM','Đặt thước qua A và M rồi kẻ đường trung tuyến AM.','Kẻ thẳng từ đỉnh A tới trung điểm M.',{type:'line',a:A,b:M,rulerSpan:[A,M],result:true},'ruler',1250,null,'','Em kẻ đường trung tuyến thứ nhất A M.'),
-   step('Xác định trung điểm N của AC','Em đo chia đôi cạnh AC để chấm trung điểm N.','AN = NC.',{type:'point',p:N,name:'N',dx:20,dy:-8,smoothTouch:true,focusPoints:[N]},'pencil',900,null,'','Em xác định trung điểm N của cạnh A C.'),
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'N',pName:'U2',qName:'V2',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Kẻ đường trung tuyến thứ hai BN','Đặt thước qua B và N rồi kẻ đường trung tuyến BN.','Quan sát giao điểm của BN với AM.',{type:'line',a:B,b:N,rulerSpan:[B,N],result:true},'ruler',1250,null,'','Em kẻ đường trung tuyến thứ hai B N.'),
-   step('Xác định trung điểm P của AB','Em đo chia đôi cạnh AB để chấm trung điểm P.','AP = PB.',{type:'point',p:P,name:'P',dx:-20,dy:-8,smoothTouch:true,focusPoints:[P]},'pencil',900,null,'','Em xác định trung điểm P của cạnh A B.'),
-   step('Kẻ đường trung tuyến thứ ba CP','Đặt thước qua C và P rồi kẻ đường trung tuyến CP: đường này đi qua đúng giao điểm của AM và BN!','Nếu CP không đi qua giao điểm của AM và BN thì trung điểm đã đo bị lệch.',{type:'line',a:C,b:P,rulerSpan:[C,P],result:true,focusPoints:[G]},'ruler',1300,null,'','Em kẻ đường trung tuyến thứ ba C P đi qua đúng giao điểm của hai đường trung tuyến trước.'),
+   ...constructMidpointWithCompass({A,B,nameA:'A',nameB:'B',midName:'P',pName:'U3',qName:'V3',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   step('Kẻ đường trung tuyến thứ ba CP','Đặt thước qua C và P rồi kẻ đường trung tuyến CP: đường này đi qua đúng giao điểm của AM và BN!','Nếu CP không đi qua giao điểm của AM và BN thì trung điểm đã dựng bị lệch.',{type:'line',a:C,b:P,rulerSpan:[C,P],result:true,focusPoints:[G]},'ruler',1300,null,'','Em kẻ đường trung tuyến thứ ba C P đi qua đúng giao điểm của hai đường trung tuyến trước.'),
    step('Đánh dấu trọng tâm G','Em chấm điểm đồng quy của ba đường trung tuyến và gọi là G.','G gọi là trọng tâm của tam giác ABC.',{type:'point',p:G,name:'G',dx:18,dy:-14,smoothTouch:true,focusPoints:[G]},'pencil',1000,null,'','Em chấm điểm đồng quy của ba đường trung tuyến và gọi là trọng tâm G.'),
    step('Kiểm tra và kết luận','Ba đường trung tuyến AM, BN, CP đồng quy tại trọng tâm G với tỉ số AG : GM = BG : GN = CG : GP = 2 : 1.','Trọng tâm cách mỗi đỉnh một khoảng bằng 2/3 độ dài đường trung tuyến đi qua đỉnh ấy.',{type:'finishSummary',vertex:G,conclusion:'Ba đường trung tuyến đồng quy tại trọng tâm G (AG : GM = 2 : 1)',items:['AM, BN, CP đồng quy tại G','AG : GM = 2 : 1','AG = 2/3 AM']},'none',1350,null,'Đạt nếu ba đường đồng quy tại G và AG/GM = 2.','Ba đường trung tuyến A M, B N và C P đồng quy tại trọng tâm G với tỉ số A G chia G M bằng hai phần một.')
   ]
@@ -202,9 +201,12 @@ export function createH731CircumcenterLesson(){
    step('Ghi tên A, B, C','Ghi tên A, B, C tại ba đỉnh.','Đường trung trực đi qua trung điểm và vuông góc với cạnh.',{type:'point',p:A,name:'A',dx:0,dy:-16},'pencil',500,null,'','Em ghi tên đỉnh A của tam giác.'),
    step('Ghi tên B','Ghi tên đỉnh B.','Chuẩn bị đỉnh C.',{type:'point',p:B,name:'B',dx:-20,dy:14},'pencil',500,null,'','Em ghi tên đỉnh B của tam giác.'),
    step('Ghi tên C','Ghi tên đỉnh C.','Bắt đầu dựng đường trung trực cạnh BC.',{type:'point',p:C,name:'C',dx:20,dy:14},'pencil',500,null,'','Em ghi tên đỉnh C của tam giác.'),
-   step('Dựng đường trung trực cạnh BC','Xác định trung điểm cạnh BC rồi dựng đường thẳng vuông góc với BC tại trung điểm đó.','Đường trung trực của cạnh tam giác không nhất thiết đi qua đỉnh đối diện.',{type:'line',a:pbBC[0],b:pbBC[1],rulerSpan:pbBC,result:true,focusPoints:[mBC]},'ruler',1300,null,'','Em dựng đường trung trực của cạnh B C đi qua trung điểm và vuông góc với B C.'),
-   step('Dựng đường trung trực cạnh AB','Tiếp tục dựng đường trung trực vuông góc tại trung điểm cạnh AB.','Quan sát giao điểm của hai đường trung trực đầu tiên.',{type:'line',a:pbAB[0],b:pbAB[1],rulerSpan:pbAB,result:true,focusPoints:[mAB,O]},'ruler',1300,null,'','Em dựng đường trung trực của cạnh A B.'),
-   step('Dựng đường trung trực cạnh CA','Dựng đường trung trực thứ ba vuông góc tại trung điểm cạnh CA: đi qua đúng giao điểm O!','Ba đường trung trực luôn đồng quy tại một điểm.',{type:'line',a:pbCA[0],b:pbCA[1],rulerSpan:pbCA,result:true,focusPoints:[mCA,O]},'ruler',1300,null,'','Em dựng đường trung trực thứ ba của cạnh C A đi qua đúng giao điểm O.'),
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'M',pName:'U1',qName:'V1',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:true,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   step('Kẻ dài đường trung trực cạnh BC','Kéo dài đường trung trực vừa dựng đi qua trung điểm M và vuông góc với BC vào miền trong tam giác.','Đường trung trực của cạnh tam giác không nhất thiết đi qua đỉnh đối diện.',{type:'line',a:pbBC[0],b:pbBC[1],rulerSpan:pbBC,result:true,focusPoints:[mBC]},'ruler',1200,null,'','Em kéo dài đường trung trực của cạnh B C vào trong tam giác.'),
+   ...constructMidpointWithCompass({A,B,nameA:'A',nameB:'B',midName:'N',pName:'U2',qName:'V2',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:true,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   step('Kẻ dài đường trung trực cạnh AB','Kéo dài đường trung trực vuông góc tại trung điểm N của cạnh AB cắt đường trung trực của BC.','Quan sát giao điểm của hai đường trung trực đầu tiên.',{type:'line',a:pbAB[0],b:pbAB[1],rulerSpan:pbAB,result:true,focusPoints:[mAB,O]},'ruler',1200,null,'','Em kéo dài đường trung trực của cạnh A B.'),
+   ...constructMidpointWithCompass({A:C,B:A,nameA:'C',nameB:'A',midName:'P',pName:'U3',qName:'V3',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:true,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   step('Kẻ dài đường trung trực cạnh CA','Kéo dài đường trung trực thứ ba vuông góc tại trung điểm P của cạnh CA: đi qua đúng giao điểm O!','Ba đường trung trực luôn đồng quy tại một điểm.',{type:'line',a:pbCA[0],b:pbCA[1],rulerSpan:pbCA,result:true,focusPoints:[mCA,O]},'ruler',1200,null,'','Em kéo dài đường trung trực thứ ba của cạnh C A đi qua đúng giao điểm O.'),
    step('Đánh dấu giao điểm O','Em chấm điểm đồng quy của ba đường trung trực và gọi là O.','O cách đều ba đỉnh A, B và C.',{type:'point',p:O,name:'O',dx:18,dy:20,smoothTouch:true,focusPoints:[O]},'pencil',950,null,'','Em chấm điểm đồng quy của ba đường trung trực và gọi là O.'),
    step('Quay đường tròn tâm O bán kính OA minh họa','Đặt mũi kim compa tại O, mở đầu chì đến A rồi quay trọn một vòng: đường tròn đi qua đúng cả A, B và C!','Điều này khẳng định OA = OB = OC.',{type:'circle',center:O,radius:OA,aux:true,focusPoints:[A,B,C]},'compass',1700,null,'','Quay đường tròn tâm O bán kính O A: đường tròn đi qua đúng cả ba đỉnh A, B và C.'),
    step('Kiểm tra và kết luận','Ba đường trung trực của ΔABC đồng quy tại O và OA = OB = OC.','Đường tròn đi qua ba đỉnh tam giác gọi là đường tròn ngoại tiếp tam giác.',{type:'finishSummary',vertex:O,conclusion:'Ba đường trung trực đồng quy tại O (OA = OB = OC)',items:['Đồng quy tại O',`OA = OB = OC`,`R ≈ ${(OA/SVG_UNITS_PER_CM).toFixed(2)} cm`]},'none',1350,null,'Đạt nếu ba đường trung trực đồng quy và OA = OB = OC.','Ba đường trung trực của tam giác A B C đồng quy tại O và O cách đều ba đỉnh A, B, C.')

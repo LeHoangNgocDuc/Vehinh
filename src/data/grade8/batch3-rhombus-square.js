@@ -5,6 +5,7 @@ import {
  dot2,
  unitVector
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='',speechText='')=>({
  title,
@@ -46,9 +47,9 @@ export function createH809RhombusDiagonalsLesson({acCm=7,bdCm=4.5}={}){
   check:checkItems.join(' '),checkItems,geometry:{O,A,B,C,D,oa,ob},proof,validation:proof,measure:{ac:acCm,bd:bdCm,side:proof.sideCm},
   steps:[
    step('Kẻ đường chéo thứ nhất AC',`Em kẻ đường chéo nằm ngang AC dài ${fmtCm(acCm)} cm.`,'Đặt AC ở chính giữa bảng vẽ.',{type:'line',a:A,b:C,rulerSpan:[A,C]},'ruler',1150,null,'',`Em kẻ đường chéo thứ nhất A C dài ${fmtCm(acCm)} xăng-ti-mét.`),
-   step('Ghi tên A, C và xác định trung điểm O',`Ghi tên hai đầu mút A, C và chấm trung điểm O tại vạch ${fmtCm(acCm/2)} cm.`,'OA = OC.',{type:'point',p:A,name:'A',dx:-20,dy:8,smoothTouch:true},'pencil',750,null,'','Em ghi tên đỉnh A ở đầu bên trái.'),
-   step('Ghi tên đỉnh C và chấm trung điểm O','Ghi tên đỉnh C bên phải.','Tiếp tục chấm O chính giữa AC.',{type:'point',p:C,name:'C',dx:20,dy:8,smoothTouch:true},'pencil',700,null,'','Em ghi tên đỉnh C ở đầu bên phải.'),
-   step('Chấm trung điểm O của AC','Em chấm điểm O chính giữa đoạn thẳng AC.','O là giao điểm vuông góc của hai đường chéo.',{type:'point',p:O,name:'O',dx:-18,dy:24,smoothTouch:true,focusPoints:[O]},'pencil',850,null,'','Em chấm trung điểm O của đoạn thẳng A C.'),
+   step('Ghi tên A, C và chuẩn bị dựng trung điểm O','Ghi tên hai đầu mút A, C rồi dùng compa dựng trung điểm O của AC.','OA = OC.',{type:'point',p:A,name:'A',dx:-20,dy:8,smoothTouch:true},'pencil',750,null,'','Em ghi tên đỉnh A ở đầu bên trái.'),
+   step('Ghi tên đỉnh C','Ghi tên đỉnh C bên phải để chuẩn bị dựng trung điểm O bằng compa.','Không đo chia đôi ước lượng; dùng compa để dựng đúng trung điểm O.',{type:'point',p:C,name:'C',dx:20,dy:8,smoothTouch:true},'pencil',700,null,'','Em ghi tên đỉnh C ở đầu bên phải.'),
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'O',pName:'P',qName:'Q',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đặt ê-ke dựng đường vuông góc tại O','Áp cạnh góc vuông ê-ke trùng AC, đỉnh góc vuông đặt đúng tại O.','Không dùng cạnh huyền ê-ke.',{type:'setSquarePlace',at:O,along:[220,0],side:-1,focusPoints:[O]},'setsquare',1200,{kind:'setsquare',at:O,along:[220,0],side:-1},'','Em đặt đỉnh góc vuông của ê ke đúng tại điểm O.'),
    step('Kẻ đường thẳng vuông góc với AC tại O','Kẻ đường thẳng đứng đi qua O về cả hai phía trên và dưới AC.','Đường chéo BD nằm trên đường vuông góc này.',{type:'line',a:vBot,b:vTop,rulerSpan:[vBot,vTop],aux:true,focusPoints:[O]},'ruler',1200,null,'','Em kẻ đường thẳng vuông góc với A C đi qua điểm O.'),
    step('Đánh dấu góc vuông tại O','Vẽ ký hiệu góc vuông 90° tại giao điểm O.','Hai đường chéo hình thoi vuông góc với nhau.',{type:'rightAngle',vertex:O,u:[1,0],v:[0,-1],size:16,focusPoints:[O]},'pencil',950,null,'','Em đánh dấu góc vuông tại giao điểm O.'),
@@ -133,9 +134,9 @@ export function createH811SquareDiagonalLesson({diagCm=6.5}={}){
   check:checkItems.join(' '),checkItems,geometry:{O,A,B,C,D,R},proof,validation:proof,measure:{diag:diagCm,side:proof.sideCm},
   steps:[
    step('Kẻ đường chéo AC',`Em kẻ đường chéo nằm ngang AC dài ${fmtCm(diagCm)} cm.`,'Đặt AC ở chính giữa bảng vẽ.',{type:'line',a:A,b:C,rulerSpan:[A,C]},'ruler',1150,null,'',`Em kẻ đường chéo A C dài ${fmtCm(diagCm)} xăng-ti-mét.`),
-   step('Ghi tên A, C và chấm trung điểm O','Ghi tên hai đầu mút A, C rồi đo lấy trung điểm O của AC.','OA = OC.',{type:'point',p:A,name:'A',dx:-22,dy:8,smoothTouch:true},'pencil',750,null,'','Em ghi tên đỉnh A và đỉnh C.'),
-   step('Ghi tên C và chấm O','Ghi tên đỉnh C.','Tiếp tục chấm trung điểm O.',{type:'point',p:C,name:'C',dx:22,dy:8,smoothTouch:true},'pencil',650,null,'','Ghi tên đỉnh C.'),
-   step('Chấm trung điểm O của AC','Em chấm điểm O chính giữa đoạn AC.','O cách đều A và C.',{type:'point',p:O,name:'O',dx:-18,dy:24,smoothTouch:true,focusPoints:[O]},'pencil',850,null,'','Em chấm trung điểm O của đoạn thẳng A C.'),
+   step('Ghi tên A, C và chuẩn bị dựng trung điểm O','Ghi tên hai đầu mút A, C rồi dùng compa dựng trung điểm O của AC.','OA = OC.',{type:'point',p:A,name:'A',dx:-22,dy:8,smoothTouch:true},'pencil',750,null,'','Em ghi tên đỉnh A và đỉnh C.'),
+   step('Ghi tên C','Ghi tên đỉnh C.','Chuẩn bị dùng compa dựng trung điểm O của đường chéo AC.',{type:'point',p:C,name:'C',dx:22,dy:8,smoothTouch:true},'pencil',650,null,'','Ghi tên đỉnh C.'),
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'O',pName:'P',qName:'Q',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Đặt ê-ke dựng đường vuông góc tại O','Đặt đỉnh góc vuông ê-ke tại O, một cạnh trùng AC rồi kẻ đường vuông góc đi qua O.','Hai đường chéo hình vuông vuông góc với nhau tại trung điểm O.',{type:'line',a:vBot,b:vTop,rulerSpan:[vBot,vTop],aux:true,focusPoints:[O]},'setsquare',1250,{kind:'setsquare',at:O,along:[220,0],side:-1},'','Em dùng ê ke kẻ đường thẳng vuông góc với A C tại trung điểm O.'),
    step('Đánh dấu góc vuông tại O','Vẽ ký hiệu góc vuông tại O.','AC ⊥ BD tại O.',{type:'rightAngle',vertex:O,u:[1,0],v:[0,-1],size:16,focusPoints:[O]},'pencil',950,null,'','Em đánh dấu góc vuông tại O.'),
    step('Mở compa bán kính OA tại tâm O','Đặt mũi kim tại O và mở đầu chì chạm đúng điểm A (bán kính OA).','Vì hai đường chéo hình vuông bằng nhau nên OB = OD = OA.',{type:'compassOpen',center:O,fromRadius:65,radius:R,angle:Math.PI,badge:`r = OA = ${fmtCm(diagCm/2)} cm`,focusPoints:[O,A]},'compass',1200,{kind:'compass',center:O,radius:R,angle:Math.PI},'','Đặt mũi kim tại O, em mở com pa chạm đúng điểm A.'),

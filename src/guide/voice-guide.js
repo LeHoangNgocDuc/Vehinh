@@ -97,7 +97,14 @@ export function resolveStepSpeech(step){
 }
 
 export function isVietnameseVoice(voice){
- return Boolean(voice&&typeof voice.lang==='string'&&/^vi([-_]|$)/i.test(voice.lang.trim()));
+ if(!voice)return false;
+ const lang=String(voice.lang||'').trim();
+ if(/^(vi|vie)([-_]|$)/i.test(lang))return true;
+ if(!lang||/^und$/i.test(lang)){
+  const desc=`${voice.name||''} ${voice.voiceURI||''}`;
+  return /\b(vietnamese|tiếng việt|tieng viet|hoaimy|namminh|minhduc|thuthuy)\b/i.test(desc);
+ }
+ return false;
 }
 
 /**
@@ -124,12 +131,15 @@ export class VoiceGuide {
   this.selectedVoiceURI='';
   this.voices=[];
   this.voicesLoaded=false;
-  this.status='idle'; // 'idle' | 'speaking' | 'paused' | 'unsupported' | 'no-vietnamese-voice'
+  this.rawVoiceCount=0;
+  this.status='idle'; // 'idle' | 'speaking' | 'paused' | 'unsupported' | 'no-vietnamese-voice' | 'blocked'
   this.sessionId=0;
   this.currentText='';
   this._activeUtterance=null;
   this._activeResolve=null;
   this._onVoicesChanged=null;
+  this._retryTimers=[];
+  this._keepAliveTimer=null;
 
   this._loadPrefs();
   if(!this.isSupported){
@@ -143,6 +153,7 @@ export class VoiceGuide {
     this._onVoicesChanged=()=>this.refreshVoices();
     this.synth.onvoiceschanged=this._onVoicesChanged;
    }
+   this._scheduleMobileVoiceDiscovery();
   }
  }
 
@@ -154,21 +165,28 @@ export class VoiceGuide {
   return this.voices.length>0;
  }
 
+ get canAttemptSpeak(){
+  return Boolean(this.isSupported&&(this.hasVietnameseVoice||this.rawVoiceCount===0));
+ }
+
  get activeVoice(){
   if(!this.voices.length)return null;
   if(this.selectedVoiceURI){
    const found=this.voices.find(v=>v.voiceURI===this.selectedVoiceURI||v.name===this.selectedVoiceURI);
    if(found)return found;
   }
-  return this.voices.find(v=>/^vi[-_]vn$/i.test(v.lang||''))||this.voices[0];
+  return this.voices.find(v=>/^(vi|vie)[-_]vn$/i.test(v.lang||''))||this.voices[0];
  }
 
  get missingVoiceMessage(){
   if(!this.isSupported){
    return 'Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói (Web Speech API). Em vẫn có thể học đầy đủ bằng lời hướng dẫn trên màn hình.';
   }
-  if(this.voicesLoaded&&!this.hasVietnameseVoice){
-   return 'Thiết bị chưa có giọng đọc tiếng Việt (vi-VN). Hãy cài đặt giọng nói Tiếng Việt trong Cài đặt hệ thống/trình duyệt hoặc tiếp tục học bằng chữ hiển thị.';
+  if(this.status==='blocked'){
+   return 'Trình duyệt trên điện thoại yêu cầu chạm trực tiếp nút Loa (Bắt đầu học có giọng nói) để cho phép phát âm thanh.';
+  }
+  if((this.voicesLoaded&&!this.hasVietnameseVoice)||this.status==='no-vietnamese-voice'){
+   return 'Thiết bị chưa có giọng đọc tiếng Việt (vi-VN). Trên điện thoại Android hãy kiểm tra Cài đặt → Chuyển văn bản thành giọng nói (Google TTS → Tiếng Việt); trên iPhone kiểm tra Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt.';
   }
   return '';
  }
@@ -191,6 +209,8 @@ export class VoiceGuide {
    voices:this.voices,
    selectedVoiceURI:this.activeVoice?.voiceURI||this.selectedVoiceURI||'',
    hasVietnameseVoice:this.hasVietnameseVoice,
+   canAttemptSpeak:this.canAttemptSpeak,
+   rawVoiceCount:this.rawVoiceCount,
    voicesLoaded:this.voicesLoaded,
    missingVoiceMessage:this.missingVoiceMessage,
    currentText:this.currentText
@@ -228,6 +248,32 @@ export class VoiceGuide {
   }
  }
 
+ _isRealBrowser(){
+  return Boolean(globalThis.window?.document&&globalThis.window?.navigator?.userAgent);
+ }
+
+ _scheduleMobileVoiceDiscovery(){
+  if(!this._isRealBrowser()||this.rawVoiceCount>0)return;
+  if(typeof globalThis.setTimeout!=='function')return;
+  for(const delay of [300,1000,2500]){
+   const id=globalThis.setTimeout(()=>{
+    if(!this.voices.length)this.refreshVoices();
+   },delay);
+   this._retryTimers.push(id);
+  }
+ }
+
+ _clearTimers(){
+  for(const id of this._retryTimers){
+   try{globalThis.clearTimeout?.(id);}catch{}
+  }
+  this._retryTimers=[];
+  if(this._keepAliveTimer){
+   try{globalThis.clearInterval?.(this._keepAliveTimer);}catch{}
+   this._keepAliveTimer=null;
+  }
+ }
+
  refreshVoices(){
   if(!this.isSupported)return [];
   let all=[];
@@ -236,9 +282,10 @@ export class VoiceGuide {
   }catch{
    all=[];
   }
+  this.rawVoiceCount=all.length;
   const vi=all.filter(isVietnameseVoice).sort((a,b)=>{
-   const aExact=/^vi[-_]vn$/i.test(a.lang||'')?0:1;
-   const bExact=/^vi[-_]vn$/i.test(b.lang||'')?0:1;
+   const aExact=/^(vi|vie)[-_]vn$/i.test(a.lang||'')?0:1;
+   const bExact=/^(vi|vie)[-_]vn$/i.test(b.lang||'')?0:1;
    if(aExact!==bExact)return aExact-bExact;
    return Number(Boolean(b.localService))-Number(Boolean(a.localService));
   });
@@ -278,7 +325,18 @@ export class VoiceGuide {
   const prevResolve=this._activeResolve;
   this._activeResolve=null;
   this._activeUtterance=null;
-  if(this.isSupported){
+  if(this._keepAliveTimer){
+   try{globalThis.clearInterval?.(this._keepAliveTimer);}catch{}
+   this._keepAliveTimer=null;
+  }
+  const hasActive=Boolean(
+   prevResolve||
+   this.status==='speaking'||
+   this.status==='paused'||
+   this.synth?.speaking||
+   this.synth?.pending
+  );
+  if(this.isSupported&&hasActive){
    try{this.synth.cancel();}catch{}
   }
   if(this.status==='speaking'||this.status==='paused'){
@@ -305,11 +363,11 @@ export class VoiceGuide {
    return {token,spoken:false,promise:Promise.resolve({spoken:false,reason:'unsupported'})};
   }
 
-  // Refresh voices on demand (some browsers populate getVoices() only on first click)
+  // Refresh voices on demand (mobile browsers often populate getVoices() lazily)
   if(!this.voices.length)this.refreshVoices();
   const voice=this.activeVoice;
-  if(!voice){
-   // Strict policy: never read Vietnamese with an English voice
+  if(!voice&&this.rawVoiceCount>0){
+   // Strict policy: never read Vietnamese with an English voice when device voice list is known non-Vietnamese
    this.voicesLoaded=true;
    this.status='no-vietnamese-voice';
    this.emit();
@@ -323,7 +381,7 @@ export class VoiceGuide {
 
   const utt=new this.UtteranceCtor(clean);
   utt.lang='vi-VN';
-  utt.voice=voice;
+  if(voice)utt.voice=voice;
   utt.rate=this.rate;
   utt.pitch=1;
 
@@ -331,7 +389,19 @@ export class VoiceGuide {
    if(token!==this.sessionId)return;
    this._activeUtterance=null;
    this._activeResolve=null;
-   this.status='idle';
+   if(this._keepAliveTimer){
+    try{globalThis.clearInterval?.(this._keepAliveTimer);}catch{}
+    this._keepAliveTimer=null;
+   }
+   const errCode=String(result?.error||'').toLowerCase();
+   if(isErr&&(errCode==='language-unavailable'||errCode==='voice-unavailable'||errCode==='synthesis-unavailable')){
+    this.voicesLoaded=true;
+    this.status='no-vietnamese-voice';
+   }else if(isErr&&errCode==='not-allowed'){
+    this.status='blocked';
+   }else{
+    this.status=this.voicesLoaded&&!this.hasVietnameseVoice?'no-vietnamese-voice':'idle';
+   }
    this.emit();
    if(isErr)onError(result);
    onEnd(result);
@@ -351,7 +421,19 @@ export class VoiceGuide {
   this.status='speaking';
   this.emit();
 
+  if(this._isRealBrowser()&&typeof globalThis.setInterval==='function'){
+   this._keepAliveTimer=globalThis.setInterval(()=>{
+    if(token===this.sessionId&&this.status==='speaking'&&this.synth?.paused){
+     try{this.synth.resume?.();}catch{}
+    }
+   },1500);
+  }
+
   try{
+   // Clear stuck mobile paused queues before speaking a fresh utterance
+   if(this.synth.paused&&typeof this.synth.resume==='function'){
+    try{this.synth.resume();}catch{}
+   }
    this.synth.speak(utt);
   }catch(err){
    finish({spoken:false,token,error:String(err)},true);
@@ -395,6 +477,7 @@ export class VoiceGuide {
  }
 
  dispose(){
+  this._clearTimers();
   this.cancel();
   if(this.synth&&this._onVoicesChanged){
    if(typeof this.synth.removeEventListener==='function'){

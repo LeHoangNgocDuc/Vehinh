@@ -5,6 +5,7 @@ import {
  reflectPointAcrossLine,
  reflectPointAcrossPoint
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1200,afterTool=null,check='')=>({
  title,teacher,warning,action,instrument,duration,afterTool,check
@@ -27,8 +28,8 @@ export function createH627(){
   title:'Xác định và vẽ trục đối xứng của hình phẳng',
   sidebarTitle:'Xác định, vẽ trục đối xứng của hình phẳng',
   subtitle:'Đề bài mẫu: Xác định và vẽ hai trục đối xứng d₁, d₂ của hình chữ nhật ABCD',
-  problem:'Cho hình chữ nhật ABCD (6 cm × 4 cm). Xác định trung điểm các cặp cạnh đối và vẽ hai trục đối xứng của hình chữ nhật.',
-  tools:['Thước thẳng','Bút chì'],source:SOURCE_B21,sourceNote:NOTE_V4,
+  problem:'Cho hình chữ nhật ABCD (6 cm × 4 cm). Dùng compa dựng trung điểm các cặp cạnh đối và vẽ hai trục đối xứng của hình chữ nhật.',
+  tools:['Thước thẳng','Compa','Bút chì'],source:SOURCE_B21,sourceNote:NOTE_V4,
   check:checkItems.join(' '),checkItems,
   geometry:{A,B,C,D,M,N,P,Q,d1a,d1b,d2a,d2b},
   proof:{reflectsAB:dist(rA1,B)<1e-6,reflectsAD:dist(rA2,D)<1e-6,verified:ok},
@@ -36,14 +37,14 @@ export function createH627(){
   steps:[
    step('Quan sát hình chữ nhật ABCD','Ta có hình chữ nhật ABCD dài 6 cm, rộng 4 cm trên lưới ô vuông.','Hình có trục đối xứng khi gấp đôi theo trục thì hai nửa chồng khít lên nhau.',{type:'polygonFill',points:[A,B,C,D],fill:'#10a683',opacity:.1,focusPoints:[]},'none',750),
    step('Vẽ khung hình chữ nhật ABCD','Quan sát cạnh đáy AB và cạnh trên DC cùng dài 6 cm.','Cạnh AB song song và bằng DC.',{type:'line',a:A,b:B},'none',700),
-   step('Hoàn thiện khung chữ nhật ABCD','Hai cạnh bên BC và DA dài 4 cm vuông góc với AB.','Chuẩn bị tìm trung điểm các cặp cạnh đối.',{type:'line',a:B,b:C},'none',650),
+   step('Hoàn thiện khung chữ nhật ABCD','Hai cạnh bên BC và DA dài 4 cm vuông góc với AB.','Chuẩn bị dùng compa dựng trung điểm các cặp cạnh đối.',{type:'line',a:B,b:C},'none',650),
    step('Hoàn thiện cạnh trên CD và cạnh trái DA','Đóng kín 4 cạnh hình chữ nhật ABCD.','Ghi nhớ 4 đỉnh A, B, C, D.',{type:'line',a:C,b:D},'none',650),
    step('Hoàn thiện cạnh DA','Khung hình chữ nhật ABCD đã rõ ràng trên lưới ô vuông.','Kiểm tra kích thước 6 ô × 4 ô.',{type:'line',a:D,b:A},'none',650),
-   step('Chấm trung điểm M của AB và N của DC','Trên lưới ô vuông (6 ô), trung điểm M cách A đúng 3 ô và trung điểm N cách D đúng 3 ô.','Phải lấy đúng trung điểm thì khi gấp hai nửa mới chồng khít.',{type:'point',p:M,name:'M',dx:14,dy:40,smoothTouch:true},'pencil',900),
-   step('Chấm trung điểm N của cạnh trên DC','Em chấm điểm N ở chính giữa cạnh DC, thẳng đứng phía trên M.','AM = MB = DN = NC = 3 cm.',{type:'point',p:N,name:'N',dx:14,dy:-8,smoothTouch:true},'pencil',900),
+   ...constructMidpointWithCompass({A,B,nameA:'A',nameB:'B',midName:'M',pName:'P1',qName:'Q1',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:D,B:C,nameA:'D',nameB:'C',midName:'N',pName:'P2',qName:'Q2',radiusFactor:0.6,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Kẻ trục đối xứng đứng d₁ qua M và N','Em đặt thước qua M và N rồi kẻ đường gạch chấm kéo dài vượt qua hình tạo trục đối xứng thứ nhất d₁.','Khi gấp theo d₁, nửa trái AD chồng khít nửa phải BC.',{type:'line',a:d1a,b:d1b,axis:true,rulerSpan:[d1a,d1b],lineLabel:{p:d1a,text:'d₁',dx:18,dy:8}},'ruler',1400),
-   step('Chấm trung điểm P của AD và Q của BC','Trên hai cạnh đứng (4 ô), em lấy trung điểm P của AD và Q của BC (mỗi nửa 2 ô).','AP = PD = BQ = QC = 2 cm.',{type:'point',p:P,name:'P',dx:-20,dy:6,smoothTouch:true},'pencil',900),
-   step('Chấm trung điểm Q của cạnh BC','Em chấm trung điểm Q đối diện P trên cạnh BC.','Đường nối P và Q nằm ngang.',{type:'point',p:Q,name:'Q',dx:20,dy:6,smoothTouch:true},'pencil',900),
+   ...constructMidpointWithCompass({A,B:D,nameA:'A',nameB:'D',midName:'P',pName:'U1',qName:'V1',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'Q',pName:'U2',qName:'V2',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Kẻ trục đối xứng ngang d₂ qua P và Q','Em đặt thước qua P và Q rồi kẻ trục đối xứng thứ hai d₂ bằng nét gạch chấm.','Lưu ý: đường chéo AC, BD không phải là trục đối xứng của hình chữ nhật (khi dài ≠ rộng).',{type:'line',a:d2a,b:d2b,axis:true,rulerSpan:[d2a,d2b],lineLabel:{p:d2b,text:'d₂',dx:20,dy:6}},'ruler',1400),
    step('Hoàn thành','Hình chữ nhật ABCD có đúng hai trục đối xứng d₁ và d₂ đi qua trung điểm các cặp cạnh đối.','Đừng nhầm đường chéo hình chữ nhật là trục đối xứng.',{type:'finishSummary',vertex:M,items:['Trục đứng d₁ qua M, N','Trục ngang d₂ qua P, Q','Hình chữ nhật có 2 trục','Hai trục đối xứng d₁, d₂ của hình chữ nhật']},'none',1250)
   ]
@@ -179,8 +180,8 @@ export function createH631(){
   title:'Vẽ lại mẫu hình học trang trí có lưới ô vuông',
   sidebarTitle:'Vẽ lại mẫu hình học hoặc trang trí có lưới ô vuông',
   subtitle:'Đề bài mẫu: Vẽ họa tiết gạch bông hình vuông lồng nhau cân đối trên lưới ô vuông 4 × 4',
-  problem:'Dựa vào lưới ô vuông (mỗi ô 1 cm), vẽ mẫu họa tiết hình vuông ngoài cạnh 4 ô và hình vuông trong nối trung điểm bốn cạnh.',
-  tools:['Thước thẳng','Bút chì'],source:'SGK Toán 6 – Kết nối tri thức với cuộc sống – Tập 1 – Bài 21–22: Tính đối xứng của hình phẳng',sourceNote:NOTE_V4,
+  problem:'Dựa vào lưới ô vuông (mỗi ô 1 cm), vẽ mẫu họa tiết hình vuông ngoài cạnh 4 ô, dùng compa dựng trung điểm bốn cạnh rồi nối thành hình vuông bên trong.',
+  tools:['Thước thẳng','Compa','Bút chì'],source:'SGK Toán 6 – Kết nối tri thức với cuộc sống – Tập 1 – Bài 21–22: Tính đối xứng của hình phẳng',sourceNote:NOTE_V4,
   check:checkItems.join(' '),checkItems,
   geometry:{O,P1,P2,P3,P4,M1,M2,M3,M4},
   proof:{outerCm:dOuter/50,innerCm:dInner/50,verified:ok},
@@ -194,11 +195,11 @@ export function createH631(){
    step('Kẻ cạnh AB của khung vuông','Em dùng thước nối A với B dọc theo đường lưới ngang.','Kẻ gọn nét, dừng đúng ở hai đỉnh lưới.',{type:'line',a:P1,b:P2,rulerSpan:[P1,P2]},'ruler',950),
    step('Kẻ cạnh BC của khung vuông','Em kẻ tiếp cạnh đứng BC dọc theo đường lưới.','Chiều dài cạnh BC đúng bằng 4 ô.',{type:'line',a:P2,b:P3,rulerSpan:[P2,P3]},'ruler',950),
    step('Kẻ cạnh CD của khung vuông','Em kẻ tiếp cạnh dưới CD dọc theo đường lưới ngang.','Cạnh CD song song và bằng cạnh AB.',{type:'line',a:P3,b:P4,rulerSpan:[P3,P4]},'ruler',950),
-   step('Khép khung cạnh DA','Em nối D về A hoàn tất khung hình vuông ABCD cạnh 4 ô.','Kiểm tra cả 4 cạnh đều bằng 4 ô lưới.',{type:'line',a:P4,b:P1,rulerSpan:[P4,P1]},'ruler',950),
-   step('Chấm trung điểm M của cạnh AB','Mỗi cạnh dài 4 ô nên trung điểm M nằm đúng ở vị trí chia đôi 2 ô mỗi bên.','Điểm M nằm chính xác trên giao điểm lưới.',{type:'point',p:M1,name:'M',dx:0,dy:-8,smoothTouch:true},'pencil',850),
-   step('Chấm trung điểm N của cạnh BC','Em chấm tiếp trung điểm N chia đôi cạnh đứng BC (mỗi nửa 2 ô).','Không đếm lệch hàng lưới.',{type:'point',p:M2,name:'N',dx:18,dy:6,smoothTouch:true},'pencil',850),
-   step('Chấm trung điểm P của cạnh CD','Em chấm trung điểm P ở đáy dưới, thẳng hàng dọc với M.','MP đi qua tâm O của hình vuông.',{type:'point',p:M3,name:'P',dx:0,dy:38,smoothTouch:true},'pencil',850),
-   step('Chấm trung điểm Q của cạnh DA','Hoàn tất chấm trung điểm thứ tư Q đối diện N qua tâm O.','NQ đi qua tâm O và vuông góc với MP.',{type:'point',p:M4,name:'Q',dx:-18,dy:6,smoothTouch:true},'pencil',850),
+   step('Khép khung cạnh DA','Em nối D về A hoàn tất khung hình vuông ABCD cạnh 4 ô.','Chuẩn bị dùng compa dựng trung điểm bốn cạnh.',{type:'line',a:P4,b:P1,rulerSpan:[P4,P1]},'ruler',950),
+   ...constructMidpointWithCompass({A:P1,B:P2,nameA:'A',nameB:'B',midName:'M',pName:'U1',qName:'V1',radiusFactor:0.64,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:P2,B:P3,nameA:'B',nameB:'C',midName:'N',pName:'U2',qName:'V2',radiusFactor:0.64,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:P3,B:P4,nameA:'C',nameB:'D',midName:'P',pName:'U3',qName:'V3',radiusFactor:0.64,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A:P4,B:P1,nameA:'D',nameB:'A',midName:'Q',pName:'U4',qName:'V4',radiusFactor:0.64,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Nối cạnh chéo MN','Em đặt thước nối trung điểm M với trung điểm N.','Bốn đoạn thẳng chéo bằng nhau tạo họa tiết cân xứng.',{type:'line',a:M1,b:M2,rulerSpan:[M1,M2],result:true},'ruler',950),
    step('Nối cạnh chéo NP','Em nối tiếp N với P.','Giữ mép thước đi qua đúng hai điểm N và P.',{type:'line',a:M2,b:M3,rulerSpan:[M2,M3],result:true},'ruler',900),
    step('Nối cạnh chéo PQ','Em nối tiếp P với Q.','Độ dài PQ bằng đúng MN và NP.',{type:'line',a:M3,b:M4,rulerSpan:[M3,M4],result:true},'ruler',900),

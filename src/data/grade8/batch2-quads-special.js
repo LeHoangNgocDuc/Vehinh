@@ -11,6 +11,7 @@ import {
  verifySimpleQuad,
  verifyParallelLines
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='',speechText='')=>({
  title,
@@ -65,8 +66,8 @@ export function createH805ParallelogramDiagonalsLesson({acCm=7,bdCm=5,diagAngleD
   steps:[
    step('Chấm A và C tạo đường chéo AC',`Em kẻ đường chéo nằm ngang AC dài ${fmtCm(acCm)} cm.`,'Đặt AC ở chính giữa trang giấy.',{type:'line',a:A,b:C,rulerSpan:[A,C]},'ruler',1150,null,'',`Em kẻ đường chéo thứ nhất A C dài ${fmtCm(acCm)} xăng-ti-mét.`),
    step('Đặt tên hai đầu mút A và C','Em ghi tên đỉnh A bên trái và đỉnh C bên phải.','A và C là hai đỉnh đối diện.',{type:'point',p:A,name:'A',dx:-20,dy:10,smoothTouch:true},'pencil',750,null,'','Em ghi tên đỉnh A ở đầu bên trái.'),
-   step('Ghi tên đỉnh C và xác định trung điểm O',`Tại vạch giữa (${fmtCm(acCm/2)} cm), em chấm trung điểm O của AC.`,'OA phải đúng bằng OC.',{type:'point',p:C,name:'C',dx:20,dy:10,smoothTouch:true},'pencil',700,null,'','Em ghi tên đỉnh C ở đầu bên phải.'),
-   step('Chấm trung điểm O của AC','Em chấm điểm O chính giữa đoạn thẳng AC.','O là giao điểm chung của hai đường chéo.',{type:'point',p:O,name:'O',dx:8,dy:26,smoothTouch:true,focusPoints:[O]},'pencil',900,null,'','Em chấm trung điểm O của đoạn thẳng A C.'),
+   step('Ghi tên đỉnh C và chuẩn bị dựng trung điểm O','Em ghi tên đỉnh C rồi dùng compa dựng trung điểm O của đoạn AC.','OA phải đúng bằng OC.',{type:'point',p:C,name:'C',dx:20,dy:10,smoothTouch:true},'pencil',700,null,'','Em ghi tên đỉnh C ở đầu bên phải và chuẩn bị dùng com pa dựng trung điểm O.'),
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'O',pName:'P',qName:'Q',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step(`Đặt thước đo góc tại O đánh dấu góc ${diagAngleDeg}°`,`Đặt tâm thước tại O, đánh dấu góc ${diagAngleDeg}° để dựng phương đường chéo thứ hai.`,'Hai đường chéo không được cùng nằm trên một đường thẳng.',{type:'protractorMark',center:O,degrees:diagAngleDeg,rotation:0,face:1,markPoint:markAng,aux:true,focusPoints:[O,markAng]},'protractor',1250,null,'',`Đặt tâm thước đo góc tại O và đánh dấu góc ${diagAngleDeg} độ.`),
    step('Kẻ đường thẳng phụ đi qua O','Em đặt thước qua O và điểm dấu, kẻ đường thẳng đi qua O về cả hai phía.','Đường chéo BD nằm trên đường thẳng này.',{type:'line',a:line2Bot,b:line2Top,rulerSpan:[line2Bot,line2Top],aux:true,focusPoints:[O]},'ruler',1200,null,'','Em đặt thước qua O và điểm dấu rồi kẻ đường thẳng phụ về cả hai phía của O.'),
    step(`Mở compa bán kính ${fmtCm(bdCm/2)} cm tại O`,`Đặt mũi kim tại O, mở compa rộng bằng nửa BD (${fmtCm(bdCm/2)} cm).`,'Cả hai nửa OB và OD đều bằng bán kính này.',{type:'compassOpen',center:O,fromRadius:60,radius:ob,angle:-rad+.25,badge:`OB = OD = ${fmtCm(bdCm/2)} cm`,focusPoints:[O]},'compass',1200,{kind:'compass',center:O,radius:ob,angle:-rad+.25},'',`Đặt mũi kim tại O, em mở com pa bán kính ${fmtCm(bdCm/2)} xăng-ti-mét.`),

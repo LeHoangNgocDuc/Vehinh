@@ -8,6 +8,7 @@ import {
  dist3,
  project3DTo2D
 } from '../../core/geometry.js';
+import {constructMidpointWithCompass} from '../../core/midpointCompass.js';
 
 const step=(title,teacher,warning,action,instrument='none',duration=1250,afterTool=null,check='',speechText='')=>({
  title,
@@ -103,7 +104,7 @@ export function createH829RegularTriangularPyramidLesson({R3=145,H3=225}={}){
   title:'Vẽ biểu diễn hình chóp tam giác đều S.ABC',sidebarTitle:'Vẽ hình chóp tam giác đều S.ABC',
   subtitle:'Biểu diễn đáy tam giác đều ABC trong phép chiếu xiên, xác định trọng tâm O, dựng trục cao SO và nối SA, SB, SC',
   problem:'Vẽ hình biểu diễn của hình chóp tam giác đều S.ABC trên mặt phẳng, phân biệt đúng cạnh nhìn thấy (nét liền) và cạnh bị che khuất (nét đứt).',
-  parameters:{R3,H3},tools:['Thước thẳng','Ê-ke','Bút chì'],source:SRC_B38,sourceNote:NOTE,
+  parameters:{R3,H3},tools:['Thước thẳng','Ê-ke','Compa','Bút chì'],source:SRC_B38,sourceNote:NOTE,
   check:checkItems.join(' '),checkItems,geometry:{A3,B3,C3,O3,S3,M3,N3,A,B,C,O,S,M,N,hidden},proof,validation:proof,
   measure:{baseSide:proof.baseSideCm,lateral:proof.lateralEdgeCm,height:proof.heightCm},
   steps:[
@@ -113,7 +114,9 @@ export function createH829RegularTriangularPyramidLesson({R3=145,H3=225}={}){
    step('Kẻ hai cạnh đáy nhìn thấy AB và BC bằng nét liền','Hai cạnh phía trước AB và BC không bị che khuất nên vẽ bằng nét liền rõ ràng.','Chỉ vẽ nét liền cho các cạnh nhìn thấy trực tiếp.',{type:'line',a:A,b:B,rulerSpan:[A,B],hidden:hidden.AB},'ruler',1000,null,'','Em dùng thước kẻ cạnh đáy nhìn thấy A B bằng nét liền.'),
    step('Kẻ tiếp cạnh đáy nhìn thấy BC bằng nét liền','Đặt thước nối B với C bằng nét liền.','Cạnh AC ở phía sau sẽ bị hai mặt bên che khuất.',{type:'line',a:B,b:C,rulerSpan:[B,C],hidden:hidden.BC},'ruler',1000,null,'','Em kẻ tiếp cạnh đáy nhìn thấy B C bằng nét liền.'),
    step('Kẻ cạnh đáy phía sau AC bằng nét đứt','Cạnh AC nằm khuất ở mặt sau hình chóp nên bắt buộc vẽ bằng nét đứt.','Nhầm cạnh khuất AC thành nét liền là lỗi phổ biến nhất khi vẽ hình không gian.',{type:'line',a:A,b:C,rulerSpan:[A,C],hidden:hidden.AC},'ruler',1100,null,'','Cạnh đáy A C nằm ở phía sau bị che khuất nên em vẽ bằng nét đứt.'),
-   step('Vẽ hai đường trung tuyến nét đứt AM, BN tìm trọng tâm O của đáy','Lấy trung điểm M của BC, trung điểm N của AC rồi kẻ hai đường trung tuyến nét đứt AM và BN cắt nhau tại trọng tâm O.','Hình chiếu chân đường cao của hình chóp tam giác đều trùng đúng trọng tâm O của đáy!',{type:'line',a:A,b:M,rulerSpan:[A,M],hidden:true,aux:true,focusPoints:[O]},'ruler',1050,null,'','Em kẻ đường trung tuyến nét đứt A M của mặt đáy.'),
+   ...constructMidpointWithCompass({A:B,B:C,nameA:'B',nameB:'C',midName:'M',pName:'P1',qName:'Q1',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   ...constructMidpointWithCompass({A,B:C,nameA:'A',nameB:'C',midName:'N',pName:'P2',qName:'Q2',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
+   step('Vẽ đường trung tuyến nét đứt AM tìm trọng tâm đáy','Đặt thước qua đỉnh A và trung điểm M vừa dựng của BC, kẻ đường trung tuyến nét đứt AM.','Hình chiếu chân đường cao của hình chóp tam giác đều trùng đúng trọng tâm O của đáy!',{type:'line',a:A,b:M,rulerSpan:[A,M],hidden:true,aux:true,focusPoints:[O]},'ruler',1050,null,'','Em kẻ đường trung tuyến nét đứt A M của mặt đáy.'),
    step('Kẻ đường trung tuyến thứ hai BN xác định tâm O','Kẻ tiếp đường trung tuyến nét đứt BN cắt AM tại trọng tâm O.','Không lấy nhầm trung điểm của một cạnh làm chân đường cao O!',{type:'line',a:B,b:N,rulerSpan:[B,N],hidden:true,aux:true,focusPoints:[O]},'ruler',1000,null,'','Kẻ tiếp trung tuyến nét đứt B N cắt A M tại trọng tâm O.'),
    step('Chấm tâm đáy O','Đánh dấu giao điểm O (trọng tâm mặt đáy ABC).','Trục thẳng đứng qua O chứa đỉnh S của hình chóp đều.',{type:'point',p:O,name:'O',dx:16,dy:18,aux:true,smoothTouch:true,focusPoints:[O]},'pencil',800,null,'','Em chấm trọng tâm O của mặt đáy.'),
    step('Từ O dựng đường cao thẳng đứng SO bằng nét đứt','Đặt ê-ke/thước thẳng đứng từ O lên trên, kẻ đoạn thẳng đứng SO bằng nét đứt làm chiều cao hình chóp.','Đường cao SO nằm bên trong khối chóp nên vẽ bằng nét đứt.',{type:'line',a:O,b:S,rulerSpan:[O,S],hidden:true,color:'#c95b2b',focusPoints:[O,S]},'setsquare',1200,{kind:'setsquare',at:O,along:[160,0],side:-1},'','Từ tâm O, em dựng đường cao thẳng đứng S O bằng nét đứt.'),
@@ -176,7 +179,7 @@ export function createH830RegularSquarePyramidLesson({halfSide3=115,H3=225}={}){
   title:'Vẽ biểu diễn hình chóp tứ giác đều S.ABCD',sidebarTitle:'Vẽ hình chóp tứ giác đều S.ABCD',
   subtitle:'Vẽ đáy hình vuông thành hình bình hành ABCD, lấy giao hai đường chéo O, dựng trục đứng SO và nối bốn cạnh bên',
   problem:'Vẽ hình biểu diễn của hình chóp tứ giác đều S.ABCD trên mặt phẳng giấy với đầy đủ quy ước nét liền (cạnh thấy) và nét đứt (cạnh khuất).',
-  parameters:{halfSide3,H3},tools:['Thước thẳng','Ê-ke','Bút chì'],source:SRC_B39,sourceNote:NOTE,
+  parameters:{halfSide3,H3},tools:['Thước thẳng','Ê-ke','Compa','Bút chì'],source:SRC_B39,sourceNote:NOTE,
   check:checkItems.join(' '),checkItems,geometry:{A3,B3,C3,D3,O3,S3,A,B,C,D,O,S,hidden},proof,validation:proof,
   measure:{baseSide:proof.baseSideCm,lateral:proof.lateralEdgeCm,height:proof.heightCm},
   steps:[
@@ -236,7 +239,7 @@ export function createH831PyramidElementsLesson({halfSide3=115,H3=225}={}){
   title:'Vẽ và ký hiệu chiều cao, trung đoạn, cạnh đáy, cạnh bên của hình chóp đều',sidebarTitle:'Chiều cao & trung đoạn hình chóp đều',
   subtitle:'Làm nổi bật và phân biệt rõ mặt đáy ABCD, mặt bên SCD, chiều cao SO ⊥ (ABCD), trung đoạn SM ⊥ CD và cạnh bên SC',
   problem:'Trên hình chóp tứ giác đều S.ABCD, hãy dựng và ký hiệu rõ các yếu tố: mặt đáy, cạnh đáy, cạnh bên, chiều cao SO và trung đoạn SM; kiểm tra hệ thức vuông góc giữa SO, OM và SM.',
-  parameters:{halfSide3,H3},tools:['Thước thẳng','Ê-ke','Bút chì'],source:SRC_B39,sourceNote:NOTE,
+  parameters:{halfSide3,H3},tools:['Thước thẳng','Ê-ke','Compa','Bút chì'],source:SRC_B39,sourceNote:NOTE,
   check:checkItems.join(' '),checkItems,geometry:{A3,B3,C3,D3,O3,S3,M3,A,B,C,D,O,S,M},proof,validation:proof,
   measure:{height:proof.heightCm,slantHeight:proof.slantHeightCm,lateral:proof.lateralCm,baseSide:proof.baseSideCm},
   steps:[
@@ -259,7 +262,7 @@ export function createH831PyramidElementsLesson({halfSide3=115,H3=225}={}){
    step('Kẻ cạnh bên thấy SC và SD','Nối S với C bằng nét liền.','SC là cạnh bên của mặt SCD.',{type:'line',a:S,b:C,rulerSpan:[S,C]},'ruler',750,null,'','Nối cạnh bên S C.'),
    step('Kẻ cạnh bên thấy SD và tô nhẹ mặt bên SCD','Nối S với D hoàn thành mặt bên tam giác cân SCD.','Ta sẽ dựng trung đoạn trên mặt bên nhìn thấy SCD.',{type:'line',a:S,b:D,rulerSpan:[S,D]},'ruler',800,null,'','Nối cạnh bên S D.'),
    step('Làm nổi bật mặt bên tam giác cân SCD','Tô màu nhẹ miền tam giác cân SCD ở phía bên phải.','Đường cao của mặt bên tam giác cân SCD hạ từ đỉnh S chính là TRUNG ĐOẠN!',{type:'polygonFill',points:[S,C,D],fill:'#10a683',opacity:.13},'none',900,null,'','Mặt bên S C D là một tam giác cân tại đỉnh S.'),
-   step('Lấy trung điểm M của cạnh đáy CD và nối đoạn OM nét đứt','Chấm trung điểm M của cạnh đáy CD (CM = MD) và nối đoạn OM nét đứt trên mặt đáy (OM = AB/2).','Vì ΔSCD cân tại S nên đường cao mặt bên hạ từ S đi đúng qua trung điểm M của CD.',{type:'point',p:M,name:'M',dx:22,dy:6,smoothTouch:true,focusPoints:[M]},'pencil',900,null,'','Em lấy trung điểm M của cạnh đáy C D.'),
+   ...constructMidpointWithCompass({A:C,B:D,nameA:'C',nameB:'D',midName:'M',pName:'P1',qName:'Q1',radiusFactor:0.62,mode:'sub',keepBisectorLine:false,markTicks:false,markRightAngle:false,bounds:{x0:45,y0:40,x1:915,y1:495}}).steps,
    step('Kẻ đoạn OM nét đứt nối tâm đáy với trung điểm M','Nối O với M bằng nét đứt: tam giác SOM vuông tại O!','Trong ΔSOM vuông tại O: SM là cạnh huyền, SO và OM là hai cạnh góc vuông.',{type:'line',a:O,b:M,rulerSpan:[O,M],hidden:true,aux:true,focusPoints:[O,M]},'ruler',950,null,'','Nối đoạn O M bằng nét đứt trên mặt đáy, tạo thành tam giác vuông S O M vuông tại O.'),
    step('Kẻ TRUNG ĐOẠN SM vuông góc với cạnh đáy CD tại M','Đặt thước nối đỉnh S xuống trung điểm M bằng nét liền nổi bật: SM là TRUNG ĐOẠN của hình chóp đều!','Tuyệt đối không nhầm trung đoạn SM (vuông góc cạnh đáy, dùng tính diện tích xung quanh) với chiều cao SO (vuông góc mặt đáy, dùng tính thể tích) hay cạnh bên SC!',{type:'line',a:S,b:M,rulerSpan:[S,M],result:true,lineLabel:{p:[(S[0]+M[0])/2,(S[1]+M[1])/2],dx:28,dy:-4,text:'d = SM'},focusPoints:[S,M]},'ruler',1300,null,'','Em nối đỉnh S với trung điểm M: đoạn thẳng S M vuông góc với cạnh đáy C D được gọi là trung đoạn của hình chóp đều.'),
    step('Đánh dấu CM = MD và vuông góc tại O, tại M','Đánh dấu CM = MD trên cạnh đáy CD và góc vuông tại M (SM ⊥ CD).','SM dùng trong công thức S_xq = p · d; còn SO dùng trong công thức V = 1/3 · S_đáy · h.',{type:'ticks',pairs:[{a:C,b:M,count:1},{a:M,b:D,count:1}],count:1,focusPoints:[M]},'pencil',950,null,'','Em đánh dấu trung điểm M chia đôi cạnh đáy C D.'),
